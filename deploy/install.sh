@@ -6,9 +6,37 @@ set -Eeuo pipefail
 SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 INSTALL_DIR="${INSTALL_DIR:-/opt/organlms}"
 COMPOSE_FILE="$INSTALL_DIR/deploy/docker-compose.prod.yml"
+LOG_DIR="${ORGANLMS_LOG_DIR:-/var/log/organlms}"
+LOG_FILE=""
 
-log() { printf '\n\033[1;36m==> %s\033[0m\n' "$*"; }
-fail() { printf '\n\033[1;31mERROR: %s\033[0m\n' "$*" >&2; exit 1; }
+setup_logging() {
+  if ! install -d -m 0750 "$LOG_DIR" 2>/dev/null; then
+    LOG_DIR="$SOURCE_DIR/logs"
+    mkdir -p "$LOG_DIR" 2>/dev/null || LOG_DIR="${TMPDIR:-/tmp}"
+  fi
+  LOG_FILE="$LOG_DIR/install-$(date -u +%Y%m%dT%H%M%SZ).log"
+  touch "$LOG_FILE" 2>/dev/null || LOG_FILE="$LOG_DIR/install.log"
+  chmod 0640 "$LOG_FILE" 2>/dev/null || true
+}
+
+write_log() {
+  [[ -n "$LOG_FILE" ]] || return 0
+  printf '[%s] %s\n' "$(date -u +'%Y-%m-%dT%H:%M:%SZ')" "$*" >> "$LOG_FILE" 2>/dev/null || true
+}
+
+log() {
+  printf '\n\033[1;36m==> %s\033[0m\n' "$*"
+  write_log "INFO  $*"
+}
+fail() {
+  write_log "ERROR $*"
+  printf '\n\033[1;31mERROR: %s\033[0m\n' "$*" >&2
+  exit 1
+}
+
+setup_logging
+trap 'write_log "ERROR failed at line $LINENO: $BASH_COMMAND"' ERR
+trap 'write_log "EXIT  install.sh finished with status $?"' EXIT
 ask() {
   local prompt="$1" default="${2:-}" answer
   if [[ -n "$default" ]]; then
@@ -46,6 +74,7 @@ fi
 if [[ -f "$INSTALL_DIR/.env" ]]; then
   fail "$INSTALL_DIR is already installed. Use deploy/update.sh for upgrades."
 fi
+write_log "INFO  Installation started (install dir: $INSTALL_DIR)"
 
 log "Installing host prerequisites"
 export DEBIAN_FRONTEND=noninteractive
@@ -126,6 +155,9 @@ AWS_S3_REGION_NAME=$AWS_S3_REGION_NAME"
   *) fail "Storage must be local or s3." ;;
 esac
 
+write_log "INFO  Domain: $DOMAIN"
+write_log "INFO  Email method: $EMAIL_MODE"
+write_log "INFO  Storage method: $STORAGE_MODE"
 if ! getent ahostsv4 "$DOMAIN" >/dev/null; then
   fail "The domain does not resolve. Point its DNS A record to this server and run again."
 fi
@@ -204,16 +236,20 @@ unset ADMIN_PASSWORD DB_PASSWORD SECRET_KEY AWS_S3_SECRET_ACCESS_KEY AWS_SECRET_
 log "Waiting for the HTTPS certificate and application"
 for _ in $(seq 1 30); do
   if curl -fsS --max-time 10 "https://$DOMAIN/api/schema/" >/dev/null; then
+    write_log "INFO  Installation completed for domain $DOMAIN"
     printf '\n\033[1;32mInstallation completed.\033[0m\n'
     printf 'Application: https://%s\n' "$DOMAIN"
     printf 'Admin panel: https://%s/admin/\n' "$DOMAIN"
     printf 'Project path: %s\n' "$INSTALL_DIR"
     printf 'Backup command: cd %s && bash deploy/backup.sh\n' "$INSTALL_DIR"
+    printf 'Log file: %s\n' "$LOG_FILE"
     exit 0
   fi
   sleep 10
 done
 
+write_log "ERROR the application started, but HTTPS did not become ready"
 printf '\nThe application started, but HTTPS did not become ready.\n' >&2
 printf 'Check DNS, ports 80/443 and logs: docker compose --env-file %s/.env -f %s logs web\n' "$INSTALL_DIR" "$COMPOSE_FILE" >&2
+printf 'Installer log: %s\n' "$LOG_FILE" >&2
 exit 1

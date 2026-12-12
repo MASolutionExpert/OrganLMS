@@ -92,6 +92,19 @@ sudo bash deploy/install.sh
 sudo INSTALL_DIR=/srv/organlms bash deploy/install.sh
 ```
 
+نصب‌کننده هر مرحله، خطا و کد خروج را در یک فایل لاگ زمان‌دار در مسیر `/var/log/organlms` ثبت می‌کند. نام فایل هنگام اجرا نمایش داده می‌شود. برای مثال:
+
+```bash
+ls -lt /var/log/organlms
+tail -f /var/log/organlms/install-20260712T101500Z.log
+```
+
+اگر مسیر `/var/log/organlms` قابل نوشتن نباشد، لاگ در `logs/` کنار پروژه ذخیره می‌شود. برای تغییر مسیر لاگ از متغیر `ORGANLMS_LOG_DIR` استفاده کنید:
+
+```bash
+sudo ORGANLMS_LOG_DIR=/srv/logs/organlms bash deploy/install.sh
+```
+
 ### ۳. بررسی پایان نصب
 
 پس از پایان موفق:
@@ -147,6 +160,15 @@ bash deploy/update.sh v1.1.0-rc.3
 ```
 
 اسکریپت ابتدا پشتیبان می‌گیرد، سپس نسخه درخواستی را دریافت، تصویرها را بازسازی، migrationها را اجرا و سرویس‌ها را دوباره بالا می‌آورد.
+
+هر مرحله، خطا و کد خروج در فایل لاگ زمان‌دار داخل `/var/log/organlms` ثبت می‌شود:
+
+```bash
+ls -lt /var/log/organlms
+tail -f /var/log/organlms/update-20260712T101500Z.log
+```
+
+اگر به‌روزرسانی با خطا متوقف شود، اسکریپت نسخه قبلی را برمی‌گرداند و جزئیات خطا در لاگ ثبت می‌شود.
 
 ## بازگردانی پشتیبان
 
