@@ -343,6 +343,8 @@ def _build_org_data(member):
 
 def _record_operator_login(user, memberships, request):
     """Store a sign-in record for organization staff (admins and trainers)."""
+    from organizations.models import OrganizationMember
+
     if user.is_superuser:
         return
     staff_member = next(
