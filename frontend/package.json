@@ -1,7 +1,7 @@
 {
   "name": "organlms-frontend",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "Apache-2.0",
   "description": "React frontend for the open-source multi-tenant Learning Management System.",
   "type": "module",
@@ -20,11 +20,9 @@
     "html2canvas": "^1.4.1",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.75.0",
-    "prismjs": "^1.30.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.5",
-    "react-simple-code-editor": "^0.14.1",
     "sql.js": "^1.16.0"
   },
   "devDependencies": {
@@ -34,7 +32,6 @@
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.12",
     "@types/node": "^26.6.5",
-    "@types/prismjs": "^1.26.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@types/sql.js": "^1.4.11",

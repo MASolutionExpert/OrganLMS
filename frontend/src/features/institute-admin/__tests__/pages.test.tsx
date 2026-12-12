@@ -68,12 +68,6 @@ function wrap(ui: React.ReactElement) {
 }
 
 describe('Institute Admin Pages - Smoke Tests', () => {
-  it('Home renders', async () => {
-    const { default: Comp } = await import('../dashboard/Home')
-    const { container } = wrap(<Comp />)
-    expect(container.firstChild).toBeTruthy()
-  })
-
   it('Dashboard renders', async () => {
     const { default: Comp } = await import('../dashboard/Dashboard')
     const { container } = wrap(<Comp />)
@@ -104,21 +98,4 @@ describe('Institute Admin Pages - Smoke Tests', () => {
     expect(container.firstChild).toBeTruthy()
   })
 
-  it('AdminPanel renders', async () => {
-    const { default: Comp } = await import('../settings/AdminPanel')
-    const { container } = wrap(<Comp />)
-    expect(container.firstChild).toBeTruthy()
-  })
-
-  it('Instructors renders', async () => {
-    const { default: Comp } = await import('../people/Instructors')
-    const { container } = wrap(<Comp />)
-    expect(container.firstChild).toBeTruthy()
-  })
-
-  it('CourseAllocation renders', async () => {
-    const { default: Comp } = await import('../courses/CourseAllocation')
-    const { container } = wrap(<Comp />)
-    expect(container.firstChild).toBeTruthy()
-  })
 })

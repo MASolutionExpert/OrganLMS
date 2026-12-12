@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-12
+
+### Removed
+
+- The Flutter student mobile app and its screenshots. The web app is the only client.
+- Unused frontend components, hooks, CSS and test-only pages, plus the dead Code Editor dependencies (`prismjs`, `react-simple-code-editor`).
+
 ## [1.0.0] - 2026-12-12
 
 ### Added
@@ -17,5 +24,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Continuous integration for backend tests and lint, frontend tests, lint and build, and REUSE license checks.
 - Release pipeline that publishes the backend image to GitHub Container Registry and creates a GitHub Release on every version tag.
 
-[Unreleased]: https://github.com/MASolutionExpert/OrganLMS/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/MASolutionExpert/OrganLMS/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/MASolutionExpert/OrganLMS/releases/tag/v1.0.1
 [1.0.0]: https://github.com/MASolutionExpert/OrganLMS/releases/tag/v1.0.0

@@ -65,9 +65,4 @@ describe('Student Pages - Smoke Tests', () => {
     expect(container.firstChild).toBeTruthy()
   })
 
-  it('QuizProgress renders', async () => {
-    const { default: Comp } = await import('../progress/QuizProgress')
-    const { container } = wrap(<Comp />)
-    expect(container.firstChild).toBeTruthy()
-  })
 })

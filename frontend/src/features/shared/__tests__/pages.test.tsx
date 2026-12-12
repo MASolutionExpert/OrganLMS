@@ -54,12 +54,6 @@ describe('Shared Pages - Smoke Tests', () => {
     expect(container.firstChild).toBeTruthy()
   })
 
-  it('AccountSettings renders', async () => {
-    const { default: Comp } = await import('../AccountSettings')
-    const { container } = wrap(<Comp />)
-    expect(container.firstChild).toBeTruthy()
-  })
-
   it('ChangePassword renders', async () => {
     const { default: Comp } = await import('../ChangePassword')
     const { container } = wrap(<Comp />)
