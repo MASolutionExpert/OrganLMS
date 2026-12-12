@@ -147,7 +147,9 @@ class UserRoleViewSet(viewsets.ModelViewSet):
 
     ORG_ADMIN_SELF_MOD_ERROR = "Organization Admins cannot modify their own roles."
     ORG_ADMIN_OUT_OF_SCOPE_ERROR = "You can only manage roles for users within your organization."
-    ORG_ADMIN_ROLES = {"org_admin", "teacher", "student"}
+    # Organization operators may only manage normal (student) users.
+    # Creating or editing admins and trainers is reserved for the super admin.
+    ORG_ADMIN_ROLES = {"student"}
 
     def _is_org_admin(self, request):
         # Anyone who got past IsAdmin | IsOrgAdmin without being a superuser or a
@@ -173,7 +175,7 @@ class UserRoleViewSet(viewsets.ModelViewSet):
         from rest_framework.exceptions import PermissionDenied
         for role in (role_to_assign, role_to_revoke):
             if role and role.name not in self.ORG_ADMIN_ROLES:
-                raise PermissionDenied("Organization Admins can only manage the org_admin, teacher and student roles.")
+                raise PermissionDenied("Organization operators can only manage the student role.")
 
         if target_user.is_superuser or UserRole.objects.filter(user=target_user, role__name="admin").exists():
             raise PermissionDenied("Organization Admins cannot manage the roles of platform admins.")

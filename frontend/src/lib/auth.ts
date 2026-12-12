@@ -55,7 +55,7 @@ function verifyAuthIntegrity(): boolean {
   return true
 }
 
-export type UserRole = 'institute_admin' | 'trainer' | 'student'
+export type UserRole = 'super_admin' | 'institute_admin' | 'trainer' | 'student'
 
 export interface User {
   id?: string

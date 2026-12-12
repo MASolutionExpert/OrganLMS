@@ -3,9 +3,11 @@
 
 name: Release
 
-# A version tag (for example v1.0.0) publishes the release:
-# the backend image goes to GitHub Container Registry and the GitHub Release
-# gets generated notes plus the built frontend bundle.
+# Version tags publish a release:
+#   vX.Y.Z-rc.N  -> pre-release (orange "Pre-release" label, no :latest image)
+#   vX.Y.Z       -> stable release (green "Latest" label, :latest image)
+# The backend image goes to GitHub Container Registry. The GitHub Release gets
+# generated notes plus the built frontend bundle.
 on:
   push:
     tags: ["v*"]
@@ -25,6 +27,16 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # A hyphen after the version (v1.2.3-rc.1) marks a pre-release.
+      - name: Detect release channel
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$TAG" == *-* ]]; then
+            echo "IS_PRERELEASE=true" >> "$GITHUB_ENV"
+          else
+            echo "IS_PRERELEASE=false" >> "$GITHUB_ENV"
+          fi
+
       # GHCR image names must be lowercase, but GitHub owners can have capitals.
       - name: Set image name
         run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}/backend" >> "$GITHUB_ENV"
@@ -36,7 +48,20 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and push backend image
+      - name: Build and push pre-release backend image
+        if: env.IS_PRERELEASE == 'true'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ env.IMAGE }}:${{ github.ref_name }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.version=${{ github.ref_name }}
+            org.opencontainers.image.licenses=Apache-2.0
+
+      - name: Build and push stable backend image
+        if: env.IS_PRERELEASE == 'false'
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -62,11 +87,24 @@ jobs:
           npm run build
           zip -r "../organlms-frontend-${{ github.ref_name }}.zip" dist
 
-      - name: Create GitHub release
+      - name: Create pre-release
+        if: env.IS_PRERELEASE == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "organlms-frontend-${{ github.ref_name }}.zip" \
+            --title "OrganLMS $GITHUB_REF_NAME (pre-release)" \
+            --prerelease \
+            --generate-notes
+
+      - name: Create stable release
+        if: env.IS_PRERELEASE == 'false'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create "$GITHUB_REF_NAME" \
             "organlms-frontend-${{ github.ref_name }}.zip" \
             --title "OrganLMS $GITHUB_REF_NAME" \
+            --latest \
             --generate-notes

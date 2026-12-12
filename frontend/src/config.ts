@@ -31,6 +31,11 @@ export const config = {
         certificates: (id: string) => `/users/${id}/certificates/`,
       },
 
+      /*  Login logs (super admin only)  */
+      loginLogs: {
+        list: '/login-logs/',
+      },
+
       /*  Roles  */
       roles: {
         list: '/roles/org-roles/',
@@ -48,6 +53,7 @@ export const config = {
       /*  Organizations  */
       organizations: {
         list: '/organizations/',
+        stats: '/organizations/stats/',
         detail: (orgId: string) => `/organizations/${orgId}/`,
         analyticsOverview: (orgId: string) => `/organizations/${orgId}/analytics/overview/`,
         teacherDashboard: (orgId: string, teacherId: string) => `/organizations/${orgId}/teacher-dashboard/${teacherId}/`,

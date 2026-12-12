@@ -350,3 +350,19 @@ class ChangePasswordSerializer(serializers.Serializer):
         return attrs
 
 
+
+class LoginLogSerializer(serializers.ModelSerializer):
+    organization_name = serializers.CharField(source='organization.name', read_only=True, default='')
+    user_name = serializers.SerializerMethodField()
+
+    class Meta:
+        from accounts.models import LoginLog
+        model = LoginLog
+        fields = [
+            'id', 'email', 'role', 'organization', 'organization_name',
+            'user_name', 'ip_address', 'user_agent', 'created_at',
+        ]
+        read_only_fields = fields
+
+    def get_user_name(self, obj):
+        return obj.user.get_full_name() if obj.user else ''

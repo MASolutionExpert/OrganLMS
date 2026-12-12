@@ -8,7 +8,7 @@ import Dropdown from '@/components/ui/Dropdown'
 import UserStatusBadge from '@/components/ui/UserStatusBadge'
 import { showToast } from '@/lib/toastApi'
 import { toTitleCase } from '@/lib/format'
-import { getStoredOrganizations } from '@/lib/auth'
+import { getStoredOrganizations, getStoredUser, hasRole } from '@/lib/auth'
 import { useSortable } from '@/hooks/useSortable'
 import {
   createStaffApi,
@@ -39,6 +39,11 @@ const ROLE_OPTIONS = [
 
 export default function TrainersTab() {
   const refresh = useStoreRefresh()
+  // Only a super admin may create, edit or remove admins and operators.
+  const canManageStaff = useMemo(() => {
+    const user = getStoredUser()
+    return user ? hasRole(user, 'super_admin') : false
+  }, [])
   const orgId = useMemo(() => {
     const id = getStoredOrganizations()[0]?.id
     return id ? String(id) : ''
@@ -323,8 +328,8 @@ export default function TrainersTab() {
         search={search}
         onSearchChange={handleSearchChange}
         searchPlaceholder="Search trainers…"
-        onBulkUpload={() => setShowBulkModal(true)}
-        onCreate={openCreate}
+        onBulkUpload={canManageStaff ? () => setShowBulkModal(true) : undefined}
+        onCreate={canManageStaff ? openCreate : undefined}
         createLabel="Create Trainer"
         filters={
           <div className="w-full sm:w-48">
@@ -353,8 +358,8 @@ export default function TrainersTab() {
             onView={openDetails}
             onEdit={openEdit}
             onDelete={handleDelete}
-            canEdit={!isOrgAdmin(t.role)}
-            canDelete={!isOrgAdmin(t.role)}
+            canEdit={canManageStaff && !isOrgAdmin(t.role)}
+            canDelete={canManageStaff && !isOrgAdmin(t.role)}
           />
         )}
       />
@@ -381,6 +386,7 @@ export default function TrainersTab() {
         onToggleActive={handleToggleActive}
         reinviting={reinviting}
         onReinvite={handleReinvite}
+        canManage={canManageStaff}
       />
 
       <BulkUploadTrainersModal

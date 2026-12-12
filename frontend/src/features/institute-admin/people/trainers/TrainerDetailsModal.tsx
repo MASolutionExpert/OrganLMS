@@ -19,6 +19,7 @@ export default function TrainerDetailsModal({
   onToggleActive,
   reinviting,
   onReinvite,
+  canManage = true,
 }: Readonly<{
   open: boolean
   onClose: () => void
@@ -28,6 +29,7 @@ export default function TrainerDetailsModal({
   onToggleActive: () => void
   reinviting: boolean
   onReinvite: () => void
+  canManage?: boolean
 }>) {
   return (
     <Modal open={open} onClose={onClose} maxWidth="max-w-lg">
@@ -56,23 +58,27 @@ export default function TrainerDetailsModal({
 
           <div className="flex items-center justify-between pt-2 gap-3 flex-wrap">
             <div className="flex items-center gap-2">
-              <ToggleSwitch
-                checked={details.isActive}
-                onChange={onToggleActive}
-                disabled={togglingActive}
-                aria-label={details.isActive ? 'Deactivate trainer' : 'Activate trainer'}
-                className="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors"
-                label={
-                  togglingActive ? (
-                    <Loader2 className="h-4 w-4 animate-spin text-slate-400" />
-                  ) : (
-                    <span className={`text-[11px] font-bold uppercase tracking-wider ${details.isActive ? 'text-emerald-600' : 'text-slate-400'}`}>
-                      {details.isActive ? 'Active' : 'Inactive'}
-                    </span>
-                  )
-                }
-              />
-              {details.userStatus === 'expired' && <ReinviteButton onReinvite={onReinvite} reinviting={reinviting} />}
+              {canManage && (
+                <>
+                  <ToggleSwitch
+                    checked={details.isActive}
+                    onChange={onToggleActive}
+                    disabled={togglingActive}
+                    aria-label={details.isActive ? 'Deactivate trainer' : 'Activate trainer'}
+                    className="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors"
+                    label={
+                      togglingActive ? (
+                        <Loader2 className="h-4 w-4 animate-spin text-slate-400" />
+                      ) : (
+                        <span className={`text-[11px] font-bold uppercase tracking-wider ${details.isActive ? 'text-emerald-600' : 'text-slate-400'}`}>
+                          {details.isActive ? 'Active' : 'Inactive'}
+                        </span>
+                      )
+                    }
+                  />
+                  {details.userStatus === 'expired' && <ReinviteButton onReinvite={onReinvite} reinviting={reinviting} />}
+                </>
+              )}
             </div>
 
             <Button variant="secondary" className="ml-auto" onClick={onClose}>

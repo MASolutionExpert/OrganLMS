@@ -15,10 +15,12 @@ from .views import (
     ChangePasswordView,
     ReinviteView,
     VerifyInviteTokenView,
+    LoginLogViewSet,
 )
 
 router = DefaultRouter()
 router.register(r"users", UserViewSet, basename="user")
+router.register(r"login-logs", LoginLogViewSet, basename="login-log")
 
 urlpatterns = [
     # Auth endpoints

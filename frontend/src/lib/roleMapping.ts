@@ -15,6 +15,8 @@ export function mapBackendRolesToAppRoles(
 ): { roles: UserRole[]; defaultRole: UserRole } {
   const normalized = rawRoles.map((r) => r.toLowerCase())
 
+  const isSuperAdmin =
+    normalized.includes('super_admin') || normalized.includes('superadmin')
   const isInstituteAdmin = normalized.includes('institute_admin') || normalized.includes('org_admin')
   const isTrainer =
     normalized.includes('instructor') ||
@@ -23,12 +25,14 @@ export function mapBackendRolesToAppRoles(
   const isStudent = normalized.includes('student')
 
   const roles = new Set<UserRole>()
+  if (isSuperAdmin) roles.add('super_admin')
   if (isInstituteAdmin) roles.add('institute_admin')
   if (isTrainer) roles.add('trainer')
   if (isStudent) roles.add('student')
 
   let defaultRole: UserRole = 'student'
-  if (isInstituteAdmin) defaultRole = 'institute_admin'
+  if (isSuperAdmin) defaultRole = 'super_admin'
+  else if (isInstituteAdmin) defaultRole = 'institute_admin'
   else if (isTrainer) defaultRole = 'trainer'
 
   const list = Array.from(roles)

@@ -148,23 +148,80 @@ def _parse_file_to_df(file_obj):
 
     return df, None
 @extend_schema(tags=['Organizations'])
-class OrganizationViewSet(mixins.RetrieveModelMixin, viewsets.GenericViewSet):
+class OrganizationViewSet(
+    mixins.ListModelMixin,
+    mixins.RetrieveModelMixin,
+    mixins.CreateModelMixin,
+    mixins.UpdateModelMixin,
+    mixins.DestroyModelMixin,
+    viewsets.GenericViewSet,
+):
     """
-    Read-only organization endpoint scoped to member access.
-    Platform-level CRUD is removed in the open-source edition.
+    Organization endpoint.
+
+    Members read the organizations they belong to. A super admin reads every
+    organization and can create, update and delete them.
     """
     serializer_class = OrganizationSerializer
     parser_classes = [MultiPartParser, FormParser, JSONParser]
     permission_classes = [permissions.IsAuthenticated]
-    http_method_names = ['get', 'head', 'options']
+    filter_backends = [filters.SearchFilter, filters.OrderingFilter]
+    search_fields = ['name', 'code', 'contact_email', 'industry']
+    ordering_fields = ['name', 'created_at', 'last_active_date']
+    ordering = ['name']
+    http_method_names = ['get', 'post', 'put', 'patch', 'delete', 'head', 'options']
+
+    def get_permissions(self):
+        if self.action in ['list', 'retrieve', 'analytics_overview']:
+            return [permissions.IsAuthenticated()]
+        return [IsSuperAdmin()]
 
     def get_queryset(self):
         user = self.request.user
-        return Organization.objects.filter(
+        queryset = Organization.objects.filter(is_deleted=False)
+        if user.is_superuser:
+            return queryset
+        return queryset.filter(
             is_active=True,
-            members__user=user, 
-            members__is_active=True
+            members__user=user,
+            members__is_active=True,
         ).distinct()
+
+    @extend_schema(tags=['Organizations'])
+    @action(detail=False, methods=['get'], url_path='stats')
+    def stats(self, request):
+        """Real platform-wide counters for the super admin dashboard."""
+        from accounts.models import LoginLog
+        from django.db.models import Count
+
+        organizations = Organization.objects.filter(is_deleted=False)
+        members = OrganizationMember.objects.filter(
+            is_active=True,
+            user__is_deleted=False,
+            organization__is_deleted=False,
+        )
+        thirty_days_ago = timezone.now() - timedelta(days=30)
+        return Response({
+            'total_organizations': organizations.count(),
+            'total_active_organizations': organizations.filter(is_active=True).count(),
+            'total_new_organizations': organizations.filter(created_at__gte=thirty_days_ago).count(),
+            'total_users': User.objects.filter(is_deleted=False).count(),
+            'total_staff': members.filter(
+                roles__name__in=list(OrganizationMember.STAFF_ROLE_NAMES)
+            ).values('user').distinct().count(),
+            'total_org_admins': members.filter(
+                roles__name='org_admin'
+            ).values('user').distinct().count(),
+            'total_students': members.filter(
+                roles__name='student'
+            ).values('user').distinct().count(),
+            'total_batches': Batch.objects.filter(is_deleted=False).count(),
+            'total_courses': Course.objects.filter(is_deleted=False).count(),
+            'total_logins_30d': LoginLog.objects.filter(created_at__gte=thirty_days_ago).count(),
+            'top_organizations': list(
+                organizations.annotate(member_count=Count('members')).order_by('-member_count').values('id', 'name', 'member_count')[:5]
+            ),
+        })
 
     @action(detail=True, methods=['get'], url_path='analytics/overview')
     @extend_schema(tags=['Organization Analytics'])
@@ -216,7 +273,8 @@ class OrganizationMemberViewSet(viewsets.ModelViewSet):
     def get_permissions(self):
         if self.action in ["list", "retrieve"]:
             return [IsOrgAdminOrTeacher()]
-        return [IsOrgAdmin()]
+        # Only a super admin may add, edit or remove organization members.
+        return [IsSuperAdmin()]
 
     def perform_create(self, serializer):
         org_id = self.kwargs.get("org_pk")
@@ -241,7 +299,11 @@ class OrganizationMemberViewSet(viewsets.ModelViewSet):
             organization__is_active=True,
             user__is_deleted=False
         ).order_by('-joined_at')
-        
+
+        # Operators must never see the platform super admin.
+        if not self.request.user.is_superuser:
+            qs = qs.exclude(user__is_superuser=True).exclude(role__name='superadmin')
+
         if search_query:
             qs = qs.filter(
                 Q(user__first_name__icontains=search_query) |
@@ -255,11 +317,16 @@ class OrganizationMemberViewSet(viewsets.ModelViewSet):
 @extend_schema(tags=['Organization Staff'])
 class StaffViewSet(viewsets.ModelViewSet):
     serializer_class = StaffSerializer
-    permission_classes = [IsOrgAdmin]
     filter_backends = [filters.SearchFilter, filters.OrderingFilter]
     search_fields = ['user__email', 'user__first_name', 'user__last_name']
     ordering_fields = ['user__first_name', 'user__last_name', 'joined_at']
     ordering = ['-joined_at']
+
+    def get_permissions(self):
+        if self.action in ['list', 'retrieve']:
+            return [IsOrgAdminOrTeacher()]
+        # Only a super admin may create, edit or remove admins and operators.
+        return [IsSuperAdmin()]
 
     @extend_schema(
         parameters=[
@@ -283,6 +350,10 @@ class StaffViewSet(viewsets.ModelViewSet):
             roles__name__in=['org_admin', 'teacher'],
             user__is_deleted=False
         ).select_related('user', 'role').prefetch_related('roles', 'batches__courses')
+
+        # Operators must never see the platform super admin.
+        if not self.request.user.is_superuser:
+            queryset = queryset.exclude(user__is_superuser=True)
 
         role_filter = self.request.query_params.get('role')
         if role_filter:

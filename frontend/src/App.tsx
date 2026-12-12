@@ -32,6 +32,12 @@ import StudentMyCourses from '@/features/student/courses/MyCourses'
 import StudentProgress from '@/features/student/progress/Progress'
 import Profile from '@/features/shared/Profile'
 import ChangePassword from '@/features/shared/ChangePassword'
+import SuperAdminLayout from '@/layouts/SuperAdminLayout'
+import SuperAdminDashboard from '@/features/super-admin/dashboard/Dashboard'
+import SuperAdminOrganizations from '@/features/super-admin/organizations/Organizations'
+import SuperAdminOperators from '@/features/super-admin/operators/Operators'
+import SuperAdminSettings from '@/features/super-admin/settings/Settings'
+import SuperAdminLoginLogs from '@/features/super-admin/logs/LoginLogs'
 
 function App() {
   return (
@@ -48,9 +54,27 @@ function App() {
         <Route path="/set-password" element={<SetPassword />} />
 
         <Route
+          path="/super-admin"
+          element={
+            <ProtectedRoute allowedRoles={['super_admin']}>
+              <SuperAdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Navigate to="/super-admin/home" replace />} />
+          <Route path="home" element={<SuperAdminDashboard />} />
+          <Route path="organizations" element={<SuperAdminOrganizations />} />
+          <Route path="operators" element={<SuperAdminOperators />} />
+          <Route path="settings" element={<SuperAdminSettings />} />
+          <Route path="logs" element={<SuperAdminLoginLogs />} />
+          <Route path="profile" element={<Profile />} />
+          <Route path="change-password" element={<ChangePassword />} />
+        </Route>
+
+        <Route
           path="/org-admin"
           element={
-            <ProtectedRoute allowedRoles={['institute_admin']}>
+            <ProtectedRoute allowedRoles={['institute_admin', 'super_admin']}>
               <InstituteAdminLayout />
             </ProtectedRoute>
           }

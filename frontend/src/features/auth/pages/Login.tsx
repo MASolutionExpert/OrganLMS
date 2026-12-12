@@ -165,9 +165,7 @@ export default function Login() {
       // Save token + organizations now, role selection later
       setStoredOrganizations(orgs);
 
-      console.log("Login: Received response user object:", res.user);
       const userId = res.user.id || res.user.uuid || res.user.user_id;
-      console.log("Login: Identified userId as:", userId);
 
       setStoredUser({
         id: userId,
@@ -211,6 +209,7 @@ export default function Login() {
   const isSubmitDisabled = loading;
 
   const roleLabel = (r: string): string => {
+    if (r === "super_admin") return "Super Admin";
     if (r === "institute_admin") return "Organization Admin";
     if (r === "trainer") return "Trainer";
     return "Student";

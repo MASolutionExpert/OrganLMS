@@ -34,12 +34,13 @@ from lms_core.email_utils import (
     render_branded_email,
     queue_html_email,
 )
-from .models import InviteToken
+from .models import InviteToken, LoginLog
 from .serializers import (
     UserSerializer,
     UserUpdateSerializer,
     UserInviteSerializer,
     LoginSerializer,
+    LoginLogSerializer,
     AcceptInviteSerializer,
     ForgotPasswordSerializer,
     ChangePasswordSerializer,
@@ -340,6 +341,29 @@ def _build_org_data(member):
     }
 
 
+def _record_operator_login(user, memberships, request):
+    """Store a sign-in record for organization staff (admins and trainers)."""
+    if user.is_superuser:
+        return
+    staff_member = next(
+        (m for m in memberships if m.role and m.role.name in OrganizationMember.STAFF_ROLE_NAMES),
+        None,
+    )
+    if staff_member is None:
+        return
+
+    forwarded = request.META.get("HTTP_X_FORWARDED_FOR", "")
+    ip_address = forwarded.split(",")[0].strip() if forwarded else request.META.get("REMOTE_ADDR")
+    LoginLog.objects.create(
+        user=user,
+        organization=staff_member.organization,
+        email=user.email,
+        role=staff_member.role.name,
+        ip_address=ip_address or None,
+        user_agent=(request.META.get("HTTP_USER_AGENT") or "")[:512],
+    )
+
+
 class LoginView(APIView):
     """
     POST /api/auth/login/
@@ -416,6 +440,8 @@ class LoginView(APIView):
         # Update last login
         from django.contrib.auth.models import update_last_login
         update_last_login(None, user)
+
+        _record_operator_login(user, active_memberships, request)
 
         return Response(
             {
@@ -984,3 +1010,34 @@ class ReinviteView(APIView):
 
 
 
+
+
+@extend_schema(tags=["Operator Login Logs"])
+class LoginLogViewSet(
+    mixins.ListModelMixin,
+    mixins.RetrieveModelMixin,
+    viewsets.GenericViewSet,
+):
+    """Read-only sign-in history of organization operators. Super-admin only."""
+
+    serializer_class = LoginLogSerializer
+    permission_classes = [IsSuperAdmin]
+    filter_backends = [filters.SearchFilter, filters.OrderingFilter]
+    search_fields = [
+        "email",
+        "organization__name",
+        "user__first_name",
+        "user__last_name",
+    ]
+    ordering_fields = ["created_at", "email", "organization__name"]
+    ordering = ["-created_at"]
+
+    def get_queryset(self):
+        queryset = LoginLog.objects.select_related("organization", "user")
+        org_id = self.request.query_params.get("organization")
+        if org_id:
+            queryset = queryset.filter(organization_id=org_id)
+        role = self.request.query_params.get("role")
+        if role:
+            queryset = queryset.filter(role=role)
+        return queryset

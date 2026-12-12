@@ -152,3 +152,32 @@ class InviteToken(models.Model):
     def __str__(self):
         status = 'revoked' if self.is_revoked else 'active'
         return f"InviteToken #{self.attempt_number} for {self.user.email} [{status}]"
+
+
+class LoginLog(models.Model):
+    """A sign-in record for an organization operator (admin or trainer)."""
+
+    user = models.ForeignKey(
+        User, null=True, blank=True, on_delete=models.SET_NULL, related_name='login_logs'
+    )
+    organization = models.ForeignKey(
+        'organizations.Organization',
+        null=True, blank=True,
+        on_delete=models.SET_NULL,
+        related_name='login_logs',
+    )
+    email = models.EmailField()
+    role = models.CharField(max_length=50, blank=True, default='')
+    ip_address = models.GenericIPAddressField(null=True, blank=True)
+    user_agent = models.CharField(max_length=512, blank=True, default='')
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        indexes = [
+            models.Index(fields=['organization', '-created_at']),
+            models.Index(fields=['email', '-created_at']),
+        ]
+
+    def __str__(self):
+        return f"{self.email} login at {self.created_at:%Y-%m-%d %H:%M}"
