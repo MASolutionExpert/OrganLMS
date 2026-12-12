@@ -9,6 +9,49 @@ COMPOSE_FILE="$INSTALL_DIR/deploy/docker-compose.prod.yml"
 LOG_DIR="${ORGANLMS_LOG_DIR:-/var/log/organlms}"
 LOG_FILE=""
 
+# Docker Hub sometimes rejects manifest requests with HTTP 403. These helpers
+# try Docker Hub first, then public mirrors, and tag the result with the
+# original image name so Docker Compose uses the local copy.
+organlms_mirrors() {
+  printf '%s\n' ${ORGANLMS_DOCKER_MIRRORS:-"mirror.gcr.io/library public.ecr.aws/docker/library"}
+}
+
+organlms_pull_image() {
+  local image="$1" attempt mirrored mirror retry_delay="${ORGANLMS_PULL_RETRY_DELAY:-3}"
+  if docker image inspect "$image" >/dev/null 2>&1; then
+    write_log "INFO  Image $image is already available locally."
+    return 0
+  fi
+  for attempt in 1 2 3; do
+    if docker pull "$image"; then
+      return 0
+    fi
+    write_log "WARN  Docker Hub pull failed for $image (attempt $attempt)."
+    [[ "$attempt" -lt 3 ]] && sleep "$retry_delay"
+  done
+  for mirror in $(organlms_mirrors); do
+    mirrored="$mirror/$image"
+    write_log "INFO  Trying mirror $mirrored."
+    if docker pull "$mirrored"; then
+      docker tag "$mirrored" "$image"
+      write_log "INFO  Tagged $mirrored as $image."
+      return 0
+    fi
+  done
+  return 1
+}
+
+organlms_pull_base_images() {
+  local project_dir="$1" dockerfile image
+  for dockerfile in "$project_dir/Dockerfile" "$project_dir/Dockerfile.web"; do
+    [[ -f "$dockerfile" ]] || continue
+    while read -r image; do
+      [[ -n "$image" ]] || continue
+      organlms_pull_image "$image" || return 1
+    done < <(awk 'tolower($1) == "from" {print $2}' "$dockerfile" | grep -v '\$' || true)
+  done
+}
+
 setup_logging() {
   if ! install -d -m 0750 "$LOG_DIR" 2>/dev/null; then
     LOG_DIR="$SOURCE_DIR/logs"
@@ -209,8 +252,10 @@ chmod 600 "$INSTALL_DIR/.env"
 cd "$INSTALL_DIR"
 log "Downloading images and building the application"
 compose=(docker compose --env-file "$INSTALL_DIR/.env" -f "$COMPOSE_FILE")
-"${compose[@]}" pull db redis
-"${compose[@]}" build --pull backend web
+organlms_pull_image "postgres:16-alpine" || fail "Could not download postgres:16-alpine from Docker Hub or its mirrors."
+organlms_pull_image "redis:7-alpine" || fail "Could not download redis:7-alpine from Docker Hub or its mirrors."
+organlms_pull_base_images "$INSTALL_DIR" || fail "Could not download the base images needed to build the application."
+"${compose[@]}" build backend web
 "${compose[@]}" up -d db redis
 "${compose[@]}" up -d --no-build backend celery beat web
 

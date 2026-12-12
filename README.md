@@ -65,7 +65,7 @@ OrganLMS یک پروژه واقعی و مستقل است. در این نسخه،
 برای آخرین نسخه پیش‌انتشار تأییدنشده:
 
 ```bash
-git clone --branch v1.1.0-rc.3 --depth 1 https://github.com/MASolutionExpert/OrganLMS.git
+git clone --branch v1.1.0-rc.5 --depth 1 https://github.com/MASolutionExpert/OrganLMS.git
 cd OrganLMS
 ```
 
@@ -103,6 +103,16 @@ tail -f /var/log/organlms/install-20260712T101500Z.log
 
 ```bash
 sudo ORGANLMS_LOG_DIR=/srv/logs/organlms bash deploy/install.sh
+```
+
+### نکته درباره خطای 403 در Docker Hub
+
+بعضی سرورها در دریافت تصویر از Docker Hub خطای `403 Forbidden` می‌گیرند. نصب‌کننده در این حالت به‌صورت خودکار تصویرها را از `mirror.gcr.io` و `public.ecr.aws` می‌گیرد و آن‌ها را با نام اصلی روی همین سرور ذخیره می‌کند. اگر هیچ‌کدام در دسترس نبود، نصب با خطا متوقف می‌شود و نام تصویر مشکل‌دار در لاگ ثبت می‌شود.
+
+برای تعیین آینه‌های دلخواه از متغیر `ORGANLMS_DOCKER_MIRRORS` استفاده کنید:
+
+```bash
+sudo ORGANLMS_DOCKER_MIRRORS="mirror.gcr.io/library" bash deploy/install.sh
 ```
 
 ### ۳. بررسی پایان نصب
@@ -154,12 +164,19 @@ bash deploy/backup.sh
 
 ## به‌روزرسانی به نسخه دیگر
 
+برای به‌روزرسانی نیازی به کلون دوباره، تغییر دستور کلون یا دانلود دوباره کل پروژه نیست. در همان پوشه نصب اجرا کنید:
+
 ```bash
 cd /opt/organlms
-bash deploy/update.sh v1.1.0-rc.3
+bash deploy/update.sh v1.1.0-rc.5
 ```
 
 اسکریپت ابتدا پشتیبان می‌گیرد، سپس نسخه درخواستی را دریافت، تصویرها را بازسازی، migrationها را اجرا و سرویس‌ها را دوباره بالا می‌آورد.
+
+- `git fetch` فقط فایل‌ها و commitهای تغییرکرده را می‌گیرد، نه کل پروژه را.
+- داده‌های دیتابیس، فایل‌های آپلودی و تنظیمات در `.env` و volumeهای Docker می‌مانند و با به‌روزرسانی پاک نمی‌شوند.
+- لایه‌های Docker بدون تغییر دوباره استفاده می‌شوند؛ فقط لایه‌های تغییرکرده دوباره ساخته می‌شوند.
+- برای دیدن نسخه‌های موجود: `git tag -l "v*"` یا صفحه [Releases](https://github.com/MASolutionExpert/OrganLMS/releases).
 
 هر مرحله، خطا و کد خروج در فایل لاگ زمان‌دار داخل `/var/log/organlms` ثبت می‌شود:
 
