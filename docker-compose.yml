@@ -50,6 +50,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    entrypoint: []
     # Wait for the DB to accept connections, then migrate before serving.
     command: >
       sh -c "python manage.py migrate --noinput &&
@@ -98,6 +99,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    entrypoint: []
     command: celery -A lms_core worker -l info
     environment:
       SECRET_KEY: ${SECRET_KEY:-dev-only-insecure-key-do-not-use-in-production}

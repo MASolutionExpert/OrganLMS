@@ -1,0 +1,213 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 OrganLMS
+# SPDX-License-Identifier: Apache-2.0
+set -Eeuo pipefail
+
+SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+INSTALL_DIR="${INSTALL_DIR:-/opt/organlms}"
+COMPOSE_FILE="$INSTALL_DIR/deploy/docker-compose.prod.yml"
+
+log() { printf '\n\033[1;36m==> %s\033[0m\n' "$*"; }
+fail() { printf '\n\033[1;31mERROR: %s\033[0m\n' "$*" >&2; exit 1; }
+ask() {
+  local prompt="$1" default="${2:-}" answer
+  if [[ -n "$default" ]]; then
+    read -r -p "$prompt [$default]: " answer
+    printf '%s' "${answer:-$default}"
+  else
+    read -r -p "$prompt: " answer
+    printf '%s' "$answer"
+  fi
+}
+confirm() {
+  local answer
+  read -r -p "$1 [y/N]: " answer
+  [[ "$answer" =~ ^[Yy]$ ]]
+}
+slugify() {
+  printf '%s' "$1" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//'
+}
+valid_domain() {
+  [[ "$1" =~ ^([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$ ]]
+}
+valid_email() { [[ "$1" =~ ^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$ ]]; }
+
+if [[ "${EUID}" -ne 0 ]]; then
+  fail "Run this installer as root: sudo bash deploy/install.sh"
+fi
+if [[ ! -f /etc/os-release ]]; then
+  fail "This installer supports Debian and Ubuntu servers."
+fi
+# shellcheck disable=SC1091
+source /etc/os-release
+if [[ "${ID:-}" != "ubuntu" && "${ID:-}" != "debian" ]]; then
+  fail "Unsupported OS '${ID:-unknown}'. Use Debian or Ubuntu and install Docker manually."
+fi
+if [[ -f "$INSTALL_DIR/.env" ]]; then
+  fail "$INSTALL_DIR is already installed. Use deploy/update.sh for upgrades."
+fi
+
+log "Installing host prerequisites"
+export DEBIAN_FRONTEND=noninteractive
+apt-get update
+apt-get install -y --no-install-recommends ca-certificates curl gnupg git openssl
+install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/${ID}/gpg | gpg --dearmor --yes -o /etc/apt/keyrings/docker.gpg
+chmod a+r /etc/apt/keyrings/docker.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/${ID} ${VERSION_CODENAME} stable" > /etc/apt/sources.list.d/docker.list
+apt-get update
+apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+systemctl enable --now docker
+
+log "Collecting production configuration"
+DOMAIN="$(ask 'Public domain (for example lms.example.com)')"
+valid_domain "$DOMAIN" || fail "The domain is not valid."
+ACME_EMAIL="$(ask 'Email for TLS certificate expiry notices')"
+valid_email "$ACME_EMAIL" || fail "The email is not valid."
+ORG_NAME="$(ask 'First organization name')"
+[[ -n "$ORG_NAME" ]] || fail "Organization name is required."
+ORG_SLUG="$(ask 'Organization slug' "$(slugify "$ORG_NAME")")"
+[[ "$ORG_SLUG" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || fail "Slug must contain lowercase letters, numbers and hyphens."
+ADMIN_EMAIL="$(ask 'First administrator email')"
+valid_email "$ADMIN_EMAIL" || fail "Administrator email is not valid."
+ADMIN_FIRST_NAME="$(ask 'Administrator first name' 'Admin')"
+ADMIN_LAST_NAME="$(ask 'Administrator last name')"
+read -r -s -p "Administrator password: " ADMIN_PASSWORD; echo
+[[ ${#ADMIN_PASSWORD} -ge 12 ]] || fail "Use a password with at least 12 characters."
+
+EMAIL_MODE="$(ask 'Email delivery method (smtp, ses, console)' 'console')"
+case "$EMAIL_MODE" in
+  smtp)
+    EMAIL_HOST="$(ask 'SMTP host')"
+    EMAIL_PORT="$(ask 'SMTP port' '587')"
+    EMAIL_USER="$(ask 'SMTP username')"
+    read -r -s -p "SMTP password: " EMAIL_PASSWORD; echo
+    DEFAULT_FROM_EMAIL="$(ask 'Sender email' "$EMAIL_USER")"
+    EMAIL_ENV="EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
+EMAIL_HOST=$EMAIL_HOST
+EMAIL_PORT=$EMAIL_PORT
+EMAIL_USE_TLS=True
+EMAIL_HOST_USER=$EMAIL_USER
+EMAIL_HOST_PASSWORD=$EMAIL_PASSWORD"
+    ;;
+  ses)
+    AWS_SES_ACCESS_KEY_ID="$(ask 'AWS SES access key ID')"
+    read -r -s -p "AWS SES secret access key: " AWS_SES_SECRET_ACCESS_KEY; echo
+    AWS_SES_REGION="$(ask 'AWS SES region' 'ap-south-1')"
+    DEFAULT_FROM_EMAIL="$(ask 'Sender email')"
+    EMAIL_ENV="EMAIL_BACKEND=amazon_ses.EmailBackend
+AWS_SES_ACCESS_KEY_ID=$AWS_SES_ACCESS_KEY_ID
+AWS_SES_SECRET_ACCESS_KEY=$AWS_SES_SECRET_ACCESS_KEY
+AWS_SES_REGION=$AWS_SES_REGION"
+    ;;
+  console)
+    DEFAULT_FROM_EMAIL="$(ask 'Sender email' "noreply@$DOMAIN")"
+    EMAIL_ENV="EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend"
+    ;;
+  *) fail "Email method must be smtp, ses or console." ;;
+esac
+
+STORAGE_MODE="$(ask 'File storage (local, s3)' 'local')"
+case "$STORAGE_MODE" in
+  local) STORAGE_ENV="USE_S3=False" ;;
+  s3)
+    AWS_S3_ACCESS_KEY_ID="$(ask 'S3 access key ID')"
+    read -r -s -p "S3 secret access key: " AWS_S3_SECRET_ACCESS_KEY; echo
+    AWS_STORAGE_BUCKET_NAME="$(ask 'S3 bucket name')"
+    AWS_S3_REGION_NAME="$(ask 'S3 region' 'ap-south-1')"
+    STORAGE_ENV="USE_S3=True
+AWS_S3_ACCESS_KEY_ID=$AWS_S3_ACCESS_KEY_ID
+AWS_S3_SECRET_ACCESS_KEY=$AWS_S3_SECRET_ACCESS_KEY
+AWS_STORAGE_BUCKET_NAME=$AWS_STORAGE_BUCKET_NAME
+AWS_S3_REGION_NAME=$AWS_S3_REGION_NAME"
+    ;;
+  *) fail "Storage must be local or s3." ;;
+esac
+
+if ! getent ahostsv4 "$DOMAIN" >/dev/null; then
+  fail "The domain does not resolve. Point its DNS A record to this server and run again."
+fi
+if ! confirm "Continue with the installation?"; then
+  fail "Installation cancelled."
+fi
+
+log "Copying the project to $INSTALL_DIR"
+install -d -m 0755 "$INSTALL_DIR"
+if [[ "$SOURCE_DIR" != "$INSTALL_DIR" ]]; then
+  tar -C "$SOURCE_DIR" \
+    --exclude='./.env' --exclude='./.venv' \
+    --exclude='./frontend/node_modules' --exclude='./backups' \
+    -cf - . | tar -C "$INSTALL_DIR" -xf -
+fi
+chmod 0755 "$INSTALL_DIR/deploy/"*.sh
+
+log "Writing protected production configuration"
+SECRET_KEY="$(openssl rand -hex 48)"
+DB_PASSWORD="$(openssl rand -hex 24)"
+RELEASE_VERSION="$(git -C "$SOURCE_DIR" describe --tags --exact-match 2>/dev/null || echo local)"
+cat > "$INSTALL_DIR/.env" <<EOF
+DOMAIN=$DOMAIN
+ACME_EMAIL=$ACME_EMAIL
+RELEASE_VERSION=$RELEASE_VERSION
+SECRET_KEY=$SECRET_KEY
+DEBUG=False
+ALLOWED_HOSTS=$DOMAIN
+FRONTEND_URL=https://$DOMAIN
+BACKEND_PUBLIC_URL=https://$DOMAIN
+CSRF_TRUSTED_ORIGINS=https://$DOMAIN
+CORS_ALLOWED_ORIGINS=https://$DOMAIN
+SECURE_SSL_REDIRECT=False
+SESSION_COOKIE_SECURE=True
+CSRF_COOKIE_SECURE=True
+SECURE_HSTS_SECONDS=31536000
+DB_NAME=lms_db
+DB_USER=organlms
+DB_PASSWORD=$DB_PASSWORD
+$EMAIL_ENV
+DEFAULT_FROM_EMAIL=$DEFAULT_FROM_EMAIL
+$STORAGE_ENV
+EOF
+chmod 600 "$INSTALL_DIR/.env"
+
+cd "$INSTALL_DIR"
+log "Downloading images and building the application"
+docker compose -f "$COMPOSE_FILE" pull db redis
+docker compose -f "$COMPOSE_FILE" build --pull backend web
+docker compose -f "$COMPOSE_FILE" up -d db redis
+docker compose -f "$COMPOSE_FILE" up -d --no-build backend celery beat web
+
+log "Waiting for the API"
+backend_id="$(docker compose -f "$COMPOSE_FILE" ps -q backend)"
+for _ in $(seq 1 60); do
+  health="$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "$backend_id" 2>/dev/null || true)"
+  [[ "$health" == "healthy" ]] && break
+  [[ "$health" == "unhealthy" ]] && fail "The backend container is unhealthy. Check its logs."
+  sleep 2
+done
+[[ "${health:-}" == "healthy" ]] || fail "The backend did not become healthy. Check its logs."
+docker compose -f "$COMPOSE_FILE" exec -T backend python manage.py migrate --noinput
+
+log "Creating the first organization and administrator"
+docker compose -f "$COMPOSE_FILE" exec -T \
+  -e ORGANLMS_ADMIN_PASSWORD="$ADMIN_PASSWORD" \
+  backend python manage.py create_initial_organization \
+  --name "$ORG_NAME" --slug "$ORG_SLUG" --admin-email "$ADMIN_EMAIL" \
+  --first-name "$ADMIN_FIRST_NAME" --last-name "$ADMIN_LAST_NAME"
+
+unset ADMIN_PASSWORD DB_PASSWORD SECRET_KEY AWS_S3_SECRET_ACCESS_KEY AWS_SECRET_ACCESS_KEY EMAIL_PASSWORD
+log "Waiting for the HTTPS certificate and application"
+for _ in $(seq 1 30); do
+  if curl -fsS --max-time 10 "https://$DOMAIN/api/schema/" >/dev/null; then
+    printf '\n\033[1;32mInstallation completed.\033[0m\n'
+    printf 'Application: https://%s\n' "$DOMAIN"
+    printf 'Admin panel: https://%s/admin/\n' "$DOMAIN"
+    printf 'Project path: %s\n' "$INSTALL_DIR"
+    printf 'Backup command: cd %s && bash deploy/backup.sh\n' "$INSTALL_DIR"
+    exit 0
+  fi
+  sleep 10
+done
+
+printf '\nThe application started, but HTTPS did not become ready.\n' >&2
+printf 'Check DNS, ports 80/443 and logs: docker compose -f %s logs web\n' "$COMPOSE_FILE" >&2
+exit 1

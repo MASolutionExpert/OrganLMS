@@ -23,6 +23,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy only the project files needed at runtime.
 COPY LICENSE NOTICE ./
+COPY deploy/entrypoint.sh /usr/local/bin/organlms-entrypoint
+RUN chmod +x /usr/local/bin/organlms-entrypoint
 COPY manage.py ./
 COPY lms_core ./lms_core
 COPY accounts ./accounts
@@ -42,4 +44,5 @@ USER app
 
 EXPOSE 8000
 
+ENTRYPOINT ["organlms-entrypoint"]
 CMD ["gunicorn", "lms_core.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "3", "--access-logfile", "-"]

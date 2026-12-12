@@ -3,6 +3,7 @@
 
 import datetime
 import getpass
+import os
 import sys
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
@@ -96,7 +97,11 @@ class Command(BaseCommand):
         admin_email = (options.get("admin_email") or "").strip()
         email = (options.get("email") or "").strip() or admin_email or "admin@lms.local"
         batch_name = (options.get("batch_name") or "").strip()
-        password = options.get("admin_password") or options.get("password") or ""
+        password = (
+            options.get("admin_password")
+            or options.get("password")
+            or os.getenv("ORGANLMS_ADMIN_PASSWORD", "")
+        )
         first_name = (options.get("first_name") or "Admin").strip()
         last_name = (options.get("last_name") or "").strip()
         make_superuser = not options.get("no_superuser", False)
