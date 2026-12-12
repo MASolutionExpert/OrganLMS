@@ -65,7 +65,7 @@ OrganLMS یک پروژه واقعی و مستقل است. در این نسخه،
 برای آخرین نسخه پیش‌انتشار تأییدنشده:
 
 ```bash
-git clone --branch v1.1.0-rc.5 --depth 1 https://github.com/MASolutionExpert/OrganLMS.git
+git clone --branch v1.1.0-rc.6 --depth 1 https://github.com/MASolutionExpert/OrganLMS.git
 cd OrganLMS
 ```
 
@@ -114,6 +114,17 @@ sudo ORGANLMS_LOG_DIR=/srv/logs/organlms bash deploy/install.sh
 ```bash
 sudo ORGANLMS_DOCKER_MIRRORS="mirror.gcr.io/library" bash deploy/install.sh
 ```
+
+### ادامه نصب نیمه‌کاره
+
+اگر نصب قبلی وسط کار متوقف شده باشد، پوشه `/opt/organlms` و فایل `.env` باقی می‌مانند. در این حالت نصب‌کننده را دوباره اجرا کنید:
+
+```bash
+cd /opt/organlms
+sudo bash deploy/install.sh
+```
+
+نصب‌کننده می‌بیند که هیچ کانتینری وجود ندارد، پس نصب نیمه‌کاره را ادامه می‌دهد. تنظیمات موجود در `.env` حفظ می‌شود و فقط اطلاعات سازمان و مدیر اول را دوباره می‌پرسد. اگر کانتینرها از قبل وجود داشته باشند، نصب‌کننده خطا می‌دهد و باید از `deploy/update.sh` برای به‌روزرسانی استفاده کنید.
 
 ### ۳. بررسی پایان نصب
 
@@ -168,7 +179,7 @@ bash deploy/backup.sh
 
 ```bash
 cd /opt/organlms
-bash deploy/update.sh v1.1.0-rc.5
+bash deploy/update.sh v1.1.0-rc.6
 ```
 
 اسکریپت ابتدا پشتیبان می‌گیرد، سپس نسخه درخواستی را دریافت، تصویرها را بازسازی، migrationها را اجرا و سرویس‌ها را دوباره بالا می‌آورد.

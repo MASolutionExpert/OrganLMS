@@ -141,10 +141,16 @@ if grep -q '^RELEASE_VERSION=' .env; then
 else
   printf 'RELEASE_VERSION=%s\n' "$VERSION" >> .env
 fi
-log "Building images"
+log "Downloading images"
+organlms_pull_image "postgres:16-alpine" || fail "Could not download postgres:16-alpine from Docker Hub or its mirrors."
+organlms_pull_image "redis:7-alpine" || fail "Could not download redis:7-alpine from Docker Hub or its mirrors."
 organlms_pull_base_images "$PROJECT_DIR" || fail "Could not download the base images needed to build the application."
+
+log "Building images"
 "${compose[@]}" build backend web
+
 log "Starting the application services"
+"${compose[@]}" up -d db redis
 "${compose[@]}" up -d --no-build backend celery beat web
 
 log "Waiting for the API"

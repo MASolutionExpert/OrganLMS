@@ -114,8 +114,17 @@ source /etc/os-release
 if [[ "${ID:-}" != "ubuntu" && "${ID:-}" != "debian" ]]; then
   fail "Unsupported OS '${ID:-unknown}'. Use Debian or Ubuntu and install Docker manually."
 fi
+# An installation is complete when its containers exist. When the .env file is
+# there but no container exists, the previous installation stopped halfway, so
+# this run continues it instead of asking for a full reinstall.
+RESUME=false
 if [[ -f "$INSTALL_DIR/.env" ]]; then
-  fail "$INSTALL_DIR is already installed. Use deploy/update.sh for upgrades."
+  existing_containers="$(docker ps -a --filter "label=com.docker.compose.project=organlms" -q 2>/dev/null || true)"
+  if [[ -n "$existing_containers" ]]; then
+    fail "$INSTALL_DIR is already installed. Use deploy/update.sh for upgrades."
+  fi
+  RESUME=true
+  write_log "INFO  Found an incomplete installation in $INSTALL_DIR. The run will continue it."
 fi
 write_log "INFO  Installation started (install dir: $INSTALL_DIR)"
 
@@ -132,10 +141,16 @@ apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin do
 systemctl enable --now docker
 
 log "Collecting production configuration"
-DOMAIN="$(ask 'Public domain (for example lms.example.com)')"
-valid_domain "$DOMAIN" || fail "The domain is not valid."
-ACME_EMAIL="$(ask 'Email for TLS certificate expiry notices')"
-valid_email "$ACME_EMAIL" || fail "The email is not valid."
+if [[ "$RESUME" == true ]]; then
+  DOMAIN="$(awk -F= '/^DOMAIN=/{print $2; exit}' "$INSTALL_DIR/.env")"
+  [[ -n "$DOMAIN" ]] || fail "The existing $INSTALL_DIR/.env has no DOMAIN value."
+  log "Reusing the configuration in $INSTALL_DIR/.env for domain $DOMAIN"
+else
+  DOMAIN="$(ask 'Public domain (for example lms.example.com)')"
+  valid_domain "$DOMAIN" || fail "The domain is not valid."
+  ACME_EMAIL="$(ask 'Email for TLS certificate expiry notices')"
+  valid_email "$ACME_EMAIL" || fail "The email is not valid."
+fi
 ORG_NAME="$(ask 'First organization name')"
 [[ -n "$ORG_NAME" ]] || fail "Organization name is required."
 ORG_SLUG="$(ask 'Organization slug' "$(slugify "$ORG_NAME")")"
@@ -147,6 +162,7 @@ ADMIN_LAST_NAME="$(ask 'Administrator last name')"
 read -r -s -p "Administrator password: " ADMIN_PASSWORD; echo
 [[ ${#ADMIN_PASSWORD} -ge 12 ]] || fail "Use a password with at least 12 characters."
 
+if [[ "$RESUME" != true ]]; then
 EMAIL_MODE="$(ask 'Email delivery method (smtp, ses, console)' 'console')"
 case "$EMAIL_MODE" in
   smtp)
@@ -197,15 +213,22 @@ AWS_S3_REGION_NAME=$AWS_S3_REGION_NAME"
     ;;
   *) fail "Storage must be local or s3." ;;
 esac
+fi
 
 write_log "INFO  Domain: $DOMAIN"
-write_log "INFO  Email method: $EMAIL_MODE"
-write_log "INFO  Storage method: $STORAGE_MODE"
+if [[ "$RESUME" == true ]]; then
+  write_log "INFO  The existing email and storage settings were kept."
+else
+  write_log "INFO  Email method: $EMAIL_MODE"
+  write_log "INFO  Storage method: $STORAGE_MODE"
+fi
 if ! getent ahostsv4 "$DOMAIN" >/dev/null; then
   fail "The domain does not resolve. Point its DNS A record to this server and run again."
 fi
-if ! confirm "Continue with the installation?"; then
-  fail "Installation cancelled."
+if [[ "$RESUME" == true ]]; then
+  confirm "Continue and complete the installation?" || fail "Installation cancelled."
+else
+  confirm "Continue with the installation?" || fail "Installation cancelled."
 fi
 
 log "Copying the project to $INSTALL_DIR"
@@ -219,9 +242,16 @@ fi
 chmod 0755 "$INSTALL_DIR/deploy/"*.sh
 
 log "Writing protected production configuration"
+RELEASE_VERSION="$(git -C "$SOURCE_DIR" describe --tags --exact-match 2>/dev/null || echo local)"
+if [[ "$RESUME" == true ]]; then
+  if grep -q '^RELEASE_VERSION=' "$INSTALL_DIR/.env"; then
+    sed -i "s/^RELEASE_VERSION=.*/RELEASE_VERSION=$RELEASE_VERSION/" "$INSTALL_DIR/.env"
+  else
+    printf 'RELEASE_VERSION=%s\n' "$RELEASE_VERSION" >> "$INSTALL_DIR/.env"
+  fi
+else
 SECRET_KEY="$(openssl rand -hex 48)"
 DB_PASSWORD="$(openssl rand -hex 24)"
-RELEASE_VERSION="$(git -C "$SOURCE_DIR" describe --tags --exact-match 2>/dev/null || echo local)"
 cat > "$INSTALL_DIR/.env" <<EOF
 DOMAIN=$DOMAIN
 ACME_EMAIL=$ACME_EMAIL
@@ -248,6 +278,7 @@ DEFAULT_FROM_EMAIL=$DEFAULT_FROM_EMAIL
 $STORAGE_ENV
 EOF
 chmod 600 "$INSTALL_DIR/.env"
+fi
 
 cd "$INSTALL_DIR"
 log "Downloading images and building the application"
@@ -271,11 +302,14 @@ done
 "${compose[@]}" exec -T backend python manage.py migrate --noinput
 
 log "Creating the first organization and administrator"
-"${compose[@]}" exec -T \
+if ! "${compose[@]}" exec -T \
   -e ORGANLMS_ADMIN_PASSWORD="$ADMIN_PASSWORD" \
   backend python manage.py create_initial_organization \
   --name "$ORG_NAME" --slug "$ORG_SLUG" --admin-email "$ADMIN_EMAIL" \
-  --first-name "$ADMIN_FIRST_NAME" --last-name "$ADMIN_LAST_NAME"
+  --first-name "$ADMIN_FIRST_NAME" --last-name "$ADMIN_LAST_NAME"; then
+  write_log "WARN the first organization was not created; it may already exist"
+  log "The first organization was not created. It may already exist."
+fi
 
 unset ADMIN_PASSWORD DB_PASSWORD SECRET_KEY AWS_S3_SECRET_ACCESS_KEY AWS_SECRET_ACCESS_KEY EMAIL_PASSWORD
 log "Waiting for the HTTPS certificate and application"
