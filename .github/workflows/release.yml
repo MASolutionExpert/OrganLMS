@@ -69,7 +69,7 @@ jobs:
 
       - name: Build and push pre-release images
         if: needs.validate.outputs.prerelease == 'true'
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: Dockerfile
@@ -82,7 +82,7 @@ jobs:
 
       - name: Build and push stable backend image
         if: needs.validate.outputs.prerelease == 'false'
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: Dockerfile
@@ -97,7 +97,7 @@ jobs:
 
       - name: Build and push pre-release web image
         if: needs.validate.outputs.prerelease == 'true'
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: Dockerfile.web
@@ -112,7 +112,7 @@ jobs:
 
       - name: Build and push stable web image
         if: needs.validate.outputs.prerelease == 'false'
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: Dockerfile.web
