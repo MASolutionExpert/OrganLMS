@@ -56,45 +56,14 @@ coverage.xml
 
 
 # ============================================================
-# Flutter / Dart
+# Build output
 # ============================================================
-.dart_tool/
-.flutter-plugins-dependencies
-.pub-cache/
-.pub/
-
 build/
 **/build/
 
 coverage/
 
-**/doc/api/
-**/ios/Flutter/.last_build_id
-
 *.swp
-
-# Flutter obfuscation / symbolication
-app.*.symbols
-app.*.map.json
-
-# Android build artifacts
-/android/app/debug/
-/android/app/profile/
-/android/app/release/
-
-# Widget Preview
-.widget_preview/
-
-
-# ============================================================
-# Flutter / iOS / Android
-# ============================================================
-.build/
-.buildlog/
-.history
-.svn/
-.swiftpm/
-migrate_working_dir/
 
 
 # ============================================================

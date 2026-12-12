@@ -4,7 +4,7 @@ SPDX-License-Identifier: Apache-2.0
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="600" viewBox="0 0 1280 600" role="img" aria-labelledby="title desc">
   <title id="title">OrganLMS architecture</title>
-  <desc id="desc">The web app and the Flutter mobile app call the Django REST API with JWT. The API stores data in PostgreSQL, uploads on local disk or S3, and queues jobs in Redis. A Celery worker picks jobs from Redis and sends email through Amazon SES or SMTP.</desc>
+  <desc id="desc">The web app calls the Django REST API with JWT. The API stores data in PostgreSQL, uploads on local disk or S3, and queues jobs in Redis. A Celery worker picks jobs from Redis and sends email through Amazon SES or SMTP.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0B1222"/>
@@ -33,7 +33,6 @@ SPDX-License-Identifier: Apache-2.0
 
     <!-- Connection paths (reused for the flowing lines and the moving packets) -->
     <path id="e-web"     d="M262 200 C 312 200, 310 250, 362 250"/>
-    <path id="e-mobile"  d="M262 420 C 312 420, 310 370, 362 370"/>
     <path id="e-db"      d="M642 250 C 692 250, 690 105, 742 105"/>
     <path id="e-files"   d="M642 310 L 742 310"/>
     <path id="e-redis"   d="M642 370 C 692 370, 690 515, 742 515"/>
@@ -77,7 +76,6 @@ SPDX-License-Identifier: Apache-2.0
 
     <!-- Base lines -->
     <use href="#e-web" class="base"/>
-    <use href="#e-mobile" class="base"/>
     <use href="#e-db" class="base"/>
     <use href="#e-files" class="base"/>
     <use href="#e-redis" class="base"/>
@@ -86,7 +84,6 @@ SPDX-License-Identifier: Apache-2.0
 
     <!-- Flowing dashed lines -->
     <use href="#e-web" class="flow" stroke="#3BBFC4"/>
-    <use href="#e-mobile" class="flow" stroke="#3BBFC4"/>
     <use href="#e-db" class="flow" stroke="#6CC25E"/>
     <use href="#e-files" class="flow" stroke="#F0912F"/>
     <use href="#e-redis" class="flow" stroke="#E2507A"/>
@@ -97,8 +94,6 @@ SPDX-License-Identifier: Apache-2.0
     <g filter="url(#glow)">
       <circle r="6" fill="#3BBFC4"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#e-web"/></animateMotion></circle>
       <circle r="4.5" fill="#FFFFFF"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#e-web"/></animateMotion></circle>
-      <circle r="6" fill="#3BBFC4"><animateMotion dur="2.8s" begin="0.6s" repeatCount="indefinite"><mpath href="#e-mobile"/></animateMotion></circle>
-      <circle r="4.5" fill="#FFFFFF"><animateMotion dur="2.8s" begin="2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#e-mobile"/></animateMotion></circle>
       <circle r="6" fill="#6CC25E"><animateMotion dur="2.2s" begin="0.3s" repeatCount="indefinite"><mpath href="#e-db"/></animateMotion></circle>
       <circle r="6" fill="#F0912F"><animateMotion dur="1.8s" begin="1s" repeatCount="indefinite"><mpath href="#e-files"/></animateMotion></circle>
       <circle r="6" fill="#E2507A"><animateMotion dur="2.6s" begin="0.8s" repeatCount="indefinite"><mpath href="#e-redis"/></animateMotion></circle>
@@ -108,7 +103,6 @@ SPDX-License-Identifier: Apache-2.0
 
     <!-- Edge labels -->
     <text class="t-edge" x="272" y="186">HTTPS · JWT</text>
-    <text class="t-edge" x="272" y="446">HTTPS · JWT</text>
     <text class="t-edge" x="662" y="160">SQL</text>
     <text class="t-edge" x="666" y="300">files</text>
     <text class="t-edge" x="662" y="470">jobs</text>
@@ -121,12 +115,6 @@ SPDX-License-Identifier: Apache-2.0
       <text class="t-icon" x="18" y="44">🖥️</text>
       <text class="t-name" x="54" y="42">Web app</text>
       <text class="t-meta" x="18" y="72">React 19 · TypeScript · Vite</text>
-    </g>
-    <g transform="translate(40 370)">
-      <rect width="222" height="100" rx="16" fill="url(#card)" stroke="#3BBFC4" stroke-opacity="0.7" stroke-width="1.5"/>
-      <text class="t-icon" x="18" y="44">📱</text>
-      <text class="t-name" x="54" y="42">Mobile app</text>
-      <text class="t-meta" x="18" y="72">Flutter · Android &amp; iOS</text>
     </g>
 
     <!-- API -->

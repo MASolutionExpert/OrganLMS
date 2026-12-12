@@ -15,13 +15,12 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15%2B-4169E1?logo=postgresql&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
-![Flutter](https://img.shields.io/badge/Flutter-mobile-02569B?logo=flutter&logoColor=white)
 
 [**Screenshots**](#-screenshots) · [**Quickstart**](#-quickstart) · [**Editions**](#-editions) · [**Architecture**](#-architecture) · [**API**](#-api) · [**Contributing**](#-contributing)
 
 </div>
 
-**OrganLMS** is a free, self-hosted learning platform for institutes and training teams. Build structured courses, enrol learners in batches, grade their work and follow their progress, on the web and on Android and iOS.
+**OrganLMS** is a free, self-hosted learning platform for institutes and training teams. Build structured courses, enrol learners in batches, grade their work and follow their progress, on the web.
 
 ---
 
@@ -49,11 +48,11 @@
     </td>
     <td width="33%" valign="top">
       <h4>🗺️ Guided learner roadmap</h4>
-      Students follow a step-by-step roadmap on the web or the mobile app, track completion and earn points and levels.
+      Students follow a step-by-step roadmap on the web, track completion and earn points and levels.
     </td>
     <td width="33%" valign="top">
       <h4>🔌 API-first</h4>
-      A documented REST API (OpenAPI 3, Swagger UI and ReDoc) with JWT auth powers the web app, the mobile app and your own integrations.
+      A documented REST API (OpenAPI 3, Swagger UI and ReDoc) with JWT auth powers the web app and your own integrations.
     </td>
   </tr>
 </table>
@@ -107,16 +106,6 @@
   </tr>
 </table>
 
-### 📱 Mobile app (Android &amp; iOS)
-
-<p align="center">
-  <img src=".github/assets/screenshots/mobile-login.png" alt="Mobile app sign-in" width="19%" />
-  <img src=".github/assets/screenshots/mobile-home.png" alt="Mobile app home dashboard" width="19%" />
-  <img src=".github/assets/screenshots/mobile-courses.png" alt="Mobile app course list" width="19%" />
-  <img src=".github/assets/screenshots/mobile-roadmap.png" alt="Mobile app course roadmap" width="19%" />
-  <img src=".github/assets/screenshots/mobile-progress.png" alt="Mobile app progress" width="19%" />
-</p>
-
 ---
 
 ## 🔄 How it works
@@ -140,7 +129,7 @@ This repository is the **Community edition**: free, open source and self-hosted.
 | Course builder: levels, chapters, resources, tasks, quizzes | ✅ | ✅ |
 | Prerequisites & sequential unlocking | ✅ | ✅ |
 | Trainer portal: dashboard, grading, learner progress | ✅ | ✅ |
-| Student portal & mobile app: dashboard, roadmap, progress | ✅ | ✅ |
+| Student portal: dashboard, roadmap, progress | ✅ | ✅ |
 | Points & levels | ✅ | ✅ |
 | Course completion certificates (PDF) | ✅ | ✅ |
 | Branded email notifications | ✅ | ✅ |
@@ -157,14 +146,13 @@ This repository is the **Community edition**: free, open source and self-hosted.
 ## 📐 Architecture
 
 <p align="center">
-  <img src=".github/assets/architecture.svg" alt="Architecture: the web app and Flutter mobile app call the Django REST API over HTTPS with JWT; the API uses PostgreSQL, local disk or S3 for uploads, and Redis as a task queue; a Celery worker sends email through Amazon SES or SMTP." width="100%" />
+  <img src=".github/assets/architecture.svg" alt="Architecture: the web app calls the Django REST API over HTTPS with JWT; the API uses PostgreSQL, local disk or S3 for uploads, and Redis as a task queue; a Celery worker sends email through Amazon SES or SMTP." width="100%" />
 </p>
 
 | Component | Location | Stack |
 |---|---|---|
 | Backend REST API | repository root | Python 3.13, Django 6, Django REST Framework, Celery |
 | Web frontend | [`frontend/`](frontend/) | React 19, TypeScript, Vite, Tailwind CSS 4 |
-| Student mobile app | [`student_mobile_app/`](student_mobile_app/) | Flutter (Android & iOS), learner-only: courses, lessons, tasks, quizzes and progress against the same API |
 
 ---
 
@@ -295,7 +283,7 @@ cp .env.example .env   # set VITE_API_BASE_URL, e.g. http://localhost:8000/api
 npm run dev            # http://localhost:5173
 ```
 
-The full frontend guide lives in [`frontend/README.md`](frontend/README.md). The mobile app guide, covering Flutter setup, its one environment variable, architecture, and building and releasing, lives in [`student_mobile_app/README.md`](student_mobile_app/README.md).
+The full frontend guide lives in [`frontend/README.md`](frontend/README.md).
 
 </details>
 
@@ -399,8 +387,7 @@ For architecture details, multi-tenancy flowcharts and the full endpoint referen
 | Spreadsheets | pandas, openpyxl, xlrd (bulk uploads and Excel exports) |
 | API docs | OpenAPI 3 via `drf-spectacular` (Swagger UI and ReDoc) |
 | Web frontend | React 19, TypeScript, Vite, React Router, Tailwind CSS 4 |
-| Mobile | Flutter (Dart 3.13), MVVM + Provider, go_router, Dio, Hive |
-| Tests | pytest, pytest-django, pytest-cov (backend) · Vitest (frontend) · `flutter test` (mobile) |
+| Tests | pytest, pytest-django, pytest-cov (backend) · Vitest (frontend) |
 
 <details>
 <summary><b>Project structure</b></summary>
@@ -418,14 +405,13 @@ For architecture details, multi-tenancy flowcharts and the full endpoint referen
 ├── gamification/        # Points & levels
 ├── settings/            # Shared Amazon SES client
 ├── frontend/            # React 19 + TypeScript + Vite web app (docs: frontend/README.md)
-├── student_mobile_app/  # Flutter learner app for Android and iOS (docs: student_mobile_app/README.md)
 ├── Dockerfile           # Backend API image
 ├── docker-compose.yml   # Full local stack: Postgres, Redis, API, Celery worker, frontend
 ├── pyproject.toml       # Poetry dependencies + pytest / coverage config
 └── requirements.txt     # pip dependencies (used by the Dockerfile)
 ```
 
-Each backend app has its own `README.md` with deeper notes. The frontend is documented in [`frontend/README.md`](frontend/README.md) and the mobile app in [`student_mobile_app/README.md`](student_mobile_app/README.md).
+Each backend app has its own `README.md` with deeper notes. The frontend is documented in [`frontend/README.md`](frontend/README.md).
 
 </details>
 

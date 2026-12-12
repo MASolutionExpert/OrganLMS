@@ -14,7 +14,6 @@ path = [
     "**/*.json",
     "**/*.arb",
     "poetry.lock",
-    "student_mobile_app/pubspec.lock",
     "NOTICE",
     "frontend/index.html",
     ".reuse/templates/**",
@@ -29,34 +28,7 @@ path = [
     "frontend/public/just-logo.png",
     "frontend/public/logo.png",
     "frontend/src/assets/Vector.svg",
-    "student_mobile_app/assets/app_logo.png",
-    "student_mobile_app/assets/app_logo_transparent.png",
-    "student_mobile_app/android/app/src/main/res/mipmap-*/ic_launcher.png",
-    "student_mobile_app/android/app/src/main/res/drawable-*/ic_launcher_foreground.png",
-    "student_mobile_app/ios/Runner/Assets.xcassets/AppIcon.appiconset/*.png",
     ".github/assets/screenshots/*.png",
 ]
 SPDX-FileCopyrightText = "2026 OrganLMS"
 SPDX-License-Identifier = "LicenseRef-OrganLMS-Trademark"
-
-# Written by the Flutter tool, not by this project: the plugin registrants are
-# regenerated on every build, and these are the template's own icons — the
-# `flutter_launcher_icons` block in pubspec.yaml configures Android and iOS
-# only, so macOS, Windows, web and the iOS launch image are still Flutter's.
-[[annotations]]
-path = [
-    "student_mobile_app/linux/flutter/generated_plugin_registrant.cc",
-    "student_mobile_app/linux/flutter/generated_plugin_registrant.h",
-    "student_mobile_app/linux/flutter/generated_plugins.cmake",
-    "student_mobile_app/macos/Flutter/GeneratedPluginRegistrant.swift",
-    "student_mobile_app/windows/flutter/generated_plugin_registrant.cc",
-    "student_mobile_app/windows/flutter/generated_plugin_registrant.h",
-    "student_mobile_app/windows/flutter/generated_plugins.cmake",
-    "student_mobile_app/macos/Runner/Assets.xcassets/AppIcon.appiconset/*.png",
-    "student_mobile_app/ios/Runner/Assets.xcassets/LaunchImage.imageset/*.png",
-    "student_mobile_app/web/favicon.png",
-    "student_mobile_app/web/icons/*.png",
-    "student_mobile_app/windows/runner/resources/app_icon.ico",
-]
-SPDX-FileCopyrightText = "2014 The Flutter Authors"
-SPDX-License-Identifier = "BSD-3-Clause"
