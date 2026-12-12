@@ -62,14 +62,14 @@ OrganLMS یک پروژه واقعی و مستقل است. در این نسخه،
 
 ### ۱. دریافت نسخه موردنظر
 
-برای نسخه پایدار:
+برای آخرین نسخه پیش‌انتشار تأییدنشده:
 
 ```bash
-git clone --branch v1.1.0 --depth 1 https://github.com/MASolutionExpert/OrganLMS.git
+git clone --branch v1.1.0-rc.3 --depth 1 https://github.com/MASolutionExpert/OrganLMS.git
 cd OrganLMS
 ```
 
-برای آزمایش نسخه پیش‌انتشار، برچسب `v1.1.0-rc.1` را جایگزین کنید.
+پس از انتشار نسخه پایدار و تأیید آن، برچسب پایدار (مانند `v1.1.0`) را جایگزین کنید. فهرست برچسب‌ها در صفحه [Releases](https://github.com/MASolutionExpert/OrganLMS/releases) است.
 
 ### ۲. اجرای نصب‌کننده
 
@@ -106,7 +106,7 @@ Caddy پس از اتصال دامنه، گواهی معتبر Let's Encrypt را
 
 ```bash
 cd /opt/organlms
-docker compose -f deploy/docker-compose.prod.yml logs web
+docker compose --env-file .env -f deploy/docker-compose.prod.yml logs web
 ```
 
 > در زمان نصب، `DNSSEC` یا فایروال سازمانی نباید پاسخ چالش گواهی ACME را مسدود کند.
@@ -124,9 +124,9 @@ cd /opt/organlms
 ## وضعیت و لاگ سرویس‌ها
 
 ```bash
-docker compose -f deploy/docker-compose.prod.yml ps
-docker compose -f deploy/docker-compose.prod.yml logs -f backend
-docker compose -f deploy/docker-compose.prod.yml logs -f web
+docker compose --env-file .env -f deploy/docker-compose.prod.yml ps
+docker compose --env-file .env -f deploy/docker-compose.prod.yml logs -f backend
+docker compose --env-file .env -f deploy/docker-compose.prod.yml logs -f web
 ```
 
 ## پشتیبان‌گیری
@@ -143,7 +143,7 @@ bash deploy/backup.sh
 
 ```bash
 cd /opt/organlms
-bash deploy/update.sh v1.1.0
+bash deploy/update.sh v1.1.0-rc.3
 ```
 
 اسکریپت ابتدا پشتیبان می‌گیرد، سپس نسخه درخواستی را دریافت، تصویرها را بازسازی، migrationها را اجرا و سرویس‌ها را دوباره بالا می‌آورد.

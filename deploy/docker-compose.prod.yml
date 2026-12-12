@@ -70,6 +70,9 @@ services:
       dockerfile: Dockerfile
     image: organlms-backend:${RELEASE_VERSION:-local}
     restart: unless-stopped
+    # The image entrypoint runs migrations and collectstatic; only the web
+    # process should do that, so Celery starts its command directly.
+    entrypoint: []
     command: celery -A lms_core worker -l info
     env_file:
       - ../.env
@@ -93,6 +96,7 @@ services:
       dockerfile: Dockerfile
     image: organlms-backend:${RELEASE_VERSION:-local}
     restart: unless-stopped
+    entrypoint: []
     command: celery -A lms_core beat -l info --schedule=/tmp/celerybeat-schedule
     env_file:
       - ../.env

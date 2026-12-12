@@ -366,7 +366,9 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
-STATIC_URL = "static/"
+# Must be an absolute path: the admin templates render {% static %} URLs and
+# Caddy serves them from /static/.
+STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # ── STORAGE (AWS S3 vs LOCAL) ──────────────────────────────────────────────────

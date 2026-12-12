@@ -94,8 +94,10 @@ EMAIL_HOST_PASSWORD=$EMAIL_PASSWORD"
     AWS_SES_ACCESS_KEY_ID="$(ask 'AWS SES access key ID')"
     read -r -s -p "AWS SES secret access key: " AWS_SES_SECRET_ACCESS_KEY; echo
     AWS_SES_REGION="$(ask 'AWS SES region' 'ap-south-1')"
-    DEFAULT_FROM_EMAIL="$(ask 'Sender email')"
-    EMAIL_ENV="EMAIL_BACKEND=amazon_ses.EmailBackend
+    DEFAULT_FROM_EMAIL="$(ask 'Sender email' "no-reply@$DOMAIN")"
+    # Transactional mail goes through the application's own AWS SES client, so
+    # Django only needs a fallback backend for direct mail calls.
+    EMAIL_ENV="EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend
 AWS_SES_ACCESS_KEY_ID=$AWS_SES_ACCESS_KEY_ID
 AWS_SES_SECRET_ACCESS_KEY=$AWS_SES_SECRET_ACCESS_KEY
 AWS_SES_REGION=$AWS_SES_REGION"
@@ -151,7 +153,10 @@ ACME_EMAIL=$ACME_EMAIL
 RELEASE_VERSION=$RELEASE_VERSION
 SECRET_KEY=$SECRET_KEY
 DEBUG=False
-ALLOWED_HOSTS=$DOMAIN
+# 127.0.0.1 is required by the container health check; NUM_PROXIES=1 tells
+# Django that Caddy is the only proxy in front of the application.
+ALLOWED_HOSTS=$DOMAIN,localhost,127.0.0.1
+NUM_PROXIES=1
 FRONTEND_URL=https://$DOMAIN
 BACKEND_PUBLIC_URL=https://$DOMAIN
 CSRF_TRUSTED_ORIGINS=https://$DOMAIN
@@ -171,13 +176,14 @@ chmod 600 "$INSTALL_DIR/.env"
 
 cd "$INSTALL_DIR"
 log "Downloading images and building the application"
-docker compose -f "$COMPOSE_FILE" pull db redis
-docker compose -f "$COMPOSE_FILE" build --pull backend web
-docker compose -f "$COMPOSE_FILE" up -d db redis
-docker compose -f "$COMPOSE_FILE" up -d --no-build backend celery beat web
+compose=(docker compose --env-file "$INSTALL_DIR/.env" -f "$COMPOSE_FILE")
+"${compose[@]}" pull db redis
+"${compose[@]}" build --pull backend web
+"${compose[@]}" up -d db redis
+"${compose[@]}" up -d --no-build backend celery beat web
 
 log "Waiting for the API"
-backend_id="$(docker compose -f "$COMPOSE_FILE" ps -q backend)"
+backend_id="$("${compose[@]}" ps -q backend)"
 for _ in $(seq 1 60); do
   health="$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "$backend_id" 2>/dev/null || true)"
   [[ "$health" == "healthy" ]] && break
@@ -185,10 +191,10 @@ for _ in $(seq 1 60); do
   sleep 2
 done
 [[ "${health:-}" == "healthy" ]] || fail "The backend did not become healthy. Check its logs."
-docker compose -f "$COMPOSE_FILE" exec -T backend python manage.py migrate --noinput
+"${compose[@]}" exec -T backend python manage.py migrate --noinput
 
 log "Creating the first organization and administrator"
-docker compose -f "$COMPOSE_FILE" exec -T \
+"${compose[@]}" exec -T \
   -e ORGANLMS_ADMIN_PASSWORD="$ADMIN_PASSWORD" \
   backend python manage.py create_initial_organization \
   --name "$ORG_NAME" --slug "$ORG_SLUG" --admin-email "$ADMIN_EMAIL" \
@@ -209,5 +215,5 @@ for _ in $(seq 1 30); do
 done
 
 printf '\nThe application started, but HTTPS did not become ready.\n' >&2
-printf 'Check DNS, ports 80/443 and logs: docker compose -f %s logs web\n' "$COMPOSE_FILE" >&2
+printf 'Check DNS, ports 80/443 and logs: docker compose --env-file %s/.env -f %s logs web\n' "$INSTALL_DIR" "$COMPOSE_FILE" >&2
 exit 1
