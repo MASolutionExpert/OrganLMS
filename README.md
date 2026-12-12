@@ -115,6 +115,10 @@ sudo ORGANLMS_LOG_DIR=/srv/logs/organlms bash deploy/install.sh
 sudo ORGANLMS_DOCKER_MIRRORS="mirror.gcr.io/library" bash deploy/install.sh
 ```
 
+### نکته درباره خطای 403 در نصب Docker
+
+اگر سرور به `download.docker.com` دسترسی نداشته باشد، نصب‌کننده برای کلید امضا و مخزن apt داکر به‌ترتیب آینه‌های عمومی مانند `mirrors.aliyun.com/docker-ce` و `linux-mirror.liara.ir` را امتحان می‌کند. اگر مخزن داکر از قبل روی سرور تنظیم و کارکرده باشد، همان حفظ می‌شود. در صورت شکست همه منابع، فایل مخزن قبلی بازگردانده و نصب با پیام روشن متوقف می‌شود.
+
 ### ادامه نصب نیمه‌کاره
 
 اگر نصب قبلی وسط کار متوقف شده باشد، پوشه `/opt/organlms` و فایل `.env` باقی می‌مانند. در این حالت نصب‌کننده را دوباره اجرا کنید:

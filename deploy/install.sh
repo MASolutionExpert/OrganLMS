@@ -128,16 +128,121 @@ if [[ -f "$INSTALL_DIR/.env" ]]; then
 fi
 write_log "INFO  Installation started (install dir: $INSTALL_DIR)"
 
+# Docker's download server can return HTTP 403 on some networks. These helpers
+# try the official server first and then public mirrors. A repository that
+# already works on the host is kept as it is.
+docker_repo_candidates() {
+  printf '%s\n' \
+    "https://download.docker.com/linux/${ID}" \
+    "https://mirrors.aliyun.com/docker-ce/linux/${ID}" \
+    "https://linux-mirror.liara.ir/repository/ubuntu-docker" \
+    "https://mirrors.tuna.tsinghua.edu.cn/docker-ce/linux/${ID}" \
+    "https://mirror.nju.edu.cn/docker-ce/linux/${ID}"
+}
+
+docker_key_candidates() {
+  printf '%s\n' \
+    "https://download.docker.com/linux/${ID}/gpg" \
+    "https://mirrors.aliyun.com/docker-ce/linux/${ID}/gpg" \
+    "https://mirrors.tuna.tsinghua.edu.cn/docker-ce/linux/${ID}/gpg" \
+    "https://mirror.nju.edu.cn/docker-ce/linux/${ID}/gpg" \
+    "https://mirrors.ustc.edu.cn/docker-ce/linux/${ID}/gpg"
+}
+
+existing_docker_key() {
+  local candidate
+  if [[ -f /etc/apt/sources.list.d/docker.list ]]; then
+    candidate="$(awk '/^deb[[:space:]]/ {for (i=1;i<=NF;i++) if ($i ~ /^signed-by=/) {sub(/^signed-by=/,"",$i); print $i; exit}}' /etc/apt/sources.list.d/docker.list)"
+    if [[ -n "$candidate" && -s "$candidate" ]]; then
+      printf '%s' "$candidate"
+      return 0
+    fi
+  fi
+  for candidate in /etc/apt/keyrings/docker.gpg /etc/apt/keyrings/docker.asc \
+    /etc/apt/trusted.gpg.d/docker.gpg /usr/share/keyrings/docker-archive-keyring.gpg; do
+    [[ -s "$candidate" ]] && { printf '%s' "$candidate"; return 0; }
+  done
+  return 1
+}
+
+fetch_docker_key() {
+  local url tmp
+  tmp="$(mktemp)"
+  for url in $(docker_key_candidates); do
+    write_log "INFO  Trying the Docker signing key from $url"
+    if curl -fsSL --connect-timeout 10 --max-time 60 "$url" -o "$tmp" && [[ -s "$tmp" ]]; then
+      if gpg --dearmor --yes -o /etc/apt/keyrings/docker.gpg "$tmp" 2>/dev/null && [[ -s /etc/apt/keyrings/docker.gpg ]]; then
+        chmod a+r /etc/apt/keyrings/docker.gpg
+        rm -f "$tmp"
+        return 0
+      fi
+    fi
+  done
+  rm -f "$tmp"
+  return 1
+}
+
+install_docker_packages() {
+  local key repo backup=""
+
+  if docker --version >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; then
+    write_log "INFO  Docker and Docker Compose are already installed."
+    return 0
+  fi
+
+  install -m 0755 -d /etc/apt/keyrings
+  if [[ -f /etc/apt/sources.list.d/docker.list ]]; then
+    backup="$(mktemp)"
+    cp /etc/apt/sources.list.d/docker.list "$backup"
+  fi
+
+  key="$(existing_docker_key || true)"
+  if [[ -n "$key" ]]; then
+    write_log "INFO  Using the existing Docker signing key $key"
+  elif fetch_docker_key; then
+    key="/etc/apt/keyrings/docker.gpg"
+  else
+    write_log "WARN  No Docker signing key could be downloaded."
+  fi
+
+  # A repository that is already on the host may work, so try it unchanged.
+  if [[ -n "$backup" ]]; then
+    write_log "INFO  Trying the Docker repository that is already on the host."
+    if apt-get update -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/docker.list \
+      -o Dir::Etc::sourceparts=/dev/null -o APT::Get::List-Cleanup=0 \
+      && apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin; then
+      rm -f "$backup"
+      return 0
+    fi
+  fi
+
+  for repo in $(docker_repo_candidates); do
+    if [[ -z "$key" ]]; then
+      echo "deb [arch=$(dpkg --print-architecture)] $repo ${VERSION_CODENAME} stable" > /etc/apt/sources.list.d/docker.list
+    else
+      echo "deb [arch=$(dpkg --print-architecture) signed-by=$key] $repo ${VERSION_CODENAME} stable" > /etc/apt/sources.list.d/docker.list
+    fi
+    write_log "INFO  Trying the Docker package repository $repo"
+    if apt-get update -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/docker.list \
+      -o Dir::Etc::sourceparts=/dev/null -o APT::Get::List-Cleanup=0 \
+      && apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin; then
+      [[ -n "$backup" ]] && rm -f "$backup"
+      return 0
+    fi
+  done
+
+  if [[ -n "$backup" ]]; then
+    cp "$backup" /etc/apt/sources.list.d/docker.list
+    rm -f "$backup"
+  fi
+  return 1
+}
+
 log "Installing host prerequisites"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y --no-install-recommends ca-certificates curl gnupg git openssl
-install -m 0755 -d /etc/apt/keyrings
-curl -fsSL https://download.docker.com/linux/${ID}/gpg | gpg --dearmor --yes -o /etc/apt/keyrings/docker.gpg
-chmod a+r /etc/apt/keyrings/docker.gpg
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/${ID} ${VERSION_CODENAME} stable" > /etc/apt/sources.list.d/docker.list
-apt-get update
-apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+install_docker_packages || fail "Could not install Docker. Check the network and the Docker repository."
 systemctl enable --now docker
 
 log "Collecting production configuration"
