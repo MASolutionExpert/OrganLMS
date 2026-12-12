@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 OrganLMS
+# SPDX-License-Identifier: Apache-2.0
+
+# Code owners are requested for review automatically on pull requests.
+# Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+*                           @MASolutionExpert
+
+# Frontend
+/frontend/                  @MASolutionExpert
+
+# Licensing, CI, and repository settings
+/LICENSE                    @MASolutionExpert
+/NOTICE                     @MASolutionExpert
+/.github/                   @MASolutionExpert
