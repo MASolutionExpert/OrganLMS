@@ -36,7 +36,7 @@ OrganLMS یک پروژه واقعی و مستقل است. در این نسخه،
 | رابط وب | React 19، TypeScript، Vite، Tailwind CSS | `frontend/` |
 | دیتابیس | PostgreSQL 16 | Docker volume |
 | کش و صف | Redis 7 | Docker volume |
-| وب‌سرور و TLS | Nginx برای فایل‌های ثابت و Caddy برای پروکسی و گواهی | `deploy/` |
+| وب‌سرور و TLS | Caddy برای فایل‌های ثابت، reverse proxy و گواهی | `deploy/` |
 | فایل‌های کاربر | Docker volume یا S3 | `media_data` یا تنظیمات S3 |
 
 ---
@@ -47,9 +47,10 @@ OrganLMS یک پروژه واقعی و مستقل است. در این نسخه،
 
 1. نصب Docker Engine و Docker Compose.
 2. دریافت اطلاعات واقعی دامنه، ایمیل، سازمان، مدیر، ایمیل و فضای ذخیره‌سازی.
-3. ساخت تصویرهای برنامه و نصب PostgreSQL، Redis، Django، Celery، Celery Beat و Caddy.
-4. ساخت دیتابیس، volumeهای دائمی، migrationها و کاربر مدیر اول.
-5. فعال‌سازی reverse proxy و دریافت خودکار گواهی TLS برای دامنه.
+3. دریافت ایمیج‌های آماده backend و web از GHCR. اگر registry در دسترس نباشد، برنامه به‌صورت محلی داخل Docker build می‌شود.
+4. نصب PostgreSQL، Redis، Django، Celery، Celery Beat و Caddy در کانتینرهای جدا.
+5. ساخت دیتابیس، volumeهای دائمی، migrationها و کاربر مدیر اول.
+6. فعال‌سازی reverse proxy و دریافت خودکار گواهی TLS برای دامنه.
 
 ## پیش‌نیازها
 
@@ -65,7 +66,7 @@ OrganLMS یک پروژه واقعی و مستقل است. در این نسخه،
 برای آخرین نسخه پیش‌انتشار تأییدنشده:
 
 ```bash
-git clone --branch v1.1.0-rc.6 --depth 1 https://github.com/MASolutionExpert/OrganLMS.git
+git clone --branch v1.1.0-rc.8 --depth 1 https://github.com/MASolutionExpert/OrganLMS.git
 cd OrganLMS
 ```
 
@@ -107,7 +108,9 @@ sudo ORGANLMS_LOG_DIR=/srv/logs/organlms bash deploy/install.sh
 
 ### نکته درباره خطای 403 در Docker Hub
 
-بعضی سرورها در دریافت تصویر از Docker Hub خطای `403 Forbidden` می‌گیرند. نصب‌کننده در این حالت به‌صورت خودکار تصویرها را از `mirror.gcr.io` و `public.ecr.aws` می‌گیرد و آن‌ها را با نام اصلی روی همین سرور ذخیره می‌کند. اگر هیچ‌کدام در دسترس نبود، نصب با خطا متوقف می‌شود و نام تصویر مشکل‌دار در لاگ ثبت می‌شود.
+بعضی سرورها در دریافت تصویر از Docker Hub خطای `403 Forbidden` می‌گیرند. نصب‌کننده برای PostgreSQL و Redis ابتدا Docker Hub و سپس `mirror.gcr.io` و `public.ecr.aws` را امتحان می‌کند. اگر هیچ‌کدام در دسترس نبود، نصب با خطا متوقف می‌شود و نام تصویر مشکل‌دار در لاگ ثبت می‌شود.
+
+ایمیج‌های backend و web برای هر release از GHCR عمومی دریافت می‌شوند. این مسیر از Docker Hub مستقل است و معمولاً نصب را بسیار سریع‌تر می‌کند. اگر GHCR در دسترس نباشد، نصب‌کننده همان ایمیج‌ها را در سرور build می‌کند.
 
 برای تعیین آینه‌های دلخواه از متغیر `ORGANLMS_DOCKER_MIRRORS` استفاده کنید:
 
@@ -115,9 +118,32 @@ sudo ORGANLMS_LOG_DIR=/srv/logs/organlms bash deploy/install.sh
 sudo ORGANLMS_DOCKER_MIRRORS="mirror.gcr.io/library" bash deploy/install.sh
 ```
 
+برای تعیین registry دیگری از `ORGANLMS_REGISTRY` استفاده کنید. مقدار پیش‌فرض `ghcr.io/masolutionexpert/organlms` است.
+
 ### نکته درباره خطای 403 در نصب Docker
 
 اگر سرور به `download.docker.com` دسترسی نداشته باشد، نصب‌کننده برای کلید امضا و مخزن apt داکر به‌ترتیب آینه‌های عمومی مانند `mirrors.aliyun.com/docker-ce` و `linux-mirror.liara.ir` را امتحان می‌کند. اگر مخزن داکر از قبل روی سرور تنظیم و کارکرده باشد، همان حفظ می‌شود. در صورت شکست همه منابع، فایل مخزن قبلی بازگردانده و نصب با پیام روشن متوقف می‌شود.
+
+کلید داکر فقط زمانی پذیرفته می‌شود که اثر انگشت اصلی آن برابر `9DC858229FC7DD38854AE2D88D81803C0EBFCD88` باشد. کلید `linux-mirror.liara.ir` و کلید رسمی Docker در این بررسی دقیقاً یکسان بودند.
+
+### ایمیج‌ها و وابستگی‌ها چگونه نصب می‌شوند؟
+
+- `postgres:16-alpine` و `redis:7-alpine` ایمیج‌های رسمی هستند و در زمان نصب دریافت می‌شوند. PostgreSQL و Redis روی میزبان پورت عمومی ندارند.
+- `organlms-backend` و `organlms-web` برای هر tag در GitHub Actions ساخته و در `ghcr.io/masolutionexpert/organlms` منتشر می‌شوند. نصب‌کننده این دو ایمیج آماده را pull می‌کند.
+- اگر pull ایمیج آماده شکست بخورد، همان Dockerfileهای داخل پروژه روی سرور اجرا می‌شوند. در این حالت Node و پکیج‌های Python داخل مرحله build نصب می‌شوند و در تصویر نهایی باقی می‌مانند.
+- وابستگی‌های Python از `requirements.txt` و وابستگی‌های frontend از `frontend/package-lock.json` می‌آیند. بنابراین نسخه و منبع هر وابستگی در خود پروژه ثبت و قابل بازبینی است.
+- migrationها، ایمیج‌های static و volumeهای داده هنگام بالا آمدن سرویس در سرور ساخته می‌شوند؛ این‌ها در زمان build به سرور کپی نمی‌شوند.
+
+### ایزوله‌سازی و امنیت
+
+- فقط کانتینر Caddy پورت‌های `80` و `443` را روی میزبان باز می‌کند.
+- PostgreSQL و Redis فقط به شبکه داخلی Compose وصل‌اند و از میزبان یا اینترنت قابل دسترسی نیستند.
+- backend، Celery و Beat با کاربر غیر root اجرا می‌شوند و همه Linux capabilityهای آن‌ها حذف شده است.
+- کانتینر عمومی Caddy فقط دامنه و ایمیل ACME را می‌گیرد. رمز دیتابیس، SMTP، S3 و `SECRET_KEY` به آن داده نمی‌شوند.
+- داده‌های دیتابیس، فایل‌های آپلودی، static، گواهی TLS و تنظیمات Caddy در volumeهای نام‌دار Compose نگهداری می‌شوند.
+- `no-new-privileges` برای همه سرویس‌ها و محدودیت اندازه لاگ Docker فعال است.
+
+Docker روی میزبان اجرا می‌شود و کاربران گروه `docker` عملاً دسترسی root دارند. همچنین Docker از kernel میزبان استفاده می‌کند و ماشین مجازی نیست. بنابراین به‌روزرسانی امنیتی میزبان، فایروال، backup و محدودکردن کاربران `docker` همچنان مسئولیت سرور است.
 
 ### ادامه نصب نیمه‌کاره
 
@@ -183,7 +209,7 @@ bash deploy/backup.sh
 
 ```bash
 cd /opt/organlms
-bash deploy/update.sh v1.1.0-rc.6
+bash deploy/update.sh v1.1.0-rc.8
 ```
 
 اسکریپت ابتدا پشتیبان می‌گیرد، سپس نسخه درخواستی را دریافت، تصویرها را بازسازی، migrationها را اجرا و سرویس‌ها را دوباره بالا می‌آورد.

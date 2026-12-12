@@ -36,49 +36,6 @@ fail() {
   exit 1
 }
 
-# Docker Hub sometimes rejects manifest requests with HTTP 403. These helpers
-# try Docker Hub first, then public mirrors, and tag the result with the
-# original image name so Docker Compose uses the local copy.
-organlms_mirrors() {
-  printf '%s\n' ${ORGANLMS_DOCKER_MIRRORS:-"mirror.gcr.io/library public.ecr.aws/docker/library"}
-}
-
-organlms_pull_image() {
-  local image="$1" attempt mirrored mirror retry_delay="${ORGANLMS_PULL_RETRY_DELAY:-3}"
-  if docker image inspect "$image" >/dev/null 2>&1; then
-    write_log "INFO  Image $image is already available locally."
-    return 0
-  fi
-  for attempt in 1 2 3; do
-    if docker pull "$image"; then
-      return 0
-    fi
-    write_log "WARN  Docker Hub pull failed for $image (attempt $attempt)."
-    [[ "$attempt" -lt 3 ]] && sleep "$retry_delay"
-  done
-  for mirror in $(organlms_mirrors); do
-    mirrored="$mirror/$image"
-    write_log "INFO  Trying mirror $mirrored."
-    if docker pull "$mirrored"; then
-      docker tag "$mirrored" "$image"
-      write_log "INFO  Tagged $mirrored as $image."
-      return 0
-    fi
-  done
-  return 1
-}
-
-organlms_pull_base_images() {
-  local project_dir="$1" dockerfile image
-  for dockerfile in "$project_dir/Dockerfile" "$project_dir/Dockerfile.web"; do
-    [[ -f "$dockerfile" ]] || continue
-    while read -r image; do
-      [[ -n "$image" ]] || continue
-      organlms_pull_image "$image" || return 1
-    done < <(awk 'tolower($1) == "from" {print $2}' "$dockerfile" | grep -v '\$' || true)
-  done
-}
-
 # The update replaces tracked files (including this script) with the content of
 # the release tag. Bash reads scripts incrementally, so the remaining steps run
 # from a temporary copy to avoid executing a half-written file.
@@ -113,6 +70,7 @@ compose=(docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE")
 
 original_branch="$(git symbolic-ref --short -q HEAD || true)"
 original_ref="$(git rev-parse HEAD)"
+original_release_version="$(awk -F= '/^RELEASE_VERSION=/{print $2; exit}' "$ENV_FILE")"
 restore_ref() {
   if [[ -n "$original_branch" ]]; then
     git checkout --force "$original_branch" >/dev/null 2>&1 || git checkout --force "$original_ref" >/dev/null 2>&1 || true
@@ -120,7 +78,14 @@ restore_ref() {
     git checkout --force "$original_ref" >/dev/null 2>&1 || true
   fi
 }
-trap 'code=$?; if [[ $code -ne 0 ]]; then write_log "ERROR update failed with status $code; restoring the previous checkout"; echo "Update failed; restoring the previous checkout." >&2; restore_ref; fi; exit $code' ERR
+restore_release_version() {
+  if [[ -n "$original_release_version" ]]; then
+    sed -i "s/^RELEASE_VERSION=.*/RELEASE_VERSION=$original_release_version/" "$ENV_FILE"
+  else
+    sed -i '/^RELEASE_VERSION=/d' "$ENV_FILE"
+  fi
+}
+trap 'code=$?; if [[ $code -ne 0 ]]; then write_log "ERROR update failed with status $code; restoring the previous checkout"; echo "Update failed; restoring the previous checkout." >&2; restore_ref; restore_release_version; fi; exit $code' ERR
 
 log "Creating a backup before update"
 bash deploy/backup.sh
@@ -136,6 +101,10 @@ git rev-parse -q --verify "refs/tags/$VERSION" >/dev/null || fail "Tag $VERSION 
 git checkout --force --detach "$VERSION"
 log "Checked out $VERSION"
 
+# Load the image helpers from the checked-out release.
+# shellcheck source=deploy/docker-images.sh
+source "$PROJECT_DIR/deploy/docker-images.sh"
+
 if grep -q '^RELEASE_VERSION=' .env; then
   sed -i "s/^RELEASE_VERSION=.*/RELEASE_VERSION=$VERSION/" .env
 else
@@ -144,10 +113,15 @@ fi
 log "Downloading images"
 organlms_pull_image "postgres:16-alpine" || fail "Could not download postgres:16-alpine from Docker Hub or its mirrors."
 organlms_pull_image "redis:7-alpine" || fail "Could not download redis:7-alpine from Docker Hub or its mirrors."
-organlms_pull_base_images "$PROJECT_DIR" || fail "Could not download the base images needed to build the application."
 
-log "Building images"
-"${compose[@]}" build backend web
+if organlms_pull_release_images "$VERSION" "$ENV_FILE"; then
+  log "Using the pre-built release images"
+else
+  log "Release images are unavailable; building the application locally"
+  organlms_pull_base_images "$PROJECT_DIR" || fail "Could not download the base images needed to build the application."
+  log "Building images"
+  "${compose[@]}" build backend web
+fi
 
 log "Starting the application services"
 "${compose[@]}" up -d db redis

@@ -7,13 +7,15 @@ FROM python:3.13-slim
 
 LABEL org.opencontainers.image.licenses="Apache-2.0"
 
-# System dependencies: PostgreSQL client libraries and build tools
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    libpq-dev \
-    gcc \
-    && rm -rf /var/lib/apt/lists/* \
-    && groupadd --system app \
+# psycopg2-binary ships a manylinux wheel that includes its PostgreSQL
+# client library. The runtime image therefore needs no compiler and no apt
+# repository. This also makes local fallback builds work when Debian mirrors
+# are blocked on the server.
+RUN groupadd --system app \
     && useradd --system --create-home --gid app app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
 
 WORKDIR /app
 

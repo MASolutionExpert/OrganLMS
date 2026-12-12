@@ -10,38 +10,15 @@ BACKUP_DIR="${BACKUP_DIR:-$PROJECT_DIR/backups}"
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 PROJECT_NAME="organlms"
 
+# The shared image helper writes to the install/update log when one exists.
+write_log() { :; }
+# shellcheck source=deploy/docker-images.sh
+source "$PROJECT_DIR/deploy/docker-images.sh"
+
 cd "$PROJECT_DIR"
 [[ -f "$ENV_FILE" ]] || { echo "The installation has no .env file at $ENV_FILE." >&2; exit 1; }
 compose=(docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE")
 mkdir -p "$BACKUP_DIR"
-
-# Docker Hub sometimes rejects manifest requests with HTTP 403. These helpers
-# try Docker Hub first, then public mirrors, and tag the result with the
-# original image name so Docker Compose uses the local copy.
-organlms_mirrors() {
-  printf '%s\n' ${ORGANLMS_DOCKER_MIRRORS:-"mirror.gcr.io/library public.ecr.aws/docker/library"}
-}
-
-organlms_pull_image() {
-  local image="$1" attempt mirrored mirror retry_delay="${ORGANLMS_PULL_RETRY_DELAY:-3}"
-  if docker image inspect "$image" >/dev/null 2>&1; then
-    return 0
-  fi
-  for attempt in 1 2 3; do
-    if docker pull "$image"; then
-      return 0
-    fi
-    [[ "$attempt" -lt 3 ]] && sleep "$retry_delay"
-  done
-  for mirror in $(organlms_mirrors); do
-    mirrored="$mirror/$image"
-    if docker pull "$mirrored"; then
-      docker tag "$mirrored" "$image"
-      return 0
-    fi
-  done
-  return 1
-}
 
 # Find a Docker volume by its Compose name, for example media_data.
 compose_volume() {

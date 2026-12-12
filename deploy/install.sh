@@ -9,48 +9,8 @@ COMPOSE_FILE="$INSTALL_DIR/deploy/docker-compose.prod.yml"
 LOG_DIR="${ORGANLMS_LOG_DIR:-/var/log/organlms}"
 LOG_FILE=""
 
-# Docker Hub sometimes rejects manifest requests with HTTP 403. These helpers
-# try Docker Hub first, then public mirrors, and tag the result with the
-# original image name so Docker Compose uses the local copy.
-organlms_mirrors() {
-  printf '%s\n' ${ORGANLMS_DOCKER_MIRRORS:-"mirror.gcr.io/library public.ecr.aws/docker/library"}
-}
-
-organlms_pull_image() {
-  local image="$1" attempt mirrored mirror retry_delay="${ORGANLMS_PULL_RETRY_DELAY:-3}"
-  if docker image inspect "$image" >/dev/null 2>&1; then
-    write_log "INFO  Image $image is already available locally."
-    return 0
-  fi
-  for attempt in 1 2 3; do
-    if docker pull "$image"; then
-      return 0
-    fi
-    write_log "WARN  Docker Hub pull failed for $image (attempt $attempt)."
-    [[ "$attempt" -lt 3 ]] && sleep "$retry_delay"
-  done
-  for mirror in $(organlms_mirrors); do
-    mirrored="$mirror/$image"
-    write_log "INFO  Trying mirror $mirrored."
-    if docker pull "$mirrored"; then
-      docker tag "$mirrored" "$image"
-      write_log "INFO  Tagged $mirrored as $image."
-      return 0
-    fi
-  done
-  return 1
-}
-
-organlms_pull_base_images() {
-  local project_dir="$1" dockerfile image
-  for dockerfile in "$project_dir/Dockerfile" "$project_dir/Dockerfile.web"; do
-    [[ -f "$dockerfile" ]] || continue
-    while read -r image; do
-      [[ -n "$image" ]] || continue
-      organlms_pull_image "$image" || return 1
-    done < <(awk 'tolower($1) == "from" {print $2}' "$dockerfile" | grep -v '\$' || true)
-  done
-}
+# shellcheck source=deploy/docker-images.sh
+source "$SOURCE_DIR/deploy/docker-images.sh"
 
 setup_logging() {
   if ! install -d -m 0750 "$LOG_DIR" 2>/dev/null; then
@@ -132,12 +92,20 @@ write_log "INFO  Installation started (install dir: $INSTALL_DIR)"
 # try the official server first and then public mirrors. A repository that
 # already works on the host is kept as it is.
 docker_repo_candidates() {
-  printf '%s\n' \
-    "https://download.docker.com/linux/${ID}" \
-    "https://mirrors.aliyun.com/docker-ce/linux/${ID}" \
-    "https://linux-mirror.liara.ir/repository/ubuntu-docker" \
-    "https://mirrors.tuna.tsinghua.edu.cn/docker-ce/linux/${ID}" \
-    "https://mirror.nju.edu.cn/docker-ce/linux/${ID}"
+  if [[ "${ID:-}" == "ubuntu" ]]; then
+    printf '%s\n' \
+      "https://download.docker.com/linux/${ID}" \
+      "https://linux-mirror.liara.ir/repository/ubuntu-docker" \
+      "https://mirrors.aliyun.com/docker-ce/linux/${ID}" \
+      "https://mirrors.tuna.tsinghua.edu.cn/docker-ce/linux/${ID}" \
+      "https://mirror.nju.edu.cn/docker-ce/linux/${ID}"
+  else
+    printf '%s\n' \
+      "https://download.docker.com/linux/${ID}" \
+      "https://mirrors.aliyun.com/docker-ce/linux/${ID}" \
+      "https://mirrors.tuna.tsinghua.edu.cn/docker-ce/linux/${ID}" \
+      "https://mirror.nju.edu.cn/docker-ce/linux/${ID}"
+  fi
 }
 
 docker_key_candidates() {
@@ -147,35 +115,63 @@ docker_key_candidates() {
     "https://mirrors.tuna.tsinghua.edu.cn/docker-ce/linux/${ID}/gpg" \
     "https://mirror.nju.edu.cn/docker-ce/linux/${ID}/gpg" \
     "https://mirrors.ustc.edu.cn/docker-ce/linux/${ID}/gpg"
+  # Liara serves the Docker CE repository for Ubuntu. Its key is accepted
+  # only when the fingerprint is the official Docker fingerprint.
+  if [[ "${ID:-}" == "ubuntu" ]]; then
+    printf '%s\n' "https://linux-mirror.liara.ir/repository/ubuntu-docker/gpg"
+  fi
 }
 
+docker_key_fingerprint() {
+  local key_file="$1"
+  gpg --show-keys --with-colons "$key_file" 2>/dev/null \
+    | awk -F: '$1 == "fpr" {print $10; exit}'
+}
+
+# The official Docker CE release key has this primary fingerprint. Mirrors
+# are accepted only when they serve the exact same key.
+readonly DOCKER_CE_KEY_FINGERPRINT="9DC858229FC7DD38854AE2D88D81803C0EBFCD88"
+
 existing_docker_key() {
-  local candidate
+  local candidate fingerprint
   if [[ -f /etc/apt/sources.list.d/docker.list ]]; then
     candidate="$(awk '/^deb[[:space:]]/ {for (i=1;i<=NF;i++) if ($i ~ /^signed-by=/) {sub(/^signed-by=/,"",$i); print $i; exit}}' /etc/apt/sources.list.d/docker.list)"
     if [[ -n "$candidate" && -s "$candidate" ]]; then
-      printf '%s' "$candidate"
-      return 0
+      fingerprint="$(docker_key_fingerprint "$candidate")"
+      if [[ "$fingerprint" == "$DOCKER_CE_KEY_FINGERPRINT" ]]; then
+        printf '%s' "$candidate"
+        return 0
+      fi
+      write_log "WARN  The existing Docker key $candidate has an unexpected fingerprint."
     fi
   fi
   for candidate in /etc/apt/keyrings/docker.gpg /etc/apt/keyrings/docker.asc \
-    /etc/apt/trusted.gpg.d/docker.gpg /usr/share/keyrings/docker-archive-keyring.gpg; do
-    [[ -s "$candidate" ]] && { printf '%s' "$candidate"; return 0; }
+    /etc/apt/trusted.gpg.d/docker.gpg; do
+    [[ -s "$candidate" ]] || continue
+    fingerprint="$(docker_key_fingerprint "$candidate")"
+    if [[ "$fingerprint" == "$DOCKER_CE_KEY_FINGERPRINT" ]]; then
+      printf '%s' "$candidate"
+      return 0
+    fi
   done
   return 1
 }
 
 fetch_docker_key() {
-  local url tmp
+  local url tmp fingerprint
   tmp="$(mktemp)"
   for url in $(docker_key_candidates); do
     write_log "INFO  Trying the Docker signing key from $url"
     if curl -fsSL --connect-timeout 10 --max-time 60 "$url" -o "$tmp" && [[ -s "$tmp" ]]; then
-      if gpg --dearmor --yes -o /etc/apt/keyrings/docker.gpg "$tmp" 2>/dev/null && [[ -s /etc/apt/keyrings/docker.gpg ]]; then
-        chmod a+r /etc/apt/keyrings/docker.gpg
-        rm -f "$tmp"
-        return 0
+      fingerprint="$(docker_key_fingerprint "$tmp")"
+      if [[ "$fingerprint" == "$DOCKER_CE_KEY_FINGERPRINT" ]]; then
+        if gpg --dearmor --yes -o /etc/apt/keyrings/docker.gpg "$tmp" 2>/dev/null && [[ -s /etc/apt/keyrings/docker.gpg ]]; then
+          chmod a+r /etc/apt/keyrings/docker.gpg
+          rm -f "$tmp"
+          return 0
+        fi
       fi
+      write_log "WARN  The key from $url has fingerprint ${fingerprint:-unknown}; it was rejected."
     fi
   done
   rm -f "$tmp"
@@ -202,7 +198,8 @@ install_docker_packages() {
   elif fetch_docker_key; then
     key="/etc/apt/keyrings/docker.gpg"
   else
-    write_log "WARN  No Docker signing key could be downloaded."
+    write_log "WARN  No verified Docker signing key could be downloaded."
+    return 1
   fi
 
   # A repository that is already on the host may work, so try it unchanged.
@@ -240,10 +237,23 @@ install_docker_packages() {
 
 log "Installing host prerequisites"
 export DEBIAN_FRONTEND=noninteractive
-apt-get update
-apt-get install -y --no-install-recommends ca-certificates curl gnupg git openssl
+missing_prerequisites=false
+for prerequisite in curl git gpg openssl; do
+  command -v "$prerequisite" >/dev/null 2>&1 || missing_prerequisites=true
+done
+[[ -s /etc/ssl/certs/ca-certificates.crt ]] || missing_prerequisites=true
+if [[ "$missing_prerequisites" == true ]]; then
+  apt-get update
+  apt-get install -y --no-install-recommends ca-certificates curl gnupg git openssl
+else
+  write_log "INFO  Host prerequisites are already installed."
+fi
 install_docker_packages || fail "Could not install Docker. Check the network and the Docker repository."
-systemctl enable --now docker
+if command -v systemctl >/dev/null 2>&1 && [[ -d /run/systemd/system ]]; then
+  systemctl enable --now docker
+else
+  service docker start || fail "Could not start the Docker service."
+fi
 
 log "Collecting production configuration"
 if [[ "$RESUME" == true ]]; then
@@ -354,6 +364,9 @@ if [[ "$RESUME" == true ]]; then
   else
     printf 'RELEASE_VERSION=%s\n' "$RELEASE_VERSION" >> "$INSTALL_DIR/.env"
   fi
+  if ! grep -q '^IMAGE_REGISTRY=' "$INSTALL_DIR/.env"; then
+    printf 'IMAGE_REGISTRY=%s\n' "${ORGANLMS_REGISTRY:-ghcr.io/masolutionexpert/organlms}" >> "$INSTALL_DIR/.env"
+  fi
 else
 SECRET_KEY="$(openssl rand -hex 48)"
 DB_PASSWORD="$(openssl rand -hex 24)"
@@ -361,6 +374,7 @@ cat > "$INSTALL_DIR/.env" <<EOF
 DOMAIN=$DOMAIN
 ACME_EMAIL=$ACME_EMAIL
 RELEASE_VERSION=$RELEASE_VERSION
+IMAGE_REGISTRY=${ORGANLMS_REGISTRY:-ghcr.io/masolutionexpert/organlms}
 SECRET_KEY=$SECRET_KEY
 DEBUG=False
 # 127.0.0.1 is required by the container health check; NUM_PROXIES=1 tells
@@ -384,14 +398,20 @@ $STORAGE_ENV
 EOF
 chmod 600 "$INSTALL_DIR/.env"
 fi
+chmod 600 "$INSTALL_DIR/.env"
 
 cd "$INSTALL_DIR"
 log "Downloading images and building the application"
 compose=(docker compose --env-file "$INSTALL_DIR/.env" -f "$COMPOSE_FILE")
 organlms_pull_image "postgres:16-alpine" || fail "Could not download postgres:16-alpine from Docker Hub or its mirrors."
 organlms_pull_image "redis:7-alpine" || fail "Could not download redis:7-alpine from Docker Hub or its mirrors."
-organlms_pull_base_images "$INSTALL_DIR" || fail "Could not download the base images needed to build the application."
-"${compose[@]}" build backend web
+if organlms_pull_release_images "$RELEASE_VERSION" "$INSTALL_DIR/.env"; then
+  log "Using the pre-built release images"
+else
+  log "Release images are unavailable; building the application locally"
+  organlms_pull_base_images "$INSTALL_DIR" || fail "Could not download the base images needed to build the application."
+  "${compose[@]}" build backend web
+fi
 "${compose[@]}" up -d db redis
 "${compose[@]}" up -d --no-build backend celery beat web
 

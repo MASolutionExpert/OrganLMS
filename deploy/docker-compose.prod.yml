@@ -3,10 +3,18 @@
 
 name: organlms
 
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   db:
     image: postgres:16-alpine
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
     environment:
       POSTGRES_DB: ${DB_NAME}
       POSTGRES_USER: ${DB_USER}
@@ -18,10 +26,15 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
+    networks:
+      - backend
+    logging: *default-logging
 
   redis:
     image: redis:7-alpine
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
     command: redis-server --appendonly yes
     volumes:
       - redis_data:/data
@@ -30,6 +43,9 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
+    networks:
+      - backend
+    logging: *default-logging
 
   backend:
     build:
@@ -37,6 +53,10 @@ services:
       dockerfile: Dockerfile
     image: organlms-backend:${RELEASE_VERSION:-local}
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     env_file:
       - ../.env
     environment:
@@ -63,6 +83,10 @@ services:
       timeout: 5s
       retries: 20
       start_period: 30s
+    networks:
+      - backend
+      - edge
+    logging: *default-logging
 
   celery:
     build:
@@ -70,6 +94,10 @@ services:
       dockerfile: Dockerfile
     image: organlms-backend:${RELEASE_VERSION:-local}
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     # The image entrypoint runs migrations and collectstatic; only the web
     # process should do that, so Celery starts its command directly.
     entrypoint: []
@@ -89,6 +117,10 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+    networks:
+      - backend
+      - edge
+    logging: *default-logging
 
   beat:
     build:
@@ -96,6 +128,10 @@ services:
       dockerfile: Dockerfile
     image: organlms-backend:${RELEASE_VERSION:-local}
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     entrypoint: []
     command: celery -A lms_core beat -l info --schedule=/tmp/celerybeat-schedule
     env_file:
@@ -109,6 +145,10 @@ services:
     depends_on:
       celery:
         condition: service_started
+    networks:
+      - backend
+      - edge
+    logging: *default-logging
 
   web:
     build:
@@ -118,8 +158,14 @@ services:
         VITE_API_BASE_URL: /api
     image: organlms-web:${RELEASE_VERSION:-local}
     restart: unless-stopped
-    env_file:
-      - ../.env
+    security_opt:
+      - no-new-privileges:true
+    # Caddy only needs the public domain and the ACME contact address. Keeping
+    # the rest of .env out of this container prevents database and mail
+    # secrets from reaching the public-facing process.
+    environment:
+      DOMAIN: ${DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL}
     volumes:
       - media_data:/srv/media:ro
       - static_data:/srv/static:ro
@@ -132,6 +178,9 @@ services:
     depends_on:
       backend:
         condition: service_healthy
+    networks:
+      - edge
+    logging: *default-logging
 
 volumes:
   postgres_data:
@@ -140,3 +189,11 @@ volumes:
   static_data:
   caddy_data:
   caddy_config:
+
+networks:
+  # Data services are reachable only by application containers.
+  backend:
+    internal: true
+  # The public web tier and application containers use this network. It also
+  # gives the application outbound access for email, S3 and package updates.
+  edge:
