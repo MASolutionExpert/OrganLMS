@@ -3,11 +3,9 @@
 
 name: Release
 
-# Version tags publish a release:
-#   vX.Y.Z-rc.N  -> pre-release (orange "Pre-release" label, no :latest image)
-#   vX.Y.Z       -> stable release (green "Latest" label, :latest image)
-# The backend image goes to GitHub Container Registry. The GitHub Release gets
-# generated notes plus the built frontend bundle.
+# Release tags are created only from main:
+#   vX.Y.Z-rc.N  -> orange pre-release, no :latest image
+#   vX.Y.Z       -> green latest stable release, with :latest images
 on:
   push:
     tags: ["v*"]
@@ -21,25 +19,46 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  validate:
+    name: Validate release tag
+    runs-on: ubuntu-latest
+    outputs:
+      prerelease: ${{ steps.channel.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Validate format and main branch ancestry
+        id: channel
+        run: |
+          set -euo pipefail
+          TAG="$GITHUB_REF_NAME"
+          if [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            PRERELEASE=false
+          elif [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$ ]]; then
+            PRERELEASE=true
+          else
+            echo "Invalid release tag: $TAG" >&2
+            exit 1
+          fi
+          git fetch origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || {
+            echo "Release tags must point to a commit on main." >&2
+            exit 1
+          }
+          echo "prerelease=$PRERELEASE" >> "$GITHUB_OUTPUT"
+
   release:
     name: Build and publish release
+    needs: validate
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # A hyphen after the version (v1.2.3-rc.1) marks a pre-release.
-      - name: Detect release channel
+      - name: Set image names
         run: |
-          TAG="${GITHUB_REF_NAME}"
-          if [[ "$TAG" == *-* ]]; then
-            echo "IS_PRERELEASE=true" >> "$GITHUB_ENV"
-          else
-            echo "IS_PRERELEASE=false" >> "$GITHUB_ENV"
-          fi
-
-      # GHCR image names must be lowercase, but GitHub owners can have capitals.
-      - name: Set image name
-        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}/backend" >> "$GITHUB_ENV"
+          echo "BACKEND_IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}/backend" >> "$GITHUB_ENV"
+          echo "WEB_IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}/web" >> "$GITHUB_ENV"
 
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
@@ -48,27 +67,61 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and push pre-release backend image
-        if: env.IS_PRERELEASE == 'true'
+      - name: Build and push pre-release images
+        if: needs.validate.outputs.prerelease == 'true'
         uses: docker/build-push-action@v6
         with:
           context: .
+          file: Dockerfile
           push: true
-          tags: ${{ env.IMAGE }}:${{ github.ref_name }}
+          tags: ${{ env.BACKEND_IMAGE }}:${{ github.ref_name }}
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.version=${{ github.ref_name }}
             org.opencontainers.image.licenses=Apache-2.0
 
       - name: Build and push stable backend image
-        if: env.IS_PRERELEASE == 'false'
+        if: needs.validate.outputs.prerelease == 'false'
         uses: docker/build-push-action@v6
         with:
           context: .
+          file: Dockerfile
           push: true
           tags: |
-            ${{ env.IMAGE }}:${{ github.ref_name }}
-            ${{ env.IMAGE }}:latest
+            ${{ env.BACKEND_IMAGE }}:${{ github.ref_name }}
+            ${{ env.BACKEND_IMAGE }}:latest
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.version=${{ github.ref_name }}
+            org.opencontainers.image.licenses=Apache-2.0
+
+      - name: Build and push pre-release web image
+        if: needs.validate.outputs.prerelease == 'true'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.web
+          push: true
+          build-args: |
+            VITE_API_BASE_URL=/api
+          tags: ${{ env.WEB_IMAGE }}:${{ github.ref_name }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.version=${{ github.ref_name }}
+            org.opencontainers.image.licenses=Apache-2.0
+
+      - name: Build and push stable web image
+        if: needs.validate.outputs.prerelease == 'false'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.web
+          push: true
+          build-args: |
+            VITE_API_BASE_URL=/api
+          tags: |
+            ${{ env.WEB_IMAGE }}:${{ github.ref_name }}
+            ${{ env.WEB_IMAGE }}:latest
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.version=${{ github.ref_name }}
@@ -88,7 +141,7 @@ jobs:
           zip -r "../organlms-frontend-${{ github.ref_name }}.zip" dist
 
       - name: Create pre-release
-        if: env.IS_PRERELEASE == 'true'
+        if: needs.validate.outputs.prerelease == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -99,7 +152,7 @@ jobs:
             --generate-notes
 
       - name: Create stable release
-        if: env.IS_PRERELEASE == 'false'
+        if: needs.validate.outputs.prerelease == 'false'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

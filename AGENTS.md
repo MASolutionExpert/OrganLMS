@@ -18,12 +18,16 @@ behaviour to make something look finished.
 
 ## Releases
 
-Each change is shipped as a **pre-release** first. The user tests it. After the
-user approves, everything is merged and shipped as a **stable release**.
+`main` is the only development and release branch. Do not create a permanent
+release branch. Every release tag must point to a commit on `main`.
 
-- Pre-release: tag `vX.Y.Z-rc.N` (for example `v1.1.0-rc.1`). GitHub shows it with an orange "Pre-release" label. The Docker image is tagged with the version only.
-- Stable: tag `vX.Y.Z` (for example `v1.1.0`). GitHub shows it with a green "Latest" label. The Docker image also gets `:latest`.
-- The tag push triggers `.github/workflows/release.yml`, which builds the backend image, the frontend bundle and the GitHub Release.
+Each change is shipped as a **pre-release** first. The user tests it. After the
+user approves, the same tested commit is shipped as a **stable release**.
+
+- Pre-release: tag `vX.Y.Z-rc.N` (for example `v1.1.0-rc.1`). GitHub shows it with an orange "Pre-release" label. The Docker images are tagged with the version only.
+- Stable: tag `vX.Y.Z` (for example `v1.1.0`). GitHub shows it with a green "Latest" label. The Docker images also get `:latest`.
+- Use `scripts/release.sh` to create and push tags. The stable command requires `RELEASE_APPROVED=1`.
+- The tag push triggers `.github/workflows/release.yml`, which validates that the tag belongs to `main`, builds the backend and web images, the frontend bundle and the GitHub Release.
 
 ## Checks
 
