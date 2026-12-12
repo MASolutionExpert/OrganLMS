@@ -40,6 +40,7 @@ from .serializers import (
     CourseProgressBreakdownSerializer,
     StudentOverallProgressSerializer,
 )
+from .tasks import auto_evaluate_submission
 import logging
 logger = logging.getLogger(__name__)
 from curriculum.utils import normalize_correct_labels as _normalize_correct_labels

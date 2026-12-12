@@ -402,7 +402,12 @@ export interface ApiEnrolledCourse {
   description?: string;
   thumbnail?: string | null;
   status?: string;
-  teachers_detail?: ApiTrainerListUser[];
+  teachers_detail?: {
+    id?: number;
+    first_name?: string;
+    last_name?: string;
+    email?: string;
+  }[];
   completion_percentage: string; // e.g. "45.50"
   created_at: string;
   updated_at: string;
