@@ -7,12 +7,12 @@ import Sidebar, { type SidebarNavItem } from '@/components/layout/Sidebar'
 const MAIN_NAV: SidebarNavItem[] = [
   { to: '/home', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/organizations', label: 'Organizations', icon: Building2 },
-  { to: '/operators', label: 'Admins & Operators', icon: UserCog },
-  { to: '/logs', label: 'Login Logs', icon: History },
+  { to: '/operators', label: 'مدیران و اپراتورها', icon: UserCog },
+  { to: '/logs', label: 'لاگ‌های ورود', icon: History },
 ]
 
 const SETTINGS_NAV: SidebarNavItem[] = [
-  { to: '/settings', label: 'Organization Settings', icon: Settings },
+  { to: '/settings', label: 'تنظیمات سازمان', icon: Settings },
   { to: '/profile', label: 'Profile', icon: User },
 ]
 

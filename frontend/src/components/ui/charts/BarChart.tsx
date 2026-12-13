@@ -10,7 +10,7 @@ export interface BarDatum {
 
 interface BarChartProps {
   data: BarDatum[]
-  /** Cap the number of bars; the remainder is summarised as "+N more". */
+  /** Cap the number of bars; the remainder is summarised as "+N بیشتر". */
   maxBars?: number
   /** Format the trailing value label (defaults to localized number). */
   valueFormatter?: (value: number) => string
@@ -31,7 +31,7 @@ export default function BarChart({
   maxBars = 8,
   valueFormatter = (v) => v.toLocaleString(),
   color = DEFAULT_COLOR,
-  emptyText = 'No data to display.',
+  emptyText = 'داده‌ای برای نمایش نیست.',
 }: BarChartProps) {
   if (data.length === 0) {
     return <p className="text-[13px] text-slate-400 py-6 text-center">{emptyText}</p>
@@ -56,14 +56,14 @@ export default function BarChart({
                 style={{ width: `${Math.max(pct, d.value > 0 ? 4 : 0)}%`, backgroundColor: d.color ?? color }}
               />
             </div>
-            <span className="w-12 shrink-0 text-right text-[13px] font-semibold text-slate-800 tabular-nums">
+            <span className="w-12 shrink-0 text-end text-[13px] font-semibold text-slate-800 tabular-nums">
               {valueFormatter(d.value)}
             </span>
           </div>
         )
       })}
       {hiddenCount > 0 && (
-        <p className="text-[12px] text-slate-400 pl-32">+{hiddenCount} more not shown</p>
+        <p className="text-[12px] text-slate-400 ps-32">+{hiddenCount} مورد دیگر</p>
       )}
     </div>
   )

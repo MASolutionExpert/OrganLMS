@@ -303,7 +303,7 @@ export function getSubmitLabel(opts: {
   saveLabel: string
   savingLabel?: string
 }): string {
-  if (opts.saving) return opts.savingLabel ?? 'Saving…'
+  if (opts.saving) return opts.savingLabel ?? 'در حال ذخیره…'
   if (opts.editing) return opts.saveLabel
   return opts.addLabel
 }

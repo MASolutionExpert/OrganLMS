@@ -74,7 +74,7 @@ describe('CreateTask', () => {
   it('shows Create Task heading', async () => {
     const { default: CreateTask } = await import('../modals/CreateTask')
     const { container } = render(<MemoryRouter><CreateTask /></MemoryRouter>)
-    expect(container.textContent).toContain('Create Task')
+    expect(container.textContent).toContain('ایجاد تکلیف')
   })
 
   it('shows title input field', async () => {
@@ -99,16 +99,16 @@ describe('CreateTask', () => {
   it('shows format selection options', async () => {
     const { default: CreateTask } = await import('../modals/CreateTask')
     const { container } = render(<MemoryRouter><CreateTask /></MemoryRouter>)
-    expect(container.textContent).toContain('Text area')
-    expect(container.textContent).toContain('Code block')
-    expect(container.textContent).toContain('MCQ')
+    expect(container.textContent).toContain('متن آزاد')
+    expect(container.textContent).toContain('بلوک کد')
+    expect(container.textContent).toContain('چهارگزینه‌ای')
   })
 
   it('shows intern assignment section when students exist', async () => {
     const { default: CreateTask } = await import('../modals/CreateTask')
     const { container } = render(<MemoryRouter><CreateTask /></MemoryRouter>)
     // "interns" section appears when students are available
-    expect(container.textContent).toContain('intern')
+    expect(container.textContent).toContain('کارآموز')
   })
 
   it('shows MCQ options when MCQ format selected', async () => {
@@ -116,7 +116,7 @@ describe('CreateTask', () => {
     const { container } = render(<MemoryRouter><CreateTask /></MemoryRouter>)
     // Click MCQ option
     const mcqOption = Array.from(container.querySelectorAll('label, button, input[type="radio"]')).find(
-      el => el.textContent?.includes('MCQ') || (el as HTMLInputElement).value === 'mcq'
+      el => el.textContent?.includes('چهارگزینه‌ای') || (el as HTMLInputElement).value === 'mcq'
     )
     if (mcqOption) {
       fireEvent.click(mcqOption)
@@ -128,7 +128,7 @@ describe('CreateTask', () => {
   it('navigates back when back button clicked', async () => {
     const { default: CreateTask } = await import('../modals/CreateTask')
     const { container } = render(<MemoryRouter><CreateTask /></MemoryRouter>)
-    const backBtn = Array.from(container.querySelectorAll('button')).find(b => b.textContent?.includes('Back'))
+    const backBtn = Array.from(container.querySelectorAll('button')).find(b => b.textContent?.includes('بازگشت'))
     if (backBtn) {
       fireEvent.click(backBtn)
       expect(mockNavigate).toHaveBeenCalled()
@@ -235,7 +235,7 @@ describe('CreateTask', () => {
       </MemoryRouter>,
     )
 
-    fireEvent.change(screen.getByPlaceholderText('e.g. Assignment 1 or Quiz 1'), { target: { value: 'Quiz 2' } })
+    fireEvent.change(screen.getByPlaceholderText('مثلاً تکلیف 1 یا کوییز 1'), { target: { value: 'Quiz 2' } })
 
     const mcqRadio = Array.from(container.querySelectorAll('input[type="radio"]')).find(
       (r) => (r as HTMLInputElement).value === 'mcq',
@@ -259,8 +259,8 @@ describe('CreateTask', () => {
       </MemoryRouter>,
     )
 
-    fireEvent.change(screen.getByPlaceholderText('e.g. Assignment 1 or Quiz 1'), { target: { value: 'Task A' } })
-    fireEvent.change(screen.getByPlaceholderText('e.g. 60'), { target: { value: '60' } })
+    fireEvent.change(screen.getByPlaceholderText('مثلاً تکلیف 1 یا کوییز 1'), { target: { value: 'Task A' } })
+    fireEvent.change(screen.getByPlaceholderText('مثلاً 60'), { target: { value: '60' } })
 
     const dateInput = container.querySelector('input[type="date"]') as HTMLInputElement
     fireEvent.change(dateInput, { target: { value: '2026-05-01' } })

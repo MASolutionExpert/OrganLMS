@@ -20,10 +20,7 @@ function formatCertificateDate(isoStr?: string) {
   if (!isoStr) return ''
   const d = new Date(isoStr)
   if (Number.isNaN(d.getTime())) return ''
-  const day = d.getDate()
-  const month = d.toLocaleDateString('en-GB', { month: 'long' })
-  const year = d.getFullYear()
-  return `${day} ${month} ${year}`
+  return d.toLocaleDateString('fa-IR-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
 export function CertificateModal({
@@ -42,7 +39,7 @@ export function CertificateModal({
     certificate?.student?.email ||
     'Student'
 
-  const courseTitle = certificate?.course?.title || 'Training Program'
+  const courseTitle = certificate?.course?.title || 'برنامه آموزشی'
   const formattedDate =
     formatCertificateDate(certificate?.issued_at) ||
     formatCertificateDate(new Date().toISOString())
@@ -159,7 +156,7 @@ export function CertificateModal({
         <div className="sticky top-0 z-30 flex items-center justify-between px-5 sm:px-6 py-3.5 bg-white border-b border-slate-100 print:hidden shadow-xs">
           <div className="space-y-0.5">
             <h3 className="font-bold text-slate-800 text-sm md:text-base">
-              Certificate of Achievement
+              گواهینامه دستاورد
             </h3>
             <p className="text-xs font-mono text-slate-400">
               {certificate.certificate_id}
@@ -173,7 +170,7 @@ export function CertificateModal({
               className="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
             >
               <Printer className="w-4 h-4 text-slate-500" />
-              <span>Print</span>
+              <span>چاپ</span>
             </button>
             <button
               type="button"
@@ -181,13 +178,13 @@ export function CertificateModal({
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-xs font-semibold text-white shadow-sm transition-colors cursor-pointer"
             >
               <Download className="w-4 h-4" />
-              <span>Download PDF</span>
+              <span>دانلود PDF</span>
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors ml-1 cursor-pointer"
-              aria-label="Close"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors ms-1 cursor-pointer"
+              aria-label="بستن"
             >
               <X className="w-5 h-5" />
             </button>
@@ -223,7 +220,7 @@ export function CertificateModal({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mt-4 print:hidden">
             <div className="bg-white border border-slate-200/80 rounded-xl p-3 shadow-xs">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                RECIPIENT
+                گیرنده
               </span>
               <p className="text-xs font-semibold text-slate-800 mt-0.5 truncate">
                 {studentName}
@@ -232,7 +229,7 @@ export function CertificateModal({
 
             <div className="bg-white border border-slate-200/80 rounded-xl p-3 shadow-xs">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                COURSE
+                دوره
               </span>
               <p className="text-xs font-semibold text-slate-800 mt-0.5 truncate">
                 {courseTitle}
@@ -241,7 +238,7 @@ export function CertificateModal({
 
             <div className="bg-white border border-slate-200/80 rounded-xl p-3 shadow-xs">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                ISSUED
+                تاریخ صدور
               </span>
               <p className="text-xs font-semibold text-slate-800 mt-0.5 truncate">
                 {formattedDate}
@@ -250,7 +247,7 @@ export function CertificateModal({
 
             <div className="bg-white border border-slate-200/80 rounded-xl p-3 shadow-xs">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                CERT ID
+                شناسه گواهی
               </span>
               <p className="text-xs font-mono font-semibold text-slate-800 mt-0.5 truncate">
                 {certificate.certificate_id}

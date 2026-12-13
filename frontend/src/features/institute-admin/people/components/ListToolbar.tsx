@@ -42,10 +42,10 @@ export default function ListToolbar({
       />
       {filters}
       {(onBulkUpload || onCreate) && (
-        <div className="flex items-center gap-2 sm:ml-auto">
+        <div className="flex items-center gap-2 sm:ms-auto">
           {onBulkUpload && (
             <Button variant="secondary" className="shrink-0" onClick={onBulkUpload}>
-              <Upload className="h-4 w-4" /> Bulk Upload
+              <Upload className="h-4 w-4" /> بارگذاری گروهی
             </Button>
           )}
           {onCreate && (

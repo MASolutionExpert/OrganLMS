@@ -46,7 +46,7 @@ export default function BulkUploadBatchStudentsModal({
       const blob = await downloadStudentBulkUploadTemplateApi(orgId, batchId)
       saveBlob(blob, 'student_bulk_upload_template.xlsx')
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to download template.', 'error')
+      showToast(err instanceof Error ? err.message : 'دانلود قالب ناموفق بود.', 'error')
     } finally {
       setDownloading(false)
     }
@@ -58,12 +58,12 @@ export default function BulkUploadBatchStudentsModal({
     setUploading(true)
     try {
       await bulkUploadStudentsFileApi(orgId, batchId, file)
-      showToast('Students assigned to batch successfully.', 'success')
+      showToast('فراگیران با موفقیت به گروه اختصاص یافتند.', 'success')
       setFile(null)
       onClose()
       onUploaded()
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Bulk upload failed.', 'error')
+      showToast(err instanceof Error ? err.message : 'بارگذاری گروهی ناموفق بود.', 'error')
     } finally {
       setUploading(false)
     }
@@ -71,7 +71,7 @@ export default function BulkUploadBatchStudentsModal({
 
   return (
     <Modal open={open} onClose={handleClose} maxWidth="max-w-md">
-      <h2 className="text-base font-bold text-slate-800 mb-1">Bulk Assign Students</h2>
+      <h2 className="text-base font-bold text-slate-800 mb-1">تخصیص گروهی فراگیران</h2>
       <p className="text-xs text-slate-500 mb-4">
         Download the template, fill in existing student details, then upload the file to assign
         them to this batch.
@@ -84,7 +84,7 @@ export default function BulkUploadBatchStudentsModal({
         className="inline-flex items-center gap-1.5 text-xs text-brand-teal hover:underline font-medium mb-4 disabled:opacity-60"
       >
         {downloading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
-        {downloading ? 'Preparing template…' : 'Download Excel template'}
+        {downloading ? 'در حال آماده‌سازی قالب…' : 'دانلود قالب Excel'}
       </button>
 
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -92,10 +92,10 @@ export default function BulkUploadBatchStudentsModal({
 
         <div className="flex gap-3 pt-1">
           <Button variant="secondary" fullWidth onClick={handleClose} disabled={uploading}>
-            Cancel
+            انصراف
           </Button>
           <Button type="submit" fullWidth disabled={!file} loading={uploading} loadingText="Uploading…">
-            Upload
+            بارگذاری
           </Button>
         </div>
       </form>

@@ -31,7 +31,7 @@ describe('CourseBuilderProgramInner helpers', () => {
   it('getSubmitLabel returns add/save/saving label', () => {
     expect(getSubmitLabel({ saving: false, editing: false, addLabel: 'Add', saveLabel: 'Save' })).toBe('Add')
     expect(getSubmitLabel({ saving: false, editing: true, addLabel: 'Add', saveLabel: 'Save' })).toBe('Save')
-    expect(getSubmitLabel({ saving: true, editing: false, addLabel: 'Add', saveLabel: 'Save' })).toBe('Saving…')
+    expect(getSubmitLabel({ saving: true, editing: false, addLabel: 'Add', saveLabel: 'Save' })).toBe('در حال ذخیره…')
     expect(getSubmitLabel({ saving: true, editing: false, addLabel: 'Add', saveLabel: 'Save', savingLabel: 'Please wait' })).toBe('Please wait')
   })
 
@@ -132,7 +132,7 @@ describe('CourseBuilderProgramInner helpers', () => {
     expect(screen.getByTitle(/pdf preview/i)).toBeTruthy()
 
     render(<>{renderLocalResourcePreview({ type: 'video', title: 'V', url: 'https://x/y.mp4' } as ProgramResource)}</>)
-    expect(screen.getByTitle(/open content/i)).toBeTruthy()
+    expect(screen.getByTitle(/مشاهده محتوا/i)).toBeTruthy()
   })
 
   it('renderApiNodePreview renders video/pdf/doc variations', () => {
@@ -143,7 +143,7 @@ describe('CourseBuilderProgramInner helpers', () => {
       thumb: null,
     } as ApiNodeInfo
     render(<>{renderApiNodePreview(videoInfo, 'Video')}</>)
-    expect(screen.getByTitle('Open content')).toBeTruthy()
+    expect(screen.getByTitle('مشاهده محتوا')).toBeTruthy()
 
     const pdfInfo = {
       showVideo: false,
@@ -161,17 +161,17 @@ describe('CourseBuilderProgramInner helpers', () => {
       thumb: null,
     } as ApiNodeInfo
     render(<>{renderApiNodePreview(docInfo, 'DOC')}</>)
-    expect(screen.getByTitle('Open document')).toBeTruthy()
+    expect(screen.getByTitle('باز کردن سند')).toBeTruthy()
   })
 
   it('renderApiNodePreview returns null when it cannot render', () => {
     const docInfoNoUrl = { showVideo: false, effectiveUrl: '', inferred: 'doc', thumb: null } as ApiNodeInfo
     render(<>{renderApiNodePreview(docInfoNoUrl, 'Doc')}</>)
-    expect(screen.queryByTitle(/open document/i)).toBeNull()
+    expect(screen.queryByTitle(/باز کردن سند/i)).toBeNull()
 
     const unknownInfo = { showVideo: false, effectiveUrl: '', inferred: '', thumb: null } as ApiNodeInfo
     render(<>{renderApiNodePreview(unknownInfo, 'X')}</>)
-    expect(screen.queryByTitle(/open content/i)).toBeNull()
+    expect(screen.queryByTitle(/مشاهده محتوا/i)).toBeNull()
   })
 })
 

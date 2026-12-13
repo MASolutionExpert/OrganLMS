@@ -8,20 +8,20 @@ import Input from './Input'
 
 describe('Input', () => {
   it('associates the label with the input', () => {
-    render(<Input label="Course Name" />)
-    expect(screen.getByLabelText('Course Name')).toBeInTheDocument()
+    render(<Input label="نام دوره" />)
+    expect(screen.getByLabelText('نام دوره')).toBeInTheDocument()
   })
 
   it('forwards typing to onChange', async () => {
     const onChange = vi.fn()
-    render(<Input label="Name" onChange={onChange} />)
-    await userEvent.type(screen.getByLabelText('Name'), 'hi')
+    render(<Input label="نام" onChange={onChange} />)
+    await userEvent.type(screen.getByLabelText('نام'), 'hi')
     expect(onChange).toHaveBeenCalled()
   })
 
   it('renders an error message and marks the field invalid', () => {
-    render(<Input label="Email" error="Required" />)
-    const input = screen.getByLabelText('Email')
+    render(<Input label="ایمیل" error="Required" />)
+    const input = screen.getByLabelText('ایمیل')
     expect(input).toHaveAttribute('aria-invalid', 'true')
     expect(screen.getByText('Required')).toBeInTheDocument()
   })

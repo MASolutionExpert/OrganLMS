@@ -58,7 +58,7 @@ const statusBadgeCls = (status: string) => {
       return "bg-blue-100 text-blue-600";
     case "Pending":
       return "bg-amber-50 text-amber-600";
-    case "Needs Manual Review":
+    case "نیاز به بازبینی دستی":
       return "bg-purple-50 text-purple-600";
     default:
       return "bg-slate-100 text-slate-500";
@@ -124,7 +124,7 @@ export default function TaskSubmission({
         payload: payloadStr ?? undefined,
         submission_file: file,
       });
-      showToast("Task submitted successfully!", "success");
+      showToast("تکلیف با موفقیت ثبت شد!", "success");
       setLinkVal("");
       setParaVal("");
       setCodeVal("");
@@ -133,8 +133,8 @@ export default function TaskSubmission({
       setSubmissions(fresh);
       onTaskSubmitted();
     } catch (err) {
-      console.error("Failed to submit task:", err);
-      showToast("Failed to submit task.", "error");
+      console.error("ثبت تکلیف ناموفق بود:", err);
+      showToast("ثبت تکلیف ناموفق بود.", "error");
     } finally {
       setSubmitting(false);
     }
@@ -177,7 +177,7 @@ export default function TaskSubmission({
       {submissions.length > 0 && (
         <div className="space-y-2">
           <h5 className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">
-            Submission History
+            تاریخچه ارسال
           </h5>
           <div className="space-y-2">
             {submissions.map((sub, idx) => (
@@ -200,7 +200,7 @@ function SubmissionStatus({
   readonly latest: StudentTaskSubmission;
 }) {
   const isPending =
-    latest.status === "Pending" || latest.status === "Needs Manual Review";
+    latest.status === "Pending" || latest.status === "نیاز به بازبینی دستی";
   const isApproved = latest.status === "Approved";
   const isRejectedNoRetry =
     latest.status === "Rejected" && !latest.can_resubmit;
@@ -215,14 +215,14 @@ function SubmissionStatus({
     iconBg = "bg-amber-100";
   }
 
-  let title = "Submission Rejected";
-  if (isApproved) title = "Submission Approved";
-  else if (isPending) title = "Under Review";
+  let title = "ارسال رد شد";
+  if (isApproved) title = "ارسال تأیید شد";
+  else if (isPending) title = "در حال بازبینی";
 
-  let detail = "Your submission was rejected.";
-  if (isApproved) detail = "Your work has been approved by the trainer.";
-  else if (isPending) detail = "Your submission is being reviewed by the trainer.";
-  else if (isRejectedNoRetry) detail = "No more resubmission attempts allowed.";
+  let detail = "ارسال شما رد شد.";
+  if (isApproved) detail = "کار شما توسط مربی تأیید شد.";
+  else if (isPending) detail = "ارسال شما در حال بازبینی توسط مربی است.";
+  else if (isRejectedNoRetry) detail = "تلاش دیگری برای ارسال مجدد مجاز نیست.";
 
   return (
     <div className="space-y-3">
@@ -291,8 +291,8 @@ function SubmissionForm({
   onSubmit: (e: React.FormEvent) => void;
 }>) {
   const hasFileFormat = meta.allowPdf || meta.allowScreenshot || meta.allowFile;
-  let submitLabel = "Submit for Review";
-  if (canResubmit) submitLabel = hasFileFormat ? "Re-upload Submission" : "Resubmit";
+  let submitLabel = "ارسال برای بازبینی";
+  if (canResubmit) submitLabel = hasFileFormat ? "بارگذاری مجدد ارسال" : "ارسال مجدد";
 
   const fileLabel = [
     meta.allowPdf && "PDF",
@@ -312,10 +312,10 @@ function SubmissionForm({
     <form onSubmit={onSubmit} className="space-y-4">
       <div className="space-y-0.5">
         <p className="text-sm font-semibold text-slate-800">
-          {meta.taskTitle || "Task Submission"}
+          {meta.taskTitle || "ارسال تکلیف"}
         </p>
         <p className="text-xs text-slate-400">
-          Add your work below, then submit it for the trainer to review.
+          کار خود را در زیر اضافه کنید و برای بازبینی مربی ارسال کنید.
         </p>
       </div>
 
@@ -325,21 +325,21 @@ function SubmissionForm({
             htmlFor={`link-${nodeId}`}
             className="block text-xs font-medium text-slate-600"
           >
-            Submission link
+            لینک ارسال
           </label>
           <div className="relative">
-            <Link2 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Link2 className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               id={`link-${nodeId}`}
               type="url"
               value={linkVal}
               onChange={(e) => onLinkChange(e.target.value)}
               placeholder="https://github.com/... or a Drive link"
-              className="w-full rounded-lg border border-slate-200 py-2.5 pl-9 pr-3 text-sm outline-none transition-all placeholder:text-slate-400 focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20"
+              className="w-full rounded-lg border border-slate-200 py-2.5 ps-9 pe-3 text-sm outline-none transition-all placeholder:text-slate-400 focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20"
             />
           </div>
           <p className="text-[11px] text-slate-400">
-            Paste a public GitHub, Drive, or hosted link to your solution.
+            لینک عمومی GitHub، Drive یا میزبانی‌شده راه‌حل خود را بچسبانید.
           </p>
         </div>
       )}
@@ -350,13 +350,13 @@ function SubmissionForm({
             htmlFor={`para-${nodeId}`}
             className="block text-xs font-medium text-slate-600"
           >
-            Written answer
+            پاسخ نوشتاری
           </label>
           <textarea
             id={`para-${nodeId}`}
             value={paraVal}
             onChange={(e) => onParaChange(e.target.value)}
-            placeholder="Write your answer here..."
+            placeholder="پاسخ خود را اینجا بنویسید..."
             rows={3}
             className="w-full resize-none rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none transition-all placeholder:text-slate-400 focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20"
           />
@@ -369,7 +369,7 @@ function SubmissionForm({
             htmlFor={`code-${nodeId}`}
             className="block text-xs font-medium text-slate-600"
           >
-            Code
+            کد
           </label>
           <textarea
             id={`code-${nodeId}`}
@@ -411,7 +411,7 @@ function SubmissionForm({
           {submitting ? (
             <>
               <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-              Submitting…
+              در حال ارسال…
             </>
           ) : (
             <>
@@ -422,7 +422,7 @@ function SubmissionForm({
         </button>
         {!hasInput && !submitting && (
           <span className="text-[11px] text-slate-400">
-            Add a link, answer, or file to enable submission.
+            برای فعال‌سازی ارسال، لینک، پاسخ یا فایل اضافه کنید.
           </span>
         )}
       </div>
@@ -470,7 +470,7 @@ function FileDropzone({
           <button
             type="button"
             onClick={() => onFileChange(null)}
-            aria-label="Remove file"
+            aria-label="حذف فایل"
             className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-red-50 hover:text-red-500"
           >
             <X className="h-4 w-4" />
@@ -513,7 +513,7 @@ function FileDropzone({
           />
         </div>
         <p className="text-sm font-medium text-slate-600">
-          <span className="text-brand-teal">Click to upload</span> or drag &amp;
+          <span className="text-brand-teal">برای بارگذاری کلیک کنید</span> or drag &amp;
           drop
         </p>
         <p className="text-[11px] text-slate-400">
@@ -542,7 +542,7 @@ function SubmissionHistoryItem({
           <span>·</span>
           <span>
             {sub.submitted_at
-              ? new Date(sub.submitted_at).toLocaleDateString()
+              ? new Date(sub.submitted_at).toLocaleDateString('fa-IR-u-nu-latn')
               : "—"}
           </span>
         </div>
@@ -562,7 +562,7 @@ function SubmissionHistoryItem({
       {/* Payload */}
       {Object.entries(parsed).map(([key, val]) => (
         <div key={key} className="mb-1.5">
-          <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mr-1">
+          <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest me-1">
             {PAYLOAD_LABELS[key] ?? key}:
           </span>
           <span className="text-slate-600 break-all line-clamp-2">

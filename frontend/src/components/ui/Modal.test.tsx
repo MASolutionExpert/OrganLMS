@@ -18,7 +18,7 @@ describe('Modal', () => {
 
   it('shows close button when onClose provided', () => {
     render(<Modal open onClose={() => {}}>Content</Modal>)
-    const closeButtons = screen.getAllByLabelText('Close')
+    const closeButtons = screen.getAllByLabelText('بستن')
     expect(closeButtons.length).toBeGreaterThanOrEqual(1)
   })
 

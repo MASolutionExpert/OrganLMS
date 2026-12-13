@@ -23,8 +23,8 @@ export default function ConfirmationModal({
   onConfirm,
   title,
   message,
-  confirmText = 'Confirm',
-  cancelText = 'Cancel',
+  confirmText = 'تأیید',
+  cancelText = 'انصراف',
   type = 'danger',
   isLoading = false
 }: ConfirmationModalProps) {
@@ -95,7 +95,7 @@ export default function ConfirmationModal({
             {isLoading ? (
               <>
                 <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" aria-hidden="true" />
-                {' '}Processing...
+                 در حال پردازش…
               </>
             ) : (
               confirmText

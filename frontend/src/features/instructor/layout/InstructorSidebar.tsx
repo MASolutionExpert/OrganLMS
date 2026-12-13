@@ -9,9 +9,9 @@ import Sidebar, { type SidebarNavItem } from '@/components/layout/Sidebar'
 
 const NAV_ITEMS: SidebarNavItem[] = [
   { to: '/home',           label: 'Dashboard',          icon: Home },
-  { to: '/courses',        label: 'Assigned Courses',   icon: BookOpen },
-  { to: '/learners',       label: 'Student Progress',   icon: Users },
-  { to: '/engage',         label: 'Engage / Discussion',icon: MessageSquare, disabled: true },
+  { to: '/courses',        label: 'دوره‌های تخصیص‌یافته',   icon: BookOpen },
+  { to: '/learners',       label: 'پیشرفت فراگیران',   icon: Users },
+  { to: '/engage',         label: 'تعامل / بحث',icon: MessageSquare, disabled: true },
   { to: '/reports',        label: 'Reports',            icon: BarChart3,     disabled: true },
   { to: '/profile',        label: 'Profile',            icon: User },
 ]

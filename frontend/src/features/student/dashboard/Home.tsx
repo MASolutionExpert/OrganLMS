@@ -13,7 +13,7 @@ import {
   BarChart3,
   PieChart,
   Target,
-  ArrowRight,
+  ArrowLeft,
   type LucideIcon,
 } from 'lucide-react'
 import { getStoredOrganizations } from '@/lib/auth'
@@ -54,7 +54,7 @@ interface HighlightItem {
   path?: string
 }
 
-/** Slim inline metric shown in the "At a glance" strip. */
+/** Slim inline metric shown in the "در یک نگاه" strip. */
 function Highlight({ item, onNavigate }: Readonly<{ item: HighlightItem; onNavigate: (path: string) => void }>) {
   const { label, value, icon: Icon, path } = item
   const clickable = Boolean(path)
@@ -63,7 +63,7 @@ function Highlight({ item, onNavigate }: Readonly<{ item: HighlightItem; onNavig
       type="button"
       disabled={!clickable}
       onClick={() => path && onNavigate(path)}
-      className={`group flex items-center gap-3 p-4 text-left transition-colors ${
+      className={`group flex items-center gap-3 p-4 text-start transition-colors ${
         clickable ? 'cursor-pointer hover:bg-slate-50' : 'cursor-default'
       }`}
     >
@@ -74,7 +74,7 @@ function Highlight({ item, onNavigate }: Readonly<{ item: HighlightItem; onNavig
         <span className="flex items-center gap-1 text-xl font-bold text-slate-800 tabular-nums">
           {typeof value === 'number' ? value.toLocaleString() : value}
           {clickable && (
-            <ArrowRight className="h-3.5 w-3.5 text-slate-300 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-brand-teal" />
+            <ArrowLeft className="h-3.5 w-3.5 text-slate-300 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-brand-teal" />
           )}
         </span>
         <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">{label}</span>
@@ -155,19 +155,19 @@ export default function StudentHome() {
   const learningHours = cards?.learning_hours_this_month ?? 0
   const roleBasePath = getRoleBasePath()
   const highlights: HighlightItem[] = [
-    { label: 'Enrolled Courses', value: cards?.enrolled_courses ?? 0, icon: BookOpen, path: `${roleBasePath}/my-courses` },
-    { label: 'Pending Assessments', value: cards?.pending_assessments ?? 0, icon: ClipboardCheck, path: `${roleBasePath}/assessments` },
-    { label: 'Certificates', value: cards?.certificates_earned ?? 0, icon: Award, path: `${roleBasePath}/progress` },
-    { label: 'Learning Hours (Mo.)', value: learningHours, icon: Clock },
-    { label: 'Upcoming Due', value: cards?.upcoming_mandatory_due_dates ?? 0, icon: Calendar },
-    { label: 'Points', value: dashboardData?.gamification?.points ?? 0, icon: Sparkles },
+    { label: 'دوره‌های ثبت‌نام‌شده', value: cards?.enrolled_courses ?? 0, icon: BookOpen, path: `${roleBasePath}/my-courses` },
+    { label: 'ارزیابی‌های در انتظار', value: cards?.pending_assessments ?? 0, icon: ClipboardCheck, path: `${roleBasePath}/assessments` },
+    { label: 'گواهی‌نامه‌ها', value: cards?.certificates_earned ?? 0, icon: Award, path: `${roleBasePath}/progress` },
+    { label: 'ساعت یادگیری (ماهانه)', value: learningHours, icon: Clock },
+    { label: 'موعد نزدیک', value: cards?.upcoming_mandatory_due_dates ?? 0, icon: Calendar },
+    { label: 'امتیازها', value: dashboardData?.gamification?.points ?? 0, icon: Sparkles },
   ]
 
   return (
     <div className="w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto animate-fade-in">
       <div className="mb-8">
-        <h1 className="text-xl font-bold text-slate-800 tracking-tight">My Learning Dashboard</h1>
-        <p className="text-slate-600 text-xs mt-1">Your progress at a glance</p>
+        <h1 className="text-xl font-bold text-slate-800 tracking-tight">داشبورد یادگیری من</h1>
+        <p className="text-slate-600 text-xs mt-1">پیشرفت خود را یک‌نگاهی ببینید</p>
       </div>
 
       {loading ? (
@@ -176,21 +176,21 @@ export default function StudentHome() {
         <div className="space-y-6">
           {/* ── Overall progress + course breakdown ── */}
           <div className="grid gap-6 lg:grid-cols-3">
-            <ChartCard title="Overall Progress" subtitle="Completion across all courses" icon={Target}>
+            <ChartCard title="پیشرفت کلی" subtitle="تکمیل در همه دوره‌ها" icon={Target}>
               <div className="flex flex-col items-center justify-center py-2">
                 <GaugeChart
                   value={overallPct}
-                  label="Complete"
+                  label="تکمیل"
                   sublabel={
-                    progress ? `${progress.completed_nodes}/${progress.total_nodes} lessons` : undefined
+                    progress ? `${progress.completed_nodes}/${progress.total_nodes} درس` : undefined
                   }
                 />
               </div>
             </ChartCard>
 
             <ChartCard
-              title="Course Progress"
-              subtitle="Completion by course"
+              title="پیشرفت دوره"
+              subtitle="تکمیل بر اساس دوره"
               icon={BarChart3}
               className="lg:col-span-2"
             >
@@ -198,27 +198,27 @@ export default function StudentHome() {
                 data={barData}
                 maxBars={6}
                 valueFormatter={(v) => `${v}%`}
-                emptyText="You're not enrolled in any courses yet."
+                emptyText="هنوز در هیچ دوره‌ای ثبت‌نام نکرده‌اید."
               />
             </ChartCard>
           </div>
 
           {/* ── Course status + at a glance ── */}
           <div className="grid gap-6 lg:grid-cols-2">
-            <ChartCard title="Course Status" subtitle="How your courses are progressing" icon={PieChart}>
+            <ChartCard title="وضعیت دوره‌ها" subtitle="روند پیشرفت دوره‌های شما" icon={PieChart}>
               {courseRows.length > 0 ? (
                 <DonutChart
                   size={150}
                   centerValue={courseRows.length}
-                  centerLabel="Courses"
+                  centerLabel="دوره‌ها"
                   data={[
-                    { label: 'Completed', value: statusCounts.completed, color: STATUS_COLORS.completed },
-                    { label: 'In Progress', value: statusCounts.inProgress, color: STATUS_COLORS.inProgress },
-                    { label: 'Not Started', value: statusCounts.notStarted, color: STATUS_COLORS.notStarted },
+                    { label: 'تکمیل‌شده', value: statusCounts.completed, color: STATUS_COLORS.completed },
+                    { label: 'در حال انجام', value: statusCounts.inProgress, color: STATUS_COLORS.inProgress },
+                    { label: 'شروع نشده', value: statusCounts.notStarted, color: STATUS_COLORS.notStarted },
                   ]}
                 />
               ) : (
-                <p className="text-[13px] text-slate-400 py-6 text-center">No course data available.</p>
+                <p className="text-[13px] text-slate-400 py-6 text-center">داده‌ای از دوره در دسترس نیست.</p>
               )}
             </ChartCard>
 
@@ -228,8 +228,8 @@ export default function StudentHome() {
                   <Sparkles className="h-4 w-4" />
                 </span>
                 <div>
-                  <h3 className="text-[15px] font-bold text-slate-800 tracking-tight">At a Glance</h3>
-                  <p className="text-[12px] text-slate-500">Key learning stats</p>
+                  <h3 className="text-[15px] font-bold text-slate-800 tracking-tight">یک‌نگاهی</h3>
+                  <p className="text-[12px] text-slate-500">آمارهای کلیدی یادگیری</p>
                 </div>
               </div>
               <div className="grid grid-cols-2 divide-x divide-y divide-slate-100 mt-2 border-t border-slate-100">

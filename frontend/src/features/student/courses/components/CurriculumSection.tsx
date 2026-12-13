@@ -16,7 +16,7 @@ export default function CurriculumSection({
   onNodeDone,
   onUpdated,
   precedingNode,
-  emptyText = "No items configured in this level yet.",
+  emptyText = "هنوز آیتمی در این سطح تنظیم نشده است.",
 }: {
   readonly nodes: RoadmapNodeData[];
   readonly orgId: string;
@@ -53,9 +53,9 @@ export default function CurriculumSection({
   }
 
   return (
-    <div className="space-y-1.5 py-1 relative pl-8 overflow-hidden">
+    <div className="space-y-1.5 py-1 relative ps-8 overflow-hidden">
       {/* Visual Timeline Bar - Cleaned to zero border */}
-      <div className="absolute left-[13px] top-4 bottom-10 w-[1px] bg-slate-100" />
+      <div className="absolute start-[13px] top-4 bottom-10 w-[1px] bg-slate-100" />
 
       {nodes.map((n, idx) => {
         const meta = getMeta(n);

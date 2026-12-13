@@ -94,7 +94,7 @@ export default function AcademicSetup() {
   const handleSaveDepartment = (e: React.FormEvent) => {
     e.preventDefault()
     if (!deptForm.name.trim()) {
-      showToast('Department name is required.', 'warning')
+      showToast('نام دپارتمان الزامی است.', 'warning')
       return
     }
     const payload = {
@@ -106,10 +106,10 @@ export default function AcademicSetup() {
     }
     if (deptModal && deptModal !== 'add') {
       updateDepartment(deptModal.id, payload)
-      showToast('Department updated.', 'success')
+      showToast('دپارتمان به‌روزرسانی شد.', 'success')
     } else {
       addDepartment(payload)
-      showToast('Department added.', 'success')
+      showToast('دپارتمان اضافه شد.', 'success')
     }
     setDeptModal(null)
     refresh()
@@ -151,7 +151,7 @@ export default function AcademicSetup() {
   const handleSaveJobRole = (e: React.FormEvent) => {
     e.preventDefault()
     if (!roleForm.name.trim()) {
-      showToast('Role name is required.', 'warning')
+      showToast('نام نقش الزامی است.', 'warning')
       return
     }
     const payload = {
@@ -162,10 +162,10 @@ export default function AcademicSetup() {
     }
     if (roleModal && roleModal !== 'add') {
       updateJobRole(roleModal.id, payload)
-      showToast('Job role updated.', 'success')
+      showToast('نقش شغلی به‌روزرسانی شد.', 'success')
     } else {
       addJobRole(payload)
-      showToast('Job role added.', 'success')
+      showToast('نقش شغلی اضافه شد.', 'success')
     }
     setRoleModal(null)
     refresh()
@@ -212,11 +212,11 @@ export default function AcademicSetup() {
     const byDept = !!mappingForm.departmentId
     const byRole = !!mappingForm.jobRoleId
     if (!byDept && !byRole) {
-      showToast('Select a Department or Job Role.', 'warning')
+      showToast('یک دپارتمان یا نقش شغلی انتخاب کنید.', 'warning')
       return
     }
     if (mappingForm.skillIds.length === 0) {
-      showToast('Select at least one skill.', 'warning')
+      showToast('حداقل یک مهارت انتخاب کنید.', 'warning')
       return
     }
     const payload = {
@@ -228,10 +228,10 @@ export default function AcademicSetup() {
     }
     if (mappingModal && mappingModal !== 'add') {
       updateSkillsMapping(mappingModal.id, payload)
-      showToast('Skills mapping updated.', 'success')
+      showToast('نگاشت مهارت‌ها به‌روزرسانی شد.', 'success')
     } else {
       addSkillsMapping(payload)
-      showToast('Skills assigned.', 'success')
+      showToast('مهارت‌ها تخصیص یافتند.', 'success')
     }
     setMappingModal(null)
     refresh()
@@ -264,7 +264,7 @@ export default function AcademicSetup() {
   const handleSaveTrainingCycle = (e: React.FormEvent) => {
     e.preventDefault()
     if (!cycleForm.startDate || !cycleForm.endDate || !cycleForm.compliancePeriodName.trim()) {
-      showToast('Start date, end date, and compliance period name are required.', 'warning')
+      showToast('تاریخ شروع، تاریخ پایان و نام دوره انطباق الزامی است.', 'warning')
       return
     }
     const payload = {
@@ -275,27 +275,27 @@ export default function AcademicSetup() {
     }
     if (cycleModal && cycleModal !== 'add') {
       updateTrainingCycle(cycleModal.id, payload)
-      showToast('Training cycle updated.', 'success')
+      showToast('چرخه آموزشی به‌روزرسانی شد.', 'success')
     } else {
       addTrainingCycle(payload)
-      showToast('Training cycle added.', 'success')
+      showToast('چرخه آموزشی اضافه شد.', 'success')
     }
     setCycleModal(null)
     refresh()
   }
 
   const tabs: { id: Tab; label: string }[] = [
-    { id: 'departments', label: 'Department / Team Management' },
-    { id: 'job-roles', label: 'Job Roles / Levels' },
-    { id: 'skills-mapping', label: 'Skills & Competencies Mapping' },
-    { id: 'training-cycle', label: 'Training Cycle / Fiscal Year' },
+    { id: 'departments', label: 'مدیریت دپارتمان / تیم' },
+    { id: 'job-roles', label: 'نقش‌های شغلی / سطوح' },
+    { id: 'skills-mapping', label: 'نگاشت مهارت‌ها و شایستگی‌ها' },
+    { id: 'training-cycle', label: 'چرخه آموزشی / سال مالی' },
   ]
 
   return (
     <div className="w-full max-w-6xl mx-auto animate-fade-in">
       <div className="mb-6">
-        <h1 className="text-xl font-bold text-slate-800 tracking-tight">Training Structure</h1>
-        <p className="text-slate-600 mt-1">Department/team management, job roles, skills mapping, training cycle.</p>
+        <h1 className="text-xl font-bold text-slate-800 tracking-tight">ساختار آموزشی</h1>
+        <p className="text-slate-600 mt-1">مدیریت دپارتمان/تیم، نقش‌های شغلی، نگاشت مهارت‌ها و چرخه آموزشی.</p>
       </div>
 
       <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
@@ -314,26 +314,26 @@ export default function AcademicSetup() {
 
       {/* ── Department / Team Management ── */}
       {tab === 'departments' && (
-        <PageCard title="Department / Team Management">
-          <p className="text-slate-600 text-sm mb-4">Define organization structure. Create or edit departments.</p>
+        <PageCard title="مدیریت دپارتمان / تیم">
+          <p className="text-slate-600 text-sm mb-4">ساختار سازمان را تعریف کنید. دپارتمان‌ها را ایجاد یا ویرایش کنید.</p>
           <div className="flex justify-between items-center mb-6">
-            <span className="text-sm text-slate-600">Action: Create/Edit Department</span>
+            <span className="text-sm text-slate-600">عملیات: ایجاد/ویرایش دپارتمان</span>
             <button
               onClick={() => openDeptModal()}
               className="px-4 py-2 rounded-xl bg-brand-teal text-white font-semibold hover:shadow-lg transition-all"
             >
-              Create Department
+              ایجاد دپارتمان
             </button>
           </div>
           <div className="overflow-x-auto rounded-xl border border-slate-200/80">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50/80">
-                  <th className="text-left py-3 px-4 font-semibold text-slate-700">Department Name</th>
-                  <th className="text-left py-3 px-4 font-semibold text-slate-700">Parent Department</th>
-                  <th className="text-left py-3 px-4 font-semibold text-slate-700">Manager (Trainer)</th>
-                  <th className="text-left py-3 px-4 font-semibold text-slate-700">Status</th>
-                  <th className="text-left py-3 px-4 font-semibold text-slate-700">Max Learners</th>
+                  <th className="text-start py-3 px-4 font-semibold text-slate-700">نام دپارتمان</th>
+                  <th className="text-start py-3 px-4 font-semibold text-slate-700">دپارتمان والد</th>
+                  <th className="text-start py-3 px-4 font-semibold text-slate-700">مدیر (مربی)</th>
+                  <th className="text-start py-3 px-4 font-semibold text-slate-700">وضعیت</th>
+                  <th className="text-start py-3 px-4 font-semibold text-slate-700">حداکثر فراگیران</th>
                   <th className="w-10" />
                 </tr>
               </thead>
@@ -346,7 +346,7 @@ export default function AcademicSetup() {
                     <td className="py-3 px-4 text-slate-600">{d.status}</td>
                     <td className="py-3 px-4 text-slate-600">{d.maxLearners ?? '—'}</td>
                     <td className="py-3 px-4">
-                      <button onClick={() => openDeptModal(d)} className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700" aria-label="Edit">
+                      <button onClick={() => openDeptModal(d)} className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700" aria-label="ویرایش">
                         <Pencil className="h-4 w-4" />
                       </button>
                     </td>
@@ -360,25 +360,25 @@ export default function AcademicSetup() {
 
       {/* ── Job Roles / Levels ── */}
       {tab === 'job-roles' && (
-        <PageCard title="Job Roles / Levels">
-          <p className="text-slate-600 text-sm mb-4">Map job roles to required competencies.</p>
+        <PageCard title="نقش‌های شغلی / سطوح">
+          <p className="text-slate-600 text-sm mb-4">نقش‌های شغلی را به شایستگی‌های لازم نگاشت کنید.</p>
           <div className="flex justify-between items-center mb-6">
-            <span className="text-sm text-slate-600">Action: Create/Edit Job Role</span>
+            <span className="text-sm text-slate-600">عملیات: ایجاد/ویرایش نقش شغلی</span>
             <button
               onClick={() => openRoleModal()}
               className="px-4 py-2 rounded-xl bg-brand-teal text-white font-semibold hover:shadow-lg transition-all"
             >
-              Create Job Role
+              ایجاد نقش شغلی
             </button>
           </div>
           <div className="overflow-x-auto rounded-xl border border-slate-200/80">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50/80">
-                  <th className="text-left py-3 px-4 font-semibold text-slate-700">Role Name</th>
-                  <th className="text-left py-3 px-4 font-semibold text-slate-700">Level</th>
-                  <th className="text-left py-3 px-4 font-semibold text-slate-700">Required Skills</th>
-                  <th className="text-left py-3 px-4 font-semibold text-slate-700">Status</th>
+                  <th className="text-start py-3 px-4 font-semibold text-slate-700">نام نقش</th>
+                  <th className="text-start py-3 px-4 font-semibold text-slate-700">سطح</th>
+                  <th className="text-start py-3 px-4 font-semibold text-slate-700">مهارت‌های لازم</th>
+                  <th className="text-start py-3 px-4 font-semibold text-slate-700">وضعیت</th>
                   <th className="w-10" />
                 </tr>
               </thead>
@@ -390,7 +390,7 @@ export default function AcademicSetup() {
                     <td className="py-3 px-4 text-slate-600">{r.requiredSkillIds.map(getSkillName).join(', ') || '—'}</td>
                     <td className="py-3 px-4 text-slate-600">{r.status}</td>
                     <td className="py-3 px-4">
-                      <button onClick={() => openRoleModal(r)} className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700" aria-label="Edit">
+                      <button onClick={() => openRoleModal(r)} className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700" aria-label="ویرایش">
                         <Pencil className="h-4 w-4" />
                       </button>
                     </td>
@@ -404,12 +404,12 @@ export default function AcademicSetup() {
 
       {/* ── Skills & Competencies Mapping ── */}
       {tab === 'skills-mapping' && (
-        <PageCard title="Skills & Competencies Mapping">
-          <p className="text-slate-600 text-sm mb-4">Assign skills to a department or job role, then assign trainers and content owners.</p>
+        <PageCard title="نگاشت مهارت‌ها و شایستگی‌ها">
+          <p className="text-slate-600 text-sm mb-4">ابتدا مهارت‌ها را به یک دپارتمان یا نقش شغلی تخصیص دهید، سپس مربیان و مالکان محتوا را تعیین کنید.</p>
           <div className="flex flex-wrap gap-2 mb-4 p-3 bg-slate-50 rounded-xl">
             <input
               type="text"
-              placeholder="New skill name"
+              placeholder="نام مهارت جدید"
               value={newSkillName}
               onChange={(e) => setNewSkillName(e.target.value)}
               className="min-w-[160px] px-3 py-2 rounded-lg border border-slate-200 text-sm"
@@ -421,31 +421,31 @@ export default function AcademicSetup() {
                   addSkill({ name: newSkillName.trim() })
                   setNewSkillName('')
                   refresh()
-                  showToast('Skill added.', 'success')
+                  showToast('مهارت اضافه شد.', 'success')
                 }
               }}
               className="px-3 py-2 rounded-lg bg-slate-200 text-slate-700 text-sm font-medium hover:bg-slate-300"
             >
-              Add skill
+              افزودن مهارت
             </button>
           </div>
           <div className="flex justify-between items-center mb-4">
-            <span className="text-sm text-slate-600">Action: Assign Skills</span>
+            <span className="text-sm text-slate-600">عملیات: تخصیص مهارت‌ها</span>
             <button
               onClick={() => openMappingModal()}
               className="px-4 py-2 rounded-xl bg-brand-teal text-white font-semibold hover:shadow-lg transition-all"
             >
-              Assign skills
+              تخصیص مهارت‌ها
             </button>
           </div>
           <div className="overflow-x-auto rounded-xl border border-slate-200/80">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50/80">
-                  <th className="text-left py-3 px-4 font-semibold text-slate-700">Department / Job Role</th>
-                  <th className="text-left py-3 px-4 font-semibold text-slate-700">Skills</th>
-                  <th className="text-left py-3 px-4 font-semibold text-slate-700">Trainers</th>
-                  <th className="text-left py-3 px-4 font-semibold text-slate-700">Content Owners</th>
+                  <th className="text-start py-3 px-4 font-semibold text-slate-700">دپارتمان / نقش شغلی</th>
+                  <th className="text-start py-3 px-4 font-semibold text-slate-700">مهارت‌ها</th>
+                  <th className="text-start py-3 px-4 font-semibold text-slate-700">مربیان</th>
+                  <th className="text-start py-3 px-4 font-semibold text-slate-700">مالکان محتوا</th>
                   <th className="w-10" />
                 </tr>
               </thead>
@@ -461,7 +461,7 @@ export default function AcademicSetup() {
                     <td className="py-3 px-4 text-slate-600">{m.trainerIds.map(staffName).join(', ') || '—'}</td>
                     <td className="py-3 px-4 text-slate-600">{m.contentOwnerIds.map(staffName).join(', ') || '—'}</td>
                     <td className="py-3 px-4">
-                      <button onClick={() => openMappingModal(m)} className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700" aria-label="Edit">
+                      <button onClick={() => openMappingModal(m)} className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700" aria-label="ویرایش">
                         <Pencil className="h-4 w-4" />
                       </button>
                     </td>
@@ -475,25 +475,25 @@ export default function AcademicSetup() {
 
       {/* ── Training Cycle / Fiscal Year ── */}
       {tab === 'training-cycle' && (
-        <PageCard title="Training Cycle / Fiscal Year">
-          <p className="text-slate-600 text-sm mb-4">View and manage training/compliance cycles.</p>
+        <PageCard title="چرخه آموزشی / سال مالی">
+          <p className="text-slate-600 text-sm mb-4">مشاهده و مدیریت چرخه‌های آموزش/انطباق.</p>
           <div className="flex justify-between items-center mb-6">
-            <span className="text-sm text-slate-600">Action: Training Cycle View</span>
+            <span className="text-sm text-slate-600">عملیات: نمای چرخه آموزشی</span>
             <button
               onClick={() => openCycleModal()}
               className="px-4 py-2 rounded-xl bg-brand-teal text-white font-semibold hover:shadow-lg transition-all"
             >
-              Add training cycle
+              افزودن چرخه آموزشی
             </button>
           </div>
           <div className="overflow-x-auto rounded-xl border border-slate-200/80">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50/80">
-                  <th className="text-left py-3 px-4 font-semibold text-slate-700">Start Date</th>
-                  <th className="text-left py-3 px-4 font-semibold text-slate-700">End Date</th>
-                  <th className="text-left py-3 px-4 font-semibold text-slate-700">Compliance Period Name</th>
-                  <th className="text-left py-3 px-4 font-semibold text-slate-700">Status</th>
+                  <th className="text-start py-3 px-4 font-semibold text-slate-700">تاریخ شروع</th>
+                  <th className="text-start py-3 px-4 font-semibold text-slate-700">تاریخ پایان</th>
+                  <th className="text-start py-3 px-4 font-semibold text-slate-700">نام دوره انطباق</th>
+                  <th className="text-start py-3 px-4 font-semibold text-slate-700">وضعیت</th>
                   <th className="w-10" />
                 </tr>
               </thead>
@@ -505,7 +505,7 @@ export default function AcademicSetup() {
                     <td className="py-3 px-4 font-medium text-slate-800">{c.compliancePeriodName}</td>
                     <td className="py-3 px-4 text-slate-600 capitalize">{c.status}</td>
                     <td className="py-3 px-4">
-                      <button onClick={() => openCycleModal(c)} className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700" aria-label="Edit">
+                      <button onClick={() => openCycleModal(c)} className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700" aria-label="ویرایش">
                         <Pencil className="h-4 w-4" />
                       </button>
                     </td>
@@ -521,7 +521,7 @@ export default function AcademicSetup() {
       {deptModal && (
         <Modal open onClose={() => setDeptModal(null)} maxWidth="max-w-md">
           <h2 className="text-base font-bold text-slate-800 mb-4">
-            {deptModal === 'add' ? 'Create Department' : 'Edit Department'}
+            {deptModal === 'add' ? 'ایجاد دپارتمان' : 'ویرایش دپارتمان'}
           </h2>
           <form onSubmit={handleSaveDepartment} className="space-y-4">
             <div>
@@ -531,49 +531,49 @@ export default function AcademicSetup() {
                 type="text"
                 value={deptForm.name}
                 onChange={(e) => setDeptForm((p) => ({ ...p, name: e.target.value }))}
-                placeholder="e.g. Engineering"
+                placeholder="مثلاً مهندسی"
                 className="w-full px-4 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none"
               />
             </div>
             <div>
               <Dropdown
-                label="Parent Department (hierarchy)"
+                label="دپارتمان والد (سلسله‌مراتب)"
                 value={deptForm.parentId}
                 options={[
-                  { value: '', label: 'No parent' },
+                  { value: '', label: 'بدون والد' },
                   ...departments
                     .filter((d) => deptModal === 'add' || d.id !== (deptModal as Department).id)
                     .map((d) => ({ value: d.id, label: d.name })),
                 ]}
                 onChange={(v) => setDeptForm((p) => ({ ...p, parentId: v }))}
-                placeholder="Select parent"
+                placeholder="انتخاب والد"
               />
             </div>
             <div>
               <Dropdown
-                label="Manager (dropdown from Trainers)"
+                label="مدیر (انتخاب از مربیان)"
                 value={deptForm.managerId}
-                options={[{ value: '', label: 'No manager' }, ...staff.map((s) => ({ value: s.user_detail.id, label: `${s.user_detail.first_name} ${s.user_detail.last_name}` }))]}
+                options={[{ value: '', label: 'بدون مدیر' }, ...staff.map((s) => ({ value: s.user_detail.id, label: `${s.user_detail.first_name} ${s.user_detail.last_name}` }))]}
                 onChange={(v) => setDeptForm((p) => ({ ...p, managerId: v }))}
-                placeholder="Select manager"
+                placeholder="انتخاب مدیر"
               />
             </div>
             <div>
               <Dropdown
-                label="Status"
+                label="وضعیت"
                 value={deptForm.status}
                 options={[{ value: 'active', label: 'Active' }, { value: 'inactive', label: 'Inactive' }]}
                 onChange={(v) => setDeptForm((p) => ({ ...p, status: v as 'active' | 'inactive' }))}
               />
             </div>
             <div>
-              <label htmlFor="dept-max-learners" className="block text-[13px] font-bold text-slate-700 mb-1.5">Max Learners (optional quota)</label>
+              <label htmlFor="dept-max-learners" className="block text-[13px] font-bold text-slate-700 mb-1.5">حداکثر فراگیران (سهمیه اختیاری)</label>
               <input
                 id="dept-max-learners"
                 type="number"
                 value={deptForm.maxLearners === '' ? '' : deptForm.maxLearners}
                 onChange={(e) => setDeptForm((p) => ({ ...p, maxLearners: e.target.value === '' ? '' : parseInt(e.target.value, 10) || 0 }))}
-                placeholder="Optional"
+                placeholder="اختیاری"
                 className="w-full px-4 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none"
               />
             </div>
@@ -582,7 +582,7 @@ export default function AcademicSetup() {
                 {deptModal === 'add' ? 'Create' : 'Save'}
               </button>
               <button type="button" onClick={() => setDeptModal(null)} className="px-4 py-2 rounded-xl border border-slate-200 text-slate-700">
-                Cancel
+                انصراف
               </button>
             </div>
           </form>
@@ -592,7 +592,7 @@ export default function AcademicSetup() {
       {roleModal && (
         <Modal open onClose={() => setRoleModal(null)} maxWidth="max-w-md">
           <h2 className="text-base font-bold text-slate-800 mb-4">
-            {roleModal === 'add' ? 'Create Job Role' : 'Edit Job Role'}
+            {roleModal === 'add' ? 'ایجاد نقش شغلی' : 'ویرایش نقش شغلی'}
           </h2>
           <form onSubmit={handleSaveJobRole} className="space-y-4">
             <div>
@@ -602,20 +602,20 @@ export default function AcademicSetup() {
                 type="text"
                 value={roleForm.name}
                 onChange={(e) => setRoleForm((p) => ({ ...p, name: e.target.value }))}
-                placeholder="e.g. Software Engineer"
+                placeholder="مثلاً مهندس نرم‌افزار"
                 className="w-full px-4 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none"
               />
             </div>
             <div>
               <Dropdown
-                label="Level (Junior / Mid / Senior)"
+                label="سطح (مبتدی / متوسط / ارشد)"
                 value={roleForm.level}
                 options={JOB_LEVELS.map((l) => ({ value: l, label: l }))}
                 onChange={(v) => setRoleForm((p) => ({ ...p, level: v as JobRoleLevel }))}
               />
             </div>
             <div>
-              <span className="block text-[13px] font-bold text-slate-700 mb-2">Required Skills (multi-select)</span>
+              <span className="block text-[13px] font-bold text-slate-700 mb-2">مهارت‌های لازم (چندانتخابی)</span>
               <div className="flex flex-wrap gap-3 max-h-32 overflow-y-auto p-2 border border-slate-200 rounded-xl">
                 {skills.map((s) => (
                   <label key={s.id} className="flex items-center gap-2 cursor-pointer">
@@ -628,12 +628,12 @@ export default function AcademicSetup() {
                     <span className="text-sm text-slate-700">{s.name}</span>
                   </label>
                 ))}
-                {skills.length === 0 && <span className="text-slate-500 text-sm">Add skills in Skills & Competencies tab first.</span>}
+                {skills.length === 0 && <span className="text-slate-500 text-sm">ابتدا در تب «مهارت‌ها و شایستگی‌ها» مهارت اضافه کنید.</span>}
               </div>
             </div>
             <div>
               <Dropdown
-                label="Status"
+                label="وضعیت"
                 value={roleForm.status}
                 options={[{ value: 'active', label: 'Active' }, { value: 'inactive', label: 'Inactive' }]}
                 onChange={(v) => setRoleForm((p) => ({ ...p, status: v as 'active' | 'inactive' }))}
@@ -644,7 +644,7 @@ export default function AcademicSetup() {
                 {roleModal === 'add' ? 'Create' : 'Save'}
               </button>
               <button type="button" onClick={() => setRoleModal(null)} className="px-4 py-2 rounded-xl border border-slate-200 text-slate-700">
-                Cancel
+                انصراف
               </button>
             </div>
           </form>
@@ -654,32 +654,32 @@ export default function AcademicSetup() {
       {mappingModal && (
         <Modal open onClose={() => setMappingModal(null)} maxWidth="max-w-lg">
           <h2 className="text-base font-bold text-slate-800 mb-4">
-            {mappingModal === 'add' ? 'Assign Skills' : 'Edit Skills Mapping'}
+            {mappingModal === 'add' ? 'تخصیص مهارت‌ها' : 'ویرایش نگاشت مهارت‌ها'}
           </h2>
           <form onSubmit={handleSaveSkillsMapping} className="space-y-4">
-            <p className="text-sm text-slate-600">Select Department or Job Role</p>
+            <p className="text-sm text-slate-600">انتخاب دپارتمان یا نقش شغلی</p>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Dropdown
-                  label="Department"
+                  label="دپارتمان"
                   value={mappingForm.departmentId}
                   options={[{ value: '', label: '—' }, ...departments.map((d) => ({ value: d.id, label: d.name }))]}
                   onChange={(v) => setMappingForm((p) => ({ ...p, departmentId: v, jobRoleId: v ? '' : p.jobRoleId }))}
-                  placeholder="Select department"
+                  placeholder="انتخاب دپارتمان"
                 />
               </div>
               <div>
                 <Dropdown
-                  label="Job Role"
+                  label="نقش شغلی"
                   value={mappingForm.jobRoleId}
                   options={[{ value: '', label: '—' }, ...jobRoles.map((r) => ({ value: r.id, label: `${r.name} (${r.level})` }))]}
                   onChange={(v) => setMappingForm((p) => ({ ...p, jobRoleId: v, departmentId: v ? '' : p.departmentId }))}
-                  placeholder="Select job role"
+                  placeholder="انتخاب نقش شغلی"
                 />
               </div>
             </div>
             <div>
-              <span className="block text-[13px] font-bold text-slate-700 mb-2">Skills (multi-select)</span>
+              <span className="block text-[13px] font-bold text-slate-700 mb-2">مهارت‌ها (چندانتخابی)</span>
               <div className="flex flex-wrap gap-3 max-h-28 overflow-y-auto p-2 border border-slate-200 rounded-xl">
                 {skills.map((s) => (
                   <label key={s.id} className="flex items-center gap-2 cursor-pointer">
@@ -695,10 +695,10 @@ export default function AcademicSetup() {
               </div>
             </div>
             <div>
-              <span className="block text-[13px] font-bold text-slate-700 mb-2">Assign Trainers / Content Owners</span>
+              <span className="block text-[13px] font-bold text-slate-700 mb-2">تخصیص مربیان / مالکان محتوا</span>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-xs text-slate-500 mb-1">Trainers</p>
+                  <p className="text-xs text-slate-500 mb-1">مربیان</p>
                   <div className="flex flex-wrap gap-2">
                     {staff.map((s) => (
                       <label key={s.id} className="flex items-center gap-1.5 cursor-pointer">
@@ -709,7 +709,7 @@ export default function AcademicSetup() {
                   </div>
                 </div>
                 <div>
-                  <p className="text-xs text-slate-500 mb-1">Content Owners</p>
+                  <p className="text-xs text-slate-500 mb-1">مالکان محتوا</p>
                   <div className="flex flex-wrap gap-2">
                     {staff.map((s) => (
                       <label key={s.id} className="flex items-center gap-1.5 cursor-pointer">
@@ -723,10 +723,10 @@ export default function AcademicSetup() {
             </div>
             <div className="flex gap-2 pt-2">
               <button type="submit" className="flex-1 px-4 py-2 rounded-xl bg-brand-teal text-white font-semibold">
-                {mappingModal === 'add' ? 'Assign' : 'Save'}
+                {mappingModal === 'add' ? 'تخصیص' : 'ذخیره'}
               </button>
               <button type="button" onClick={() => setMappingModal(null)} className="px-4 py-2 rounded-xl border border-slate-200 text-slate-700">
-                Cancel
+                انصراف
               </button>
             </div>
           </form>
@@ -736,7 +736,7 @@ export default function AcademicSetup() {
       {cycleModal && (
         <Modal open onClose={() => setCycleModal(null)} maxWidth="max-w-md">
           <h2 className="text-base font-bold text-slate-800 mb-4">
-            {cycleModal === 'add' ? 'Add Training Cycle' : 'Edit Training Cycle'}
+            {cycleModal === 'add' ? 'افزودن چرخه آموزشی' : 'ویرایش چرخه آموزشی'}
           </h2>
           <form onSubmit={handleSaveTrainingCycle} className="space-y-4">
             <div>
@@ -768,13 +768,13 @@ export default function AcademicSetup() {
                 type="text"
                 value={cycleForm.compliancePeriodName}
                 onChange={(e) => setCycleForm((p) => ({ ...p, compliancePeriodName: e.target.value }))}
-                placeholder="e.g. FY 2026"
+                placeholder="مثلاً سال مالی 2026"
                 className="w-full px-4 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none"
               />
             </div>
             <div>
               <Dropdown
-                label="Status (Current / Past / Upcoming)"
+                label="وضعیت (جاری / گذشته / آینده)"
                 value={cycleForm.status}
                 options={CYCLE_STATUSES.map((s) => ({ value: s, label: s.charAt(0).toUpperCase() + s.slice(1) }))}
                 onChange={(v) => setCycleForm((p) => ({ ...p, status: v as TrainingCycleStatus }))}
@@ -785,7 +785,7 @@ export default function AcademicSetup() {
                 {cycleModal === 'add' ? 'Add' : 'Save'}
               </button>
               <button type="button" onClick={() => setCycleModal(null)} className="px-4 py-2 rounded-xl border border-slate-200 text-slate-700">
-                Cancel
+                انصراف
               </button>
             </div>
           </form>

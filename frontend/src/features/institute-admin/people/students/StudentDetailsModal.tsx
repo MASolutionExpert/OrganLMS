@@ -35,17 +35,17 @@ export default function StudentDetailsModal({
 }>) {
   return (
     <Modal open={open} onClose={onClose} maxWidth="max-w-lg">
-      <h2 className="text-base font-bold text-slate-800 mb-4 pr-8">Student Details</h2>
+      <h2 className="text-base font-bold text-slate-800 mb-4 pe-8">جزئیات فراگیر</h2>
 
-      {loading && <div className="py-8 text-sm text-slate-600">Loading…</div>}
-      {!loading && !details && <div className="py-8 text-sm text-slate-600">No details.</div>}
+      {loading && <div className="py-8 text-sm text-slate-600">در حال بارگذاری…</div>}
+      {!loading && !details && <div className="py-8 text-sm text-slate-600">جزئیاتی نیست.</div>}
 
       {!loading && details && (
         <div className="space-y-4">
           <UserDetailsGrid
             fields={[
               { label: 'Name', value: details.name },
-              { label: 'Student ID', value: details.studentId },
+              { label: 'شناسه فراگیر', value: details.studentId },
               { label: 'Email', value: details.email, full: true },
               { label: 'Phone', value: details.phone },
               { label: 'Batch', value: details.batch },
@@ -59,7 +59,7 @@ export default function StudentDetailsModal({
               {details.userStatus === 'expired' && <ReinviteButton onReinvite={onReinvite} reinviting={reinviting} />}
             </div>
             <Button variant="secondary" onClick={onClose}>
-              Close
+              بستن
             </Button>
           </div>
         </div>

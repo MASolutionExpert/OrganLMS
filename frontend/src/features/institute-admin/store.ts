@@ -330,11 +330,11 @@ const attendanceRecords: AttendanceRecord[] = [
 ]
 
 let rescheduleRequests: RescheduleRequest[] = [
-  { id: 'rr1', sessionId: 'ses1', requestedDate: '2026-03-05', reason: 'Teacher unavailable', requestedBy: 'John Doe', status: 'pending', createdAt: '2026-02-28T10:00:00' },
+  { id: 'rr1', sessionId: 'ses1', requestedDate: '2026-03-05', reason: 'مربی در دسترس نیست', requestedBy: 'John Doe', status: 'pending', createdAt: '2026-02-28T10:00:00' },
 ]
 
 const calendarConflicts: CalendarConflict[] = [
-  { id: 'cc1', type: 'Teacher double-booked', date: '2026-03-03', time: '10:00 AM', detail: 'John Doe assigned to two sessions', sessionIds: ['ses1', 'ses2'] },
+  { id: 'cc1', type: 'تداخل زمانی مربی', date: '2026-03-03', time: '10:00 AM', detail: 'John Doe assigned to two sessions', sessionIds: ['ses1', 'ses2'] },
 ]
 
 // === Attendance ===

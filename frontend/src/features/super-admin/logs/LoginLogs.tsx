@@ -14,9 +14,9 @@ import { showToast } from '@/lib/toastApi'
 const PAGE_SIZE = 20
 
 const ROLE_OPTIONS = [
-  { value: '', label: 'All roles' },
-  { value: 'org_admin', label: 'Organization Admin' },
-  { value: 'teacher', label: 'Operator (Trainer)' },
+  { value: '', label: 'همه نقش‌ها' },
+  { value: 'org_admin', label: 'مدیر سازمان' },
+  { value: 'teacher', label: 'اپراتور (مربی)' },
 ] as const
 
 async function loadAllOrganizations(): Promise<ApiOrganization[]> {
@@ -34,7 +34,7 @@ async function loadAllOrganizations(): Promise<ApiOrganization[]> {
 function formatDateTime(value: string): string {
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return '—'
-  return date.toLocaleString()
+  return date.toLocaleString('fa-IR-u-nu-latn')
 }
 
 export default function LoginLogs() {
@@ -53,13 +53,13 @@ export default function LoginLogs() {
     loadAllOrganizations()
       .then(setOrgs)
       .catch((err: unknown) => {
-        showToast(err instanceof Error ? err.message : 'Could not load organizations.')
+        showToast(err instanceof Error ? err.message : 'بارگذاری سازمان‌ها ناموفق بود.')
       })
   }, [])
 
   const orgOptions = useMemo(
     () => [
-      { value: '', label: 'All organizations' },
+      { value: '', label: 'همه سازمان‌ها' },
       ...orgs.map((o) => ({ value: o.id, label: o.name })),
     ],
     [orgs],
@@ -77,7 +77,7 @@ export default function LoginLogs() {
       setLogs(data.results)
       setCount(data.count)
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Could not load login logs.')
+      showToast(err instanceof Error ? err.message : 'بارگذاری لاگ‌های ورود ناموفق بود.')
     } finally {
       setLoading(false)
     }
@@ -102,7 +102,7 @@ export default function LoginLogs() {
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
           <div className="w-full lg:w-64">
             <Dropdown
-              label="Organization"
+              label="سازمان"
               value={orgId}
               options={orgOptions}
               onChange={(value) => {
@@ -113,7 +113,7 @@ export default function LoginLogs() {
           </div>
           <div className="w-full lg:w-56">
             <Dropdown
-              label="Role"
+              label="نقش"
               value={role}
               options={ROLE_OPTIONS}
               onChange={(value) => {
@@ -125,7 +125,7 @@ export default function LoginLogs() {
           <Input
             value={search}
             onChange={(e) => handleSearchChange(e.target.value)}
-            placeholder="Search by name, email or organization…"
+            placeholder="جستجو با نام، ایمیل یا سازمان…"
             leftIcon={<Search className="h-4 w-4" />}
             containerClassName="w-full lg:w-80"
           />
@@ -134,44 +134,44 @@ export default function LoginLogs() {
         <div className="mt-6 overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-slate-200 text-left text-slate-500">
-                <th className="py-3 pr-4 font-medium">Operator</th>
-                <th className="py-3 pr-4 font-medium">Organization</th>
-                <th className="py-3 pr-4 font-medium">Role</th>
-                <th className="py-3 pr-4 font-medium">IP address</th>
-                <th className="py-3 pr-4 font-medium">Device</th>
-                <th className="py-3 font-medium">Signed in at</th>
+              <tr className="border-b border-slate-200 text-start text-slate-500">
+                <th className="py-3 pe-4 font-medium">اپراتور</th>
+                <th className="py-3 pe-4 font-medium">سازمان</th>
+                <th className="py-3 pe-4 font-medium">نقش</th>
+                <th className="py-3 pe-4 font-medium">نشانی IP</th>
+                <th className="py-3 pe-4 font-medium">دستگاه</th>
+                <th className="py-3 font-medium">زمان ورود</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 <tr>
                   <td colSpan={6} className="py-8 text-center text-slate-500">
-                    Loading login logs…
+                    در حال بارگذاری گزارش‌های ورود…
                   </td>
                 </tr>
               ) : logs.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="py-8 text-center text-slate-500">
                     <History className="mx-auto mb-2 h-5 w-5 text-slate-400" />
-                    No operator sign-ins recorded yet.
+                    هنوز ورود اپراتوری ثبت نشده است.
                   </td>
                 </tr>
               ) : (
                 logs.map((log) => (
                   <tr key={log.id} className="border-b border-slate-100 last:border-0">
-                    <td className="py-3 pr-4">
+                    <td className="py-3 pe-4">
                       <p className="font-medium text-slate-800">{log.user_name || log.email}</p>
                       <p className="text-xs text-slate-500">{log.email}</p>
                     </td>
-                    <td className="py-3 pr-4 text-slate-600">{log.organization_name || '—'}</td>
-                    <td className="py-3 pr-4">
+                    <td className="py-3 pe-4 text-slate-600">{log.organization_name || '—'}</td>
+                    <td className="py-3 pe-4">
                       <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
                         {log.role || '—'}
                       </span>
                     </td>
-                    <td className="py-3 pr-4 text-slate-600">{log.ip_address || '—'}</td>
-                    <td className="py-3 pr-4 max-w-[220px] truncate text-slate-500" title={log.user_agent}>
+                    <td className="py-3 pe-4 text-slate-600">{log.ip_address || '—'}</td>
+                    <td className="py-3 pe-4 max-w-[220px] truncate text-slate-500" title={log.user_agent}>
                       {log.user_agent || '—'}
                     </td>
                     <td className="py-3 text-slate-600">{formatDateTime(log.created_at)}</td>

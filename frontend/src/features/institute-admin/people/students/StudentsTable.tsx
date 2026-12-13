@@ -57,8 +57,8 @@ export default function StudentsTable({
       rows={students}
       columns={columns}
       loading={loading}
-      loadingMessage="Loading students…"
-      emptyMessage="No students found."
+      loadingMessage="در حال بارگذاری فراگیران…"
+      emptyMessage="فراگیری یافت نشد."
       renderActions={(s) => (
         <UserRowActions row={s} onView={onOpenDetails} onEdit={onOpenEdit} onDelete={onDelete} />
       )}

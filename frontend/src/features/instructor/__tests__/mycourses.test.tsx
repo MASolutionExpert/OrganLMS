@@ -44,7 +44,7 @@ describe('InstructorMyCourses', () => {
   it('shows empty state when no projects', () => {
     vi.mocked(getCourses).mockReturnValue([])
     renderMyCourses()
-    expect(screen.getByText(/No projects yet/i)).toBeTruthy()
+    expect(screen.getByText(/پروژه‌ای نیست/)).toBeTruthy()
   })
 
   it('opens a project when its card is clicked', () => {
@@ -70,7 +70,7 @@ describe('InstructorMyCourses', () => {
 
     renderMyCourses()
 
-    fireEvent.click(screen.getByRole('button', { name: /Create Project/i }))
+    fireEvent.click(screen.getByRole('button', { name: /ایجاد پروژه/i }))
     fireEvent.click(screen.getByRole('button', { name: /Create Now/i }))
 
     expect(mockNavigate).toHaveBeenCalledWith('/trainer/projects/c2')

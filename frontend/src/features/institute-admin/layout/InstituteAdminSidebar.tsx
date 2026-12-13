@@ -11,17 +11,17 @@ import Sidebar, { type SidebarNavItem } from '@/components/layout/Sidebar'
 const MAIN_NAV: SidebarNavItem[] = [
   { to: '/home',                 label: 'Dashboard',                    icon: LayoutDashboard },
   { to: '/batches',              label: 'Batches',                      icon: GitBranch },
-  { to: '/users',                label: 'Manage Users',                 icon: Users },
-  { to: '/content',              label: 'Courses & Content',            icon: BookOpen },
-  { to: '/course-progress',      label: 'Course Progress & Review',     icon: ClipboardCheck },
-  { to: '/academic-setup',       label: 'Training Structure',           icon: GraduationCap, disabled: true },
+  { to: '/users',                label: 'مدیریت کاربران',                 icon: Users },
+  { to: '/content',              label: 'دوره‌ها و محتوا',            icon: BookOpen },
+  { to: '/course-progress',      label: 'پیشرفت و بررسی دوره',     icon: ClipboardCheck },
+  { to: '/academic-setup',       label: 'ساختار آموزشی',           icon: GraduationCap, disabled: true },
   { to: '/reporting',            label: 'Reporting',                    icon: BarChart3,     disabled: true },
-  { to: '/audit-logs',           label: 'Audit Logs',                   icon: History,       disabled: true },
+  { to: '/audit-logs',           label: 'گزارش‌های حسابرسی',                   icon: History,       disabled: true },
 ]
 
 const SETTINGS_NAV: SidebarNavItem[] = [
   { to: '/profile',           label: 'Profile',           icon: User },
-  { to: '/account-settings',  label: 'Account Settings',  icon: Settings, disabled: true },
+  { to: '/account-settings',  label: 'تنظیمات حساب',  icon: Settings, disabled: true },
 ]
 
 interface InstituteAdminSidebarProps {

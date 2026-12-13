@@ -50,8 +50,10 @@ vi.mock('@/lib/api/users', () => ({
   reinviteUserApi: vi.fn().mockResolvedValue({}),
 }))
 
-vi.mock('@/lib/auth', () => ({
+vi.mock(import('@/lib/auth'), async (importOriginal) => ({
+  ...(await importOriginal<object>()),
   getStoredOrganizations: vi.fn().mockReturnValue([{ id: 1, name: 'Test Org' }]),
+  getStoredUser: vi.fn().mockReturnValue({ email: 'admin@test.com', role: 'super_admin' }),
 }))
 
 vi.mock('@/lib/toastApi', () => ({
@@ -80,23 +82,23 @@ afterEach(() => {
 describe('ManageUsers – shell', () => {
   it('renders the Manage Users heading and both tabs', async () => {
     await renderManageUsers()
-    expect(screen.getByRole('heading', { name: /manage users/i })).toBeTruthy()
-    expect(screen.getByRole('button', { name: /trainers/i })).toBeTruthy()
-    expect(screen.getByRole('button', { name: /students/i })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /مدیریت کاربران/i })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /مربیان/i })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /فراگیران/i })).toBeTruthy()
   })
 
   it('shows the trainers tab by default with its create action', async () => {
     await renderManageUsers()
-    expect(screen.getByRole('button', { name: /create trainer/i })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /ایجاد مربی/i })).toBeTruthy()
     await waitFor(() => expect(screen.getByText('Alice Smith')).toBeTruthy())
   })
 
   it('switches to the students tab and loads students', async () => {
     await renderManageUsers()
-    fireEvent.click(screen.getByRole('button', { name: /^students$/i }))
+    fireEvent.click(screen.getByRole('button', { name: /^فراگیران$/i }))
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: /create student/i })).toBeTruthy()
+      expect(screen.getByRole('button', { name: /ایجاد فراگیر/i })).toBeTruthy()
     })
     await waitFor(() => expect(screen.getByText('Bob Doe')).toBeTruthy())
   })

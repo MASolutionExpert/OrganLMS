@@ -49,7 +49,7 @@ vi.mock('@/lib/api/organizations', () => ({
 
   // unused in these tests (but referenced by file)
   getCoursesApi: vi.fn().mockResolvedValue([]),
-  getCourseByIdApi: vi.fn().mockResolvedValue({ id: 10, title: 'C', description: '', status: 'Draft' }),
+  getCourseByIdApi: vi.fn().mockResolvedValue({ id: 10, title: 'C', description: '', status: 'پیش‌نویس' }),
   updateCourseApi: vi.fn(),
   createCourseApi: vi.fn(),
   createModuleNodeApi: vi.fn(),
@@ -131,16 +131,16 @@ describe('CourseBuilder - levels + chapters', () => {
     )
 
     // reveal the add-level draft form when existing levels exist
-    fireEvent.click(screen.getByRole('button', { name: /^Add level$/i }))
+    fireEvent.click(screen.getByRole('button', { name: /^افزودن سطح$/ }))
 
     // Click create with empty input(s) -> should no-op without API calls
     // (still covers the early-return guard)
 
-    const createBtns = screen.getAllByRole('button', { name: /Create level/i })
+    const createBtns = screen.getAllByRole('button', { name: /ایجاد سطح/i })
     fireEvent.click(createBtns.at(-1) as HTMLElement)
 
     expect(mockCreateCourseModuleApi).not.toHaveBeenCalled()
-    expect(showToast).not.toHaveBeenCalledWith('Level(s) created.', 'success')
+    expect(showToast).not.toHaveBeenCalledWith('سطح(ها) ایجاد شد.', 'success')
   })
 
   it('creates a new level via API and shows success toast', async () => {
@@ -161,16 +161,16 @@ describe('CourseBuilder - levels + chapters', () => {
       </MemoryRouter>
     )
 
-    fireEvent.click(screen.getByRole('button', { name: /^Add level$/i }))
+    fireEvent.click(screen.getByRole('button', { name: /^افزودن سطح$/ }))
 
-    const levelInputs = screen.getAllByPlaceholderText('e.g. Beginner').map((el) => el as HTMLInputElement)
+    const levelInputs = screen.getAllByPlaceholderText('مثلاً مبتدی').map((el) => el as HTMLInputElement)
     fireEvent.change(levelInputs.at(-1) as HTMLElement, { target: { value: 'Intermediate' } })
 
-    const createBtns = screen.getAllByRole('button', { name: /Create level/i })
+    const createBtns = screen.getAllByRole('button', { name: /ایجاد سطح/i })
     fireEvent.click(createBtns.at(-1) as HTMLElement)
 
     await waitFor(() => expect(mockCreateCourseModuleApi).toHaveBeenCalled())
-    expect(showToast).toHaveBeenCalledWith('Level(s) created.', 'success')
+    expect(showToast).toHaveBeenCalledWith('سطح(ها) ایجاد شد.', 'success')
   })
 
   it('deletes a level after confirmation', async () => {
@@ -191,13 +191,13 @@ describe('CourseBuilder - levels + chapters', () => {
     )
 
     await waitFor(() => expect(screen.getAllByText('Beginner').length).toBeGreaterThan(0))
-    fireEvent.click(screen.getByRole('button', { name: /^Delete$/i }))
+    fireEvent.click(screen.getByRole('button', { name: /^حذف$/i }))
 
-    const confirm = await screen.findByRole('heading', { name: /Confirm action/i })
-    fireEvent.click(within(confirm.parentElement as HTMLElement).getByRole('button', { name: 'OK' }))
+    const confirm = await screen.findByRole('heading', { name: /تأیید عملیات/ })
+    fireEvent.click(within(confirm.parentElement as HTMLElement).getByRole('button', { name: 'تأیید' }))
 
     await waitFor(() => expect(mockDeleteCourseModuleApi).toHaveBeenCalled())
-    expect(showToast).toHaveBeenCalledWith('Level deleted.', 'success')
+    expect(showToast).toHaveBeenCalledWith('سطح حذف شد.', 'success')
   })
 
   it('does not delete a level when confirmation is cancelled', async () => {
@@ -218,14 +218,14 @@ describe('CourseBuilder - levels + chapters', () => {
     )
 
     await waitFor(() => expect(screen.getAllByText('Beginner').length).toBeGreaterThan(0))
-    fireEvent.click(screen.getByRole('button', { name: /^Delete$/i }))
+    fireEvent.click(screen.getByRole('button', { name: /^حذف$/i }))
 
-    const confirm = await screen.findByRole('heading', { name: /Confirm action/i })
-    fireEvent.click(within(confirm.parentElement as HTMLElement).getByRole('button', { name: /Cancel/i }))
+    const confirm = await screen.findByRole('heading', { name: /تأیید عملیات/ })
+    fireEvent.click(within(confirm.parentElement as HTMLElement).getByRole('button', { name: /انصراف/i }))
 
-    await waitFor(() => expect(screen.queryByRole('heading', { name: /Confirm action/i })).toBeNull())
+    await waitFor(() => expect(screen.queryByRole('heading', { name: /تأیید عملیات/ })).toBeNull())
     expect(mockDeleteCourseModuleApi).not.toHaveBeenCalled()
-    expect(showToast).not.toHaveBeenCalledWith('Level deleted.', 'success')
+    expect(showToast).not.toHaveBeenCalledWith('سطح حذف شد.', 'success')
   })
 
   it('saves a chapter under a level right away and deletes it', async () => {
@@ -248,26 +248,26 @@ describe('CourseBuilder - levels + chapters', () => {
 
     // open program modal for this module
     await waitFor(() => expect(screen.getAllByText('Beginner').length).toBeGreaterThan(0))
-    fireEvent.click(screen.getByRole('button', { name: /Add Chapter/i }))
+    fireEvent.click(screen.getByRole('button', { name: /افزودن فصل/i }))
 
     // The chapter is POSTed on Add; the refetch then returns it from the server.
     mockGetModuleChaptersApi.mockResolvedValue([{ id: 5, title: 'Phase 1', sequence_order: 1 }])
     const dialog = await screen.findByRole('dialog')
     const [titleInput] = within(dialog).getAllByRole('textbox')
     fireEvent.change(titleInput, { target: { value: 'Phase 1' } })
-    fireEvent.click(within(dialog).getByRole('button', { name: /^Add$/i }))
+    fireEvent.click(within(dialog).getByRole('button', { name: /^افزودن$/i }))
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
 
     expect(mockCreateChapterApi).toHaveBeenCalledWith('1', '10', '1', { title: 'Phase 1', description: '' })
-    expect(showToast).toHaveBeenCalledWith('Chapter added.', 'success')
+    expect(showToast).toHaveBeenCalledWith('فصل اضافه شد.', 'success')
     expect(await screen.findByText('Phase 1')).toBeTruthy()
 
-    const delBtns = screen.getAllByRole('button', { name: 'Delete phase' })
+    const delBtns = screen.getAllByRole('button', { name: 'حذف فاز' })
     fireEvent.click(delBtns.at(-1) as HTMLElement)
-    const confirm = await screen.findByRole('heading', { name: /Confirm action/i })
-    fireEvent.click(within(confirm.parentElement as HTMLElement).getByRole('button', { name: 'OK' }))
+    const confirm = await screen.findByRole('heading', { name: /تأیید عملیات/ })
+    fireEvent.click(within(confirm.parentElement as HTMLElement).getByRole('button', { name: 'تأیید' }))
 
-    await waitFor(() => expect(showToast).toHaveBeenCalledWith('Chapter deleted.', 'success'))
+    await waitFor(() => expect(showToast).toHaveBeenCalledWith('فصل حذف شد.', 'success'))
     expect(mockDeleteChapterApi).toHaveBeenCalledWith('1', '10', '1', 5)
   })
 
@@ -287,11 +287,11 @@ describe('CourseBuilder - levels + chapters', () => {
     )
 
     await waitFor(() => expect(screen.getAllByText('Beginner').length).toBeGreaterThan(0))
-    fireEvent.click(screen.getByRole('button', { name: /Add Chapter/i }))
+    fireEvent.click(screen.getByRole('button', { name: /افزودن فصل/i }))
     const dialog = await screen.findByRole('dialog')
     const [titleInput] = within(dialog).getAllByRole('textbox')
     fireEvent.change(titleInput, { target: { value: 'Phase 1' } })
-    fireEvent.click(within(dialog).getByRole('button', { name: /^Add$/i }))
+    fireEvent.click(within(dialog).getByRole('button', { name: /^افزودن$/i }))
 
     await waitFor(() => expect(showToast).toHaveBeenCalledWith('server down', 'error'))
     expect(screen.getByRole('dialog')).toBeTruthy()

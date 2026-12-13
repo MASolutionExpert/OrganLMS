@@ -47,8 +47,8 @@ describe('InstituteAdminDashboard', () => {
   it('renders the header and the analytics panel for the stored organization', async () => {
     await renderDashboard()
 
-    expect(screen.getByText('Organization Dashboard')).toBeTruthy()
-    expect(screen.getByText('Select primary task')).toBeTruthy()
+    expect(screen.getByText('داشبورد سازمان')).toBeTruthy()
+    expect(screen.getByText('انتخاب تکلیف اصلی')).toBeTruthy()
     expect(screen.getByTestId('org-analytics').textContent).toBe('analytics:10')
   })
 
@@ -56,18 +56,18 @@ describe('InstituteAdminDashboard', () => {
     vi.mocked(getStoredOrganizations).mockReturnValue([])
     await renderDashboard()
 
-    expect(screen.getByText('Organization Dashboard')).toBeTruthy()
+    expect(screen.getByText('داشبورد سازمان')).toBeTruthy()
     expect(screen.queryByTestId('org-analytics')).toBeNull()
-    expect(screen.queryByText('Analytics')).toBeNull()
+    expect(screen.queryByText('تحلیل‌ها')).toBeNull()
   })
 
   it('primary task buttons navigate to their paths', async () => {
     await renderDashboard()
 
-    fireEvent.click(screen.getByRole('button', { name: /manage users/i }))
+    fireEvent.click(screen.getByRole('button', { name: /مدیریت کاربران/i }))
     expect(mockNavigate).toHaveBeenCalledWith('/org-admin/users')
 
-    fireEvent.click(screen.getByRole('button', { name: /courses & content/i }))
+    fireEvent.click(screen.getByRole('button', { name: /دوره‌ها و محتوا/i }))
     expect(mockNavigate).toHaveBeenCalledWith('/org-admin/content')
   })
 

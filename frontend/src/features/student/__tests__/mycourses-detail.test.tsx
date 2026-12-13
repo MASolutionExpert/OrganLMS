@@ -98,8 +98,8 @@ describe('StudentMyCourses – CourseDetailView', () => {
       expect(screen.getByRole('heading', { name: 'Easy', level: 4 })).toBeDefined()
     })
     // Phase 1 is open; phase 2 stays locked until phase 1 is complete.
-    expect(screen.getByText('Module Objective')).toBeDefined()
-    expect(screen.getByText('Locked Phase')).toBeDefined()
+    expect(screen.getByText('هدف ماژول')).toBeDefined()
+    expect(screen.getByText('فاز قفل')).toBeDefined()
   })
 })
 
@@ -126,8 +126,8 @@ describe('StudentMyCourses – Node Interaction', () => {
     await user.click(nodeBtn)
     
     // Check for instructional sections
-    const outline = await screen.findByText(/Quick Outline/i)
-    const focus = await screen.findByText(/Focus Areas/i)
+    const outline = await screen.findByText(/نمای کلی سریع/)
+    const focus = await screen.findByText(/نواحی تمرکز/i)
     
     expect(outline).toBeDefined()
     expect(focus).toBeDefined()
@@ -142,7 +142,7 @@ describe('StudentMyCourses – Node Interaction', () => {
     fireEvent.click(nodeBtn)
     
     // Mark as completed
-    const completeBtn = await screen.findByText(/MARK AS COMPLETED/i)
+    const completeBtn = await screen.findByText(/علامت‌گذاری به‌عنوان کامل/i)
     fireEvent.click(completeBtn)
     
     // Verify API call with numeric ID

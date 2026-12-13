@@ -18,28 +18,28 @@ export default function Students() {
         <div>
           <h2 className="text-xl font-bold text-slate-800 flex items-center gap-2">
             <Users className="h-6 w-6 text-brand-teal" />
-            My Students
+            فراگیران من
           </h2>
-          <p className="text-sm text-slate-500 mt-1">List and monitor students</p>
+          <p className="text-sm text-slate-500 mt-1">فهرست و پایش فراگیران</p>
         </div>
         <button
           onClick={() => setCreateOpen(true)}
           className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-teal text-white font-medium hover:opacity-90 transition-opacity shrink-0 active:scale-[0.99]"
         >
           <Plus className="h-5 w-5" />
-          Add Student
+          افزودن فراگیر
         </button>
       </div>
 
       {students.length === 0 ? (
         <div className="py-16 text-center rounded-2xl border-2 border-slate-200 bg-slate-50/50">
           <Users className="h-12 w-12 text-slate-300 mx-auto mb-4" />
-          <p className="text-slate-500 mb-4">No students yet</p>
+          <p className="text-slate-500 mb-4">هنوز فراگیری نیست</p>
           <button
             onClick={() => setCreateOpen(true)}
             className="px-4 py-2 rounded-xl bg-brand-teal text-white font-medium hover:opacity-90"
           >
-            Add your first student
+            نخستین فراگیر را اضافه کنید
           </button>
         </div>
       ) : (

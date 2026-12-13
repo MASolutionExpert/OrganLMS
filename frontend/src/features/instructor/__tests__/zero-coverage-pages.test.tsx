@@ -53,7 +53,7 @@ vi.mock('@/lib/api/organizations', () => ({
     ],
   }),
   getPublishedCoursesApi: vi.fn().mockResolvedValue([
-    { id: 1, title: 'Course A', status: 'Published' },
+    { id: 1, title: 'Course A', status: 'منتشرشده' },
   ]),
   exportAllLearnerProgressApi: vi.fn(),
 }))
@@ -82,9 +82,9 @@ describe('CreateTask', () => {
         </Routes>
       </MemoryRouter>
     )
-    expect(container.textContent).toContain('Create Task')
-    expect(container.textContent).toContain('Text area')
-    expect(container.textContent).toContain('MCQ with options')
+    expect(container.textContent).toContain('ایجاد تکلیف')
+    expect(container.textContent).toContain('متن آزاد')
+    expect(container.textContent).toContain('چهارگزینه‌ای با گزینه‌ها')
   })
 
   it('shows project not found for unknown courseId', () => {
@@ -96,6 +96,6 @@ describe('CreateTask', () => {
         </Routes>
       </MemoryRouter>
     )
-    expect(container.textContent).toContain('not found')
+    expect(container.textContent).toContain('یافت نشد')
   })
 })

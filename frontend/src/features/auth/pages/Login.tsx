@@ -10,7 +10,7 @@ import {
   Building2,
   GraduationCap,
   BookOpen,
-  ArrowLeft,
+  ArrowRight,
 } from "lucide-react";
 import BrandLogo, { APP_NAME } from "@/components/ui/BrandLogo";
 import { useTenant } from "@/context/TenantContext";
@@ -45,7 +45,7 @@ export default function Login() {
     availableRoles: UserRole[];
     defaultRole: UserRole;
   }>(null);
-  // Which step of the "Continue as" flow is showing: pick a role, then (if the
+  // Which step of the "ادامه به‌عنوان" flow is showing: pick a role, then (if the
   // user belongs to more than one org) pick which organization to enter.
   const [step, setStep] = useState<"role" | "org">("role");
   const [selectedRole, setSelectedRole] = useState<UserRole | null>(null);
@@ -78,7 +78,7 @@ export default function Login() {
     window.location.replace(`${basePath}/home`);
   };
 
-  // Opens the "Continue as" modal when the user needs to disambiguate a role
+  // Opens the "ادامه به‌عنوان" modal when the user needs to disambiguate a role
   // and/or an org. Returns true if a choice is required (modal opened), false
   // when the caller should navigate immediately.
   const beginContinueFlow = (choice: {
@@ -132,11 +132,11 @@ export default function Login() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!trimmedEmail || !password.trim()) {
-      showToast("Please enter email and password.", "warning");
+      showToast("لطفاً ایمیل و رمز عبور را وارد کنید.", "warning");
       return;
     }
     if (!isValidEmail(trimmedEmail)) {
-      showToast("Enter a valid email address.", "warning");
+      showToast("نشانی ایمیل معتبر وارد کنید.", "warning");
       return;
     }
 
@@ -200,7 +200,7 @@ export default function Login() {
       const basePath = ROLE_PATHS[defaultRole] || "/student";
       window.location.replace(`${basePath}/home`);
     } catch (err) {
-      showToast(err instanceof Error ? err.message : "Login failed.", "error");
+      showToast(err instanceof Error ? err.message : "ورود ناموفق بود.", "error");
     } finally {
       setLoading(false);
     }
@@ -209,8 +209,8 @@ export default function Login() {
   const isSubmitDisabled = loading;
 
   const roleLabel = (r: string): string => {
-    if (r === "super_admin") return "Super Admin";
-    if (r === "institute_admin") return "Organization Admin";
+    if (r === "super_admin") return "مدیر ارشد";
+    if (r === "institute_admin") return "مدیر سازمان";
     if (r === "trainer") return "Trainer";
     return "Student";
   };
@@ -232,7 +232,7 @@ export default function Login() {
             )}
           </div>
           <h1 className="text-2xl font-bold text-slate-800 text-center mb-6">
-            Sign in
+            ورود
           </h1>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -241,7 +241,7 @@ export default function Login() {
                 htmlFor="email"
                 className="block text-sm font-medium text-slate-700 mb-1"
               >
-                Email
+                ایمیل
               </label>
               <input
                 id="email"
@@ -258,7 +258,7 @@ export default function Login() {
                 htmlFor="password"
                 className="block text-sm font-medium text-slate-700 mb-1"
               >
-                Password
+                رمز عبور
               </label>
               <div className="relative">
                 <input
@@ -267,13 +267,13 @@ export default function Login() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full px-4 py-2.5 pr-11 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-teal focus:border-brand-teal outline-none transition"
+                  className="w-full px-4 py-2.5 pe-11 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-teal focus:border-brand-teal outline-none transition"
                   autoComplete="current-password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 transition-colors"
+                  className="absolute end-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 transition-colors"
                   tabIndex={-1}
                 >
                   {showPassword ? (
@@ -289,7 +289,7 @@ export default function Login() {
                 to="/forgot-password"
                 className="text-sm text-brand-teal hover:text-brand-green font-medium"
               >
-                Forgot password?
+                فراموشی رمز عبور؟
               </Link>
             </div>
 
@@ -298,13 +298,13 @@ export default function Login() {
               disabled={isSubmitDisabled}
               className="w-full py-2.5 px-4 rounded-lg bg-brand-teal text-white font-medium hover:opacity-90 focus:ring-2 focus:ring-brand-teal focus:ring-offset-2 transition disabled:opacity-70 disabled:cursor-not-allowed"
             >
-              {loading ? "Signing in" : "Sign in"}
+              {loading ? "در حال ورود" : "ورود"}
             </button>
           </form>
         </div>
       </div>
 
-      {/* "Continue as" — pick a role, then (for multi-org users) an organization */}
+      {/* "ادامه به‌عنوان" — pick a role, then (for multi-org users) an organization */}
       <Modal
         open={!!roleChoice}
         onClose={handleDismissContinue}
@@ -322,11 +322,11 @@ export default function Login() {
                 )}
               </div>
               <h2 className="text-lg font-bold text-slate-800">
-                {step === "org" ? "Select organization" : "Continue as"}
+                {step === "org" ? "انتخاب سازمان" : "ادامه به‌عنوان"}
               </h2>
               <p className="text-sm text-slate-500 mt-1">
                 {step === "org" ? (
-                  "Choose which organization you want to enter."
+                  "سازمانی را که می‌خواهید وارد آن شوید انتخاب کنید."
                 ) : (
                   <>
                     Hi{" "}
@@ -358,21 +358,21 @@ export default function Login() {
                       color: "text-brand-teal",
                       bg: "bg-brand-teal/8",
                       border: "border-brand-teal/30",
-                      desc: "Manage your organization, staff & courses",
+                      desc: "مدیریت سازمان، کارکنان و دوره‌های شما",
                     },
                     trainer: {
                       icon: <BookOpen className="h-5 w-5" />,
                       color: "text-amber-600",
                       bg: "bg-amber-50",
                       border: "border-amber-200",
-                      desc: "Teach courses and track learner progress",
+                      desc: "تدریس دوره‌ها و پیگیری پیشرفت فراگیران",
                     },
                     student: {
                       icon: <GraduationCap className="h-5 w-5" />,
                       color: "text-emerald-600",
                       bg: "bg-emerald-50",
                       border: "border-emerald-200",
-                      desc: "Access your courses and assessments",
+                      desc: "دسترسی به دوره‌ها و ارزشیابی‌های شما",
                     },
                   };
                   const m = meta[r] ?? meta.student;
@@ -422,8 +422,8 @@ export default function Login() {
                     onClick={() => setStep("role")}
                     className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-700 transition-colors"
                   >
-                    <ArrowLeft className="h-4 w-4" />
-                    Back to roles
+                    <ArrowRight className="h-4 w-4" />
+                    بازگشت به نقش‌ها
                   </button>
                 )}
               </div>

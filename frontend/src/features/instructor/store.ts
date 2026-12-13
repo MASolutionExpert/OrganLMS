@@ -234,9 +234,9 @@ let students: InstructorStudent[] = [
 ]
 
 const announcements: Announcement[] = [
-  { id: 'ann1', title: 'Welcome to the Internship Program', body: 'We are excited to have you onboard. Please complete the onboarding tasks in your first project.', target: 'all', createdBy: 'Org Admin', createdAt: '2026-02-01T09:00:00', status: 'published' },
-  { id: 'ann2', title: 'Task Submission Reminder', body: 'Please ensure all pending task submissions are completed before the end of the week.', target: 'all', createdBy: 'Org Admin', createdAt: '2026-02-20T14:00:00', status: 'published' },
-  { id: 'ann3', title: 'New Projects Available', body: 'New projects have been added. Check your Projects page for updates.', target: 'instructors', createdBy: 'Org Admin', createdAt: '2026-02-25T10:00:00', status: 'published' },
+  { id: 'ann1', title: 'به برنامه کارآموزی خوش آمدید', body: 'از حضور شما خوشحالیم. لطفاً تکالیف آشنایی را در نخستین پروژه خود کامل کنید.', target: 'all', createdBy: 'Org Admin', createdAt: '2026-02-01T09:00:00', status: 'published' },
+  { id: 'ann2', title: 'یادآوری ارسال تکلیف', body: 'لطفاً تا پایان هفته همه تکالیف در انتظار ارسال را کامل کنید.', target: 'all', createdBy: 'Org Admin', createdAt: '2026-02-20T14:00:00', status: 'published' },
+  { id: 'ann3', title: 'پروژه‌های جدید موجود است', body: 'پروژه‌های جدید اضافه شد. برای جزئیات، صفحه پروژه‌ها را ببینید.', target: 'instructors', createdBy: 'Org Admin', createdAt: '2026-02-25T10:00:00', status: 'published' },
 ]
 
 // Curriculum Builder State
@@ -564,7 +564,7 @@ export interface TrainerSession {
 export interface TrainerActivity {
   id: string
   timestamp: string
-  action: 'Session Started' | 'Assessment Graded' | 'Feedback Sent' | 'Module Published'
+  action: 'جلسه آغاز شد' | 'ارزیابی تصحیح شد' | 'بازخورد ارسال شد' | 'ماژول منتشر شد'
   module?: string
   courseName?: string
 }
@@ -588,9 +588,9 @@ const trainerSessions: TrainerSession[] = [
 ]
 
 const trainerActivity: TrainerActivity[] = [
-  { id: 'a1', timestamp: new Date(Date.now() - 3600000).toISOString(), action: 'Assessment Graded', module: 'Assignment 1', courseName: 'Introduction to Programming' },
-  { id: 'a2', timestamp: new Date(Date.now() - 2 * 3600000).toISOString(), action: 'Feedback Sent', module: 'Project Task', courseName: 'Introduction to Programming' },
-  { id: 'a3', timestamp: new Date(Date.now() - 5 * 3600000).toISOString(), action: 'Session Started', module: 'JS Variables', courseName: 'Introduction to Programming' },
+  { id: 'a1', timestamp: new Date(Date.now() - 3600000).toISOString(), action: 'ارزیابی تصحیح شد', module: 'Assignment 1', courseName: 'Introduction to Programming' },
+  { id: 'a2', timestamp: new Date(Date.now() - 2 * 3600000).toISOString(), action: 'بازخورد ارسال شد', module: 'Project Task', courseName: 'Introduction to Programming' },
+  { id: 'a3', timestamp: new Date(Date.now() - 5 * 3600000).toISOString(), action: 'جلسه آغاز شد', module: 'JS Variables', courseName: 'Introduction to Programming' },
 ]
 
 export function getTrainerSessions(): TrainerSession[] {

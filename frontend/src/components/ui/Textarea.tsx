@@ -45,7 +45,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textare
       {label != null && (
         <label htmlFor={fieldId} className="block text-sm font-medium text-slate-700 mb-1">
           {label}
-          {required && <span className="ml-0.5 text-red-500">*</span>}
+          {required && <span className="ms-0.5 text-red-500">*</span>}
         </label>
       )}
       <textarea

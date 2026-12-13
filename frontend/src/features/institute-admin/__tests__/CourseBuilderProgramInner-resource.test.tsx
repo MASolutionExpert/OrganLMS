@@ -34,27 +34,27 @@ describe('CourseBuilderProgramInner resource modal', () => {
       />,
     )
 
-    await user.click(screen.getByRole('button', { name: /add item/i }))
-    await user.click(screen.getByRole('menuitem', { name: /\+\s*resource/i }))
+    await user.click(screen.getByRole('button', { name: /افزودن آیتم/i }))
+    await user.click(screen.getByRole('menuitem', { name: /منبع/ }))
 
     const modal = screen.getByRole('dialog')
-    expect(within(modal).getByText(/add resource/i)).toBeTruthy()
+    expect(within(modal).getByText(/افزودن منبع/i)).toBeTruthy()
 
     // Switch type Link -> PDF via the type dropdown (menu renders in a portal)
-    fireEvent.click(within(modal).getByRole('button', { name: /^link$/i }))
+    fireEvent.click(within(modal).getByRole('button', { name: /^لینک$/i }))
     fireEvent.click(screen.getByRole('button', { name: /^pdf$/i }))
     expect(within(modal).getByRole('button', { name: /^pdf$/i })).toBeTruthy()
 
-    const urlInput = within(modal).getByLabelText(/^url$/i)
+    const urlInput = within(modal).getByLabelText(/^نشانی اینترنتی$/i)
     fireEvent.change(urlInput, { target: { value: 'https://example.com/a.pdf' } })
     expect((urlInput as HTMLInputElement).value).toBe('https://example.com/a.pdf')
 
-    const outline = within(modal).getByLabelText(/quick outline/i)
+    const outline = within(modal).getByLabelText(/طرح درس سریع/i)
     fireEvent.change(outline, { target: { value: 'outline x' } })
     expect((outline as HTMLInputElement).value).toBe('outline x')
 
     // Cancel closes (covers cancel handler)
-    fireEvent.click(within(modal).getByRole('button', { name: /^cancel$/i }))
+    fireEvent.click(within(modal).getByRole('button', { name: /^انصراف$/i }))
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   })
 
@@ -71,10 +71,10 @@ describe('CourseBuilderProgramInner resource modal', () => {
       />,
     )
 
-    await user.click(screen.getByRole('button', { name: /add item/i }))
-    await user.click(screen.getByRole('menuitem', { name: /\+\s*task/i }))
+    await user.click(screen.getByRole('button', { name: /افزودن آیتم/i }))
+    await user.click(screen.getByRole('menuitem', { name: /\+\s*تکلیف/i }))
     const modal = screen.getByRole('dialog')
-    fireEvent.click(within(modal).getByRole('button', { name: /^close$/i }))
+    fireEvent.click(within(modal).getByRole('button', { name: /^بستن$/i }))
     expect(screen.queryByRole('dialog')).toBeNull()
   })
 })

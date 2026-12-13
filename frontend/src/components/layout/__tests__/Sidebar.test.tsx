@@ -15,7 +15,7 @@ vi.mock('@/context/TenantContext', () => ({
 
 const NAV_ITEMS: SidebarNavItem[] = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/users',     label: 'Users',     icon: Users },
+  { to: '/users',     label: 'کاربران',     icon: Users },
 ]
 
 function renderSidebar(collapsed = false) {

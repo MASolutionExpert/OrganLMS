@@ -185,16 +185,16 @@ export default function QuizSection({
           typeof quiz?.pass_percentage === "number" ? quiz.pass_percentage : null;
         const gated = quiz?.must_pass_to_continue === true;
         if (!gated || isAttemptPassed(res, passPct)) {
-          showToast("Quiz submitted successfully.", "success");
+          showToast("کوییز با موفقیت ثبت شد.", "success");
           onDone();
         } else {
           showToast(
-            "You need to pass this quiz before continuing. Please retake it.",
+            "برای ادامه باید در این کوییز قبول شوید. دوباره امتحان کنید.",
             "warning",
           );
         }
       } catch {
-        showToast("Failed to submit quiz.", "error");
+        showToast("ثبت کوییز ناموفق بود.", "error");
       } finally {
         setSubmitting(false);
       }
@@ -222,7 +222,7 @@ export default function QuizSection({
         if (prev === null) return null;
         if (prev <= 1) {
           clearInterval(timerRef.current!);
-          showToast("Time is up. Your quiz has been submitted.", "warning");
+          showToast("زمان تمام شد. کوییز شما ثبت شد.", "warning");
           handleSubmitRef.current();
           return 0;
         }
@@ -287,7 +287,7 @@ export default function QuizSection({
           )}
         </div>
         <h4 className="text-sm font-bold text-slate-800 uppercase tracking-tight">
-          {passed ? "Quiz Submitted" : "Quiz Not Passed"}
+          {passed ? "کوییز ثبت شد" : "کوییز قبول نشد"}
         </h4>
         <div
           className={`text-3xl font-bold ${passed ? "text-brand-teal" : "text-red-500"}`}
@@ -295,7 +295,7 @@ export default function QuizSection({
           {pct}%
         </div>
         <p className="text-xs text-slate-500 uppercase tracking-widest">
-          {result.correct_answers} / {result.total_questions} correct
+          {result.correct_answers} / {result.total_questions} درست
         </p>
         {passPercentage !== null && (
           <p className="text-[11px] text-slate-400">
@@ -308,11 +308,11 @@ export default function QuizSection({
           <>
             <p className="text-xs text-red-600 text-center max-w-xs">
               {mustPass
-                ? `You must score at least ${passPercentage ?? 0}% to continue.`
-                : "You didn't reach the passing score."}{" "}
+                ? `برای ادامه باید حداقل ${passPercentage ?? 0} درصد بگیرید.`
+                : "به نمره قبولی نرسیدید."}{" "}
               {canRetake
-                ? "Retake the quiz to try again."
-                : "You've used all your attempts."}
+                ? "برای تلاش دوباره، کوییز را دوباره بدهید."
+                : "همه تلاش‌های خود را استفاده کرده‌اید."}
             </p>
             {canRetake && (
               <button
@@ -320,7 +320,7 @@ export default function QuizSection({
                 onClick={handleRetake}
                 className="px-6 py-2.5 bg-emerald-600 text-white rounded-xl text-xs font-semibold uppercase tracking-widest hover:bg-emerald-700 shadow-md transition-all"
               >
-                Retake Quiz
+                تکرار کوییز
               </button>
             )}
           </>
@@ -333,7 +333,7 @@ export default function QuizSection({
             onClick={() => setReviewing(true)}
             className="px-6 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-semibold uppercase tracking-widest hover:bg-brand-teal shadow-md transition-all"
           >
-            Review Answers
+            مرور پاسخ‌ها
           </button>
         )}
       </div>
@@ -373,11 +373,11 @@ export default function QuizSection({
           <p
             className={`text-xs font-bold uppercase tracking-tight ${failed ? "text-red-700" : "text-slate-800"}`}
           >
-            {isDone ? "Quiz Completed" : "Quiz Ready"}
+            {isDone ? "کوییز کامل شد" : "کوییز آماده است"}
           </p>
           {isDone && quizScore !== null ? (
             <p className="text-xs text-slate-500 mt-0.5">
-              Score:{" "}
+              نمره:{" "}
               <span
                 className={`font-bold ${failed ? "text-red-600" : "text-brand-teal"}`}
               >
@@ -402,7 +402,7 @@ export default function QuizSection({
             onClick={() => setStarted(true)}
             className="px-4 py-2 bg-emerald-600 text-white rounded-lg text-xs font-semibold uppercase tracking-widest hover:bg-emerald-700 transition-all shrink-0"
           >
-            Start
+            شروع
           </button>
         )}
         {/* Failed: offer a retake (when enabled) instead of answer review. */}
@@ -412,7 +412,7 @@ export default function QuizSection({
             onClick={handleRetake}
             className="px-4 py-2 bg-emerald-600 text-white rounded-lg text-xs font-semibold uppercase tracking-widest hover:bg-emerald-700 transition-all shrink-0"
           >
-            Retake
+            تکرار
           </button>
         )}
         {/* Passed: allow reviewing the correct answers. */}
@@ -422,7 +422,7 @@ export default function QuizSection({
             onClick={() => setReviewing(true)}
             className="px-4 py-2 bg-slate-900 text-white rounded-lg text-xs font-semibold uppercase tracking-widest hover:bg-brand-teal transition-all shrink-0"
           >
-            Review
+            مرور
           </button>
         )}
       </div>
@@ -460,7 +460,7 @@ export default function QuizSection({
       {/* Questions — one at a time */}
       {questions.length === 0 ? (
         <div className="py-10 text-center text-sm text-slate-400">
-          Loading questions…
+          در حال بارگذاری سؤال‌ها…
         </div>
       ) : (
       <QuestionStepper
@@ -479,7 +479,7 @@ export default function QuizSection({
               }}
               className="px-6 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-semibold uppercase tracking-widest hover:bg-brand-teal transition-all disabled:opacity-40"
             >
-              Next Quiz →
+              کوییز بعدی →
             </button>
           ) : (
             <button
@@ -488,7 +488,7 @@ export default function QuizSection({
               onClick={() => handleSubmit()}
               className="px-6 py-2.5 bg-emerald-600 text-white rounded-xl text-xs font-semibold uppercase tracking-widest hover:bg-emerald-700 shadow-md transition-all disabled:opacity-40"
             >
-              {submitting ? "Submitting..." : "Submit Quiz"}
+              {submitting ? "در حال ارسال…" : "ثبت کوییز"}
             </button>
           )
         }
@@ -503,12 +503,12 @@ export default function QuizSection({
           return (
             <div className="space-y-3">
               <p className="text-sm font-semibold text-slate-800">
-                <span className="text-brand-teal mr-2">{i + 1}.</span>
+                <span className="text-brand-teal me-2">{i + 1}.</span>
                 {q.question_text}
               </p>
               {isMulti && (
                 <p className="text-[11px] text-slate-400 uppercase tracking-wider">
-                  Select all that apply
+                  همه گزینه‌های درست را انتخاب کنید
                 </p>
               )}
               <div className="space-y-2">
@@ -531,7 +531,7 @@ export default function QuizSection({
                           setAnswers((a) => ({ ...a, [q.id]: opt.id }));
                         }
                       }}
-                      className={`w-full text-left px-4 py-3 rounded-xl border text-sm font-medium transition-all flex items-center gap-3 ${
+                      className={`w-full text-start px-4 py-3 rounded-xl border text-sm font-medium transition-all flex items-center gap-3 ${
                         selected
                           ? "border-brand-teal bg-brand-teal/10 text-brand-teal"
                           : "border-slate-100 bg-slate-50/50 text-slate-700 hover:border-brand-teal/40 hover:bg-brand-teal/5"

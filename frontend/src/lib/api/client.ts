@@ -94,7 +94,7 @@ async function handleErrorResponse(res: Response): Promise<never> {
   if (contentType.includes('text/html')) {
     const msg =
       res.status === 404
-        ? 'API endpoint not found. Please check your server configuration.'
+        ? 'آدرس API یافت نشد. تنظیمات سرور را بررسی کنید.'
         : `Server error (${res.status}). Please try again later.`
     throw new ApiError(msg, res.status)
   }
@@ -105,7 +105,7 @@ async function handleErrorResponse(res: Response): Promise<never> {
 function handleExpiredSession(): never {
   clearStoredUser()
   window.location.href = '/login'
-  throw new Error('Session expired. Please log in again.')
+  throw new Error('نشست منقضی شد. دوباره وارد شوید.')
 }
 
 async function deduplicatedRefresh(): Promise<string | null> {

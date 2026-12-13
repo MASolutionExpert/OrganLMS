@@ -51,7 +51,7 @@ export default function InstituteAdminBatches() {
     setLoading(true)
     getBatchesApi(orgId, debouncedSearch || undefined, ordering)
       .then(data => setBatches(Array.isArray(data) ? data : []))
-      .catch(err => showToast(err instanceof Error ? err.message : 'Failed to load batches.', 'error'))
+      .catch(err => showToast(err instanceof Error ? err.message : 'بارگذاری گروه‌ها ناموفق بود.', 'error'))
       .finally(() => setLoading(false))
   }, [orgId, debouncedSearch, fetchKey, ordering])
 
@@ -88,7 +88,7 @@ export default function InstituteAdminBatches() {
       await updateBatchApi(orgId, id, { is_active: !batch.is_active })
       setBatches(prev => prev.map(x => (x.id === batch.id ? { ...x, is_active: !batch.is_active } : x)))
     } catch {
-      showToast('Failed to update batch status.', 'error')
+      showToast('به‌روزرسانی وضعیت گروه ناموفق بود.', 'error')
     } finally {
       setTogglingIds(prev => {
         const next = new Set(prev)
@@ -103,11 +103,11 @@ export default function InstituteAdminBatches() {
     setDeleting(true)
     try {
       await deleteBatchApi(orgId, String(deleteTarget.id))
-      showToast('Batch deleted.', 'success')
+      showToast('گروه حذف شد.', 'success')
       setDeleteTarget(null)
       refetch()
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to delete batch.', 'error')
+      showToast(err instanceof Error ? err.message : 'حذف گروه ناموفق بود.', 'error')
     } finally {
       setDeleting(false)
     }
@@ -122,28 +122,28 @@ export default function InstituteAdminBatches() {
     <div className="w-full max-w-5xl mx-auto animate-fade-in">
       <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-800 tracking-tight">Batch Listing</h1>
+          <h1 className="text-xl font-bold text-slate-800 tracking-tight">فهرست گروه‌ها</h1>
           <p className="text-slate-600 mt-1">
-            Create and manage batches. Name, start/end dates, status.
+            ایجاد و مدیریت گروه‌ها. نام، تاریخ شروع/پایان، وضعیت.
           </p>
         </div>
         <Button onClick={openCreate} className="shrink-0">
-          Create Batch
+          ایجاد گروه
         </Button>
       </div>
 
       {!orgId && (
         <div className="mb-4 px-4 py-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm">
-          Organization not found in session. Please log out and log in again.
+          سازمان در نشست یافت نشد. خارج شوید و دوباره وارد شوید.
         </div>
       )}
 
-      <PageCard title="Batches">
+      <PageCard title="گروه‌ها">
         <div className="mb-4">
           <Input
             value={search}
             onChange={e => handleSearchChange(e.target.value)}
-            placeholder="Search batches…"
+            placeholder="جستجوی گروه‌ها…"
             leftIcon={<Search className="h-4 w-4" />}
             containerClassName="w-full sm:w-64"
           />
@@ -188,10 +188,10 @@ export default function InstituteAdminBatches() {
         onConfirm={handleDelete}
         isLoading={deleting}
         type="danger"
-        title="Delete Batch"
-        confirmText="Delete"
+        title="حذف گروه"
+        confirmText="حذف"
         message={
-          <>Are you sure you want to delete &quot;{deleteTarget?.name}&quot;? This cannot be undone.</>
+          <>آیا از حذف &quot;{deleteTarget?.name}&quot; مطمئن هستید؟ این عمل قابل بازگشت نیست.</>
         }
       />
     </div>

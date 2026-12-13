@@ -3,7 +3,7 @@
 
 import type { ElementType } from 'react'
 import { NavLink } from 'react-router-dom'
-import { ChevronLeft } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import logo from '@/assets/Vector.svg'
 import BrandLogo from '@/components/ui/BrandLogo'
 import { useTenant } from '@/context/TenantContext'
@@ -91,19 +91,19 @@ export default function Sidebar({ basePath, navItems, collapsed, groups, setting
 
   return (
     <aside
-      className={`relative md:z-30 shrink-0 bg-white/95 backdrop-blur-sm border-r border-slate-200/80 shadow-sm flex flex-col transition-all duration-300 ease-in-out max-md:fixed max-md:left-0 max-md:top-0 max-md:bottom-0 max-md:shadow-xl max-md:transition-transform ${
-        collapsed ? 'w-[72px] max-md:-translate-x-full' : 'w-64 max-md:translate-x-0 max-md:z-50'
+      className={`relative md:z-30 shrink-0 bg-white/95 backdrop-blur-sm border-e border-slate-200/80 shadow-sm flex flex-col transition-all duration-300 ease-in-out max-md:fixed max-md:start-0 max-md:top-0 max-md:bottom-0 max-md:shadow-xl max-md:transition-transform ${
+        collapsed ? 'w-[72px] max-md:translate-x-full' : 'w-64 max-md:translate-x-0 max-md:z-50'
       }`}
     >
       {onToggle && (
         <button
           type="button"
           onClick={onToggle}
-          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          className="hidden md:flex absolute -right-3 top-5 z-40 h-6 w-6 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 shadow-md transition-all duration-200 hover:scale-110 hover:border-brand-teal/50 hover:text-brand-teal hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal/50 focus-visible:ring-offset-1"
+          aria-label={collapsed ? 'باز کردن نوار کناری' : 'جمع کردن نوار کناری'}
+          title={collapsed ? 'باز کردن نوار کناری' : 'جمع کردن نوار کناری'}
+          className="hidden md:flex absolute -end-3 top-5 z-40 h-6 w-6 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 shadow-md transition-all duration-200 hover:scale-110 hover:border-brand-teal/50 hover:text-brand-teal hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal/50 focus-visible:ring-offset-1"
         >
-          <ChevronLeft
+          <ChevronRight
             className={`h-4 w-4 transition-transform duration-300 ${collapsed ? 'rotate-180' : ''}`}
             strokeWidth={2.5}
           />
@@ -121,7 +121,7 @@ export default function Sidebar({ basePath, navItems, collapsed, groups, setting
           {tenant?.logo_url ? (
             <img
               src={tenant.logo_url}
-              alt={tenant.name ?? 'Organization logo'}
+              alt={tenant.name ?? 'لوگوی سازمان'}
               onError={(e) => {
                 if (e.currentTarget.src !== defaultLogo) {
                   e.currentTarget.src = defaultLogo

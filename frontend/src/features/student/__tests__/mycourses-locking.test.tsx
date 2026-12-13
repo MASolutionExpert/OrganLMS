@@ -85,7 +85,7 @@ describe('Phase 2 unlocks when all Phase 1 completable nodes are done', () => {
     })
 
     // Should NOT show the "Locked" section status pill
-    const lockedLabels = screen.queryAllByText('Locked Phase')
+    const lockedLabels = screen.queryAllByText('فاز قفل')
     expect(lockedLabels.length).toBe(0)
   })
 
@@ -98,7 +98,7 @@ describe('Phase 2 unlocks when all Phase 1 completable nodes are done', () => {
     renderRoadmap()
 
     await waitFor(() => {
-      expect(screen.getByText('Locked Phase')).toBeDefined()
+      expect(screen.getByText('فاز قفل')).toBeDefined()
     })
   })
 
@@ -111,7 +111,7 @@ describe('Phase 2 unlocks when all Phase 1 completable nodes are done', () => {
     renderRoadmap()
 
     await waitFor(() => {
-      expect(screen.getByText('Locked Phase')).toBeDefined()
+      expect(screen.getByText('فاز قفل')).toBeDefined()
     })
   })
 })
@@ -139,7 +139,7 @@ describe('Heading nodes do not block phase unlock', () => {
       expect(screen.getByText('Hard')).toBeDefined()
     })
 
-    const lockedLabels = screen.queryAllByText('Locked Phase')
+    const lockedLabels = screen.queryAllByText('فاز قفل')
     expect(lockedLabels.length).toBe(0)
   })
 
@@ -159,7 +159,7 @@ describe('Heading nodes do not block phase unlock', () => {
     renderRoadmap()
 
     await waitFor(() => {
-      expect(screen.getByText('Locked Phase')).toBeDefined()
+      expect(screen.getByText('فاز قفل')).toBeDefined()
     })
   })
 })
@@ -217,7 +217,7 @@ describe('Marking a node done immediately unlocks the next node', () => {
     fireEvent.click(nodeBtns[0])
 
     // Mark first node as done
-    const completeBtn = await screen.findByText(/MARK AS COMPLETED/i)
+    const completeBtn = await screen.findByText(/علامت‌گذاری به‌عنوان کامل/i)
     fireEvent.click(completeBtn)
 
     await waitFor(() => {
@@ -256,13 +256,13 @@ describe('Marking all Phase 1 nodes done unlocks Phase 2', () => {
     renderRoadmap()
 
     // Phase 2 starts locked
-    expect(await screen.findByText('Locked Phase')).toBeDefined()
+    expect(await screen.findByText('فاز قفل')).toBeDefined()
 
     // Expand first node and mark done
     const nodeBtn = await screen.findByTestId('node-btn')
     fireEvent.click(nodeBtn)
 
-    const completeBtn = await screen.findByText(/MARK AS COMPLETED/i)
+    const completeBtn = await screen.findByText(/علامت‌گذاری به‌عنوان کامل/i)
     fireEvent.click(completeBtn)
 
     await waitFor(() => {
@@ -271,7 +271,7 @@ describe('Marking all Phase 1 nodes done unlocks Phase 2', () => {
 
     // After re-fetch with updated data, phase 2 should unlock
     await waitFor(() => {
-      const lockedLabels = screen.queryAllByText('Locked Phase')
+      const lockedLabels = screen.queryAllByText('فاز قفل')
       expect(lockedLabels.length).toBe(0)
     }, { timeout: 3000 })
   })
@@ -291,6 +291,6 @@ describe('Phase with existing progress is never locked', () => {
     await waitFor(() => {
       expect(screen.getByText('Hard')).toBeDefined()
     })
-    expect(screen.queryAllByText('Locked Phase').length).toBe(0)
+    expect(screen.queryAllByText('فاز قفل').length).toBe(0)
   })
 })

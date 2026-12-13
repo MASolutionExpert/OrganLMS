@@ -22,7 +22,7 @@ export default function StatusDonutCard({ title, icon, split }: StatusDonutCardP
   const activePct = total > 0 ? Math.round((split.active / total) * 100) : 0
 
   return (
-    <ChartCard title={title} icon={icon} subtitle={`${activePct}% active`}>
+    <ChartCard title={title} icon={icon} subtitle={`${activePct}% فعال`}>
       <DonutChart
         size={140}
         thickness={20}

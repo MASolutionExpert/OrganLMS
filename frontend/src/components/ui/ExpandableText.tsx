@@ -10,7 +10,7 @@ interface ExpandableTextProps {
   toggleClassName?: string;
 }
 
-/** Truncates long text with a "Read more" / "Read less" toggle. */
+/** Truncates long text with a "بیشتر بخوانید" / "کمتر بخوانید" toggle. */
 export default function ExpandableText({
   text,
   maxLength = 200,
@@ -32,9 +32,9 @@ export default function ExpandableText({
         <button
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
-          className={`ml-1.5 font-semibold text-brand-teal hover:underline not-italic ${toggleClassName}`}
+          className={`ms-1.5 font-semibold text-brand-teal hover:underline not-italic ${toggleClassName}`}
         >
-          {expanded ? "Read less" : "Read more"}
+          {expanded ? "کمتر بخوانید" : "بیشتر بخوانید"}
         </button>
       )}
     </p>

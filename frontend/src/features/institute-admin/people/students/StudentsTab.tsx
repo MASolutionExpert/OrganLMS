@@ -52,7 +52,7 @@ function useOrgMeta(orgId: string) {
         const firstBatch = mapped[0]?.id
         setSelectedBatchId((prev) => prev || (firstBatch ?? ''))
       })
-      .catch(() => showToast('Failed to load batches.', 'error'))
+      .catch(() => showToast('بارگذاری گروه‌ها ناموفق بود.', 'error'))
       .finally(() => setMetaLoadedFor(orgId))
   }, [orgId])
 
@@ -82,7 +82,7 @@ function useStudentsList(opts: { orgId: string; viewMode: 'org' | 'batch'; selec
         setTotalCount(data.count)
       })
       .catch((err) => {
-        showToast(err instanceof Error ? err.message : 'Failed to load students.', 'error')
+        showToast(err instanceof Error ? err.message : 'بارگذاری فراگیران ناموفق بود.', 'error')
         setStudents([])
         setTotalCount(0)
       })
@@ -168,20 +168,20 @@ export default function StudentsTab() {
   const handleFormSubmit = async (e: SyntheticEvent) => {
     e.preventDefault()
     if (!form.firstName.trim() || !form.lastName.trim() || !form.email.trim()) {
-      showToast('First name, last name, and email are required.', 'warning')
+      showToast('نام، نام خانوادگی و ایمیل الزامی است.', 'warning')
       return
     }
     if (!isValidEmail(form.email)) {
-      showToast('Please enter a valid email address.', 'warning')
+      showToast('لطفاً نشانی ایمیل معتبر وارد کنید.', 'warning')
       return
     }
     if (!orgId) {
-      showToast('No organization found for this user.', 'error')
+      showToast('سازمانی برای این کاربر یافت نشد.', 'error')
       return
     }
     const targetBatchId = form.batchIds[0] || selectedBatchId
     if (!targetBatchId) {
-      showToast('Please select a batch.', 'warning')
+      showToast('لطفاً یک گروه انتخاب کنید.', 'warning')
       return
     }
 
@@ -191,17 +191,17 @@ export default function StudentsTab() {
         const updatePayload = { ...payload, is_active: form.isActive }
         if (viewMode === 'org') await updateOrgStudentApi(orgId, editingStudentId, updatePayload)
         else await updateStudentApi(orgId, String(batchNum), editingStudentId, updatePayload)
-        showToast('Student updated.', 'success')
+        showToast('فراگیر به‌روزرسانی شد.', 'success')
       } else {
         await addStudentApi(orgId, { students: [payload] })
-        showToast('Student created.', 'success')
+        showToast('فراگیر ایجاد شد.', 'success')
       }
       closeForm()
       setForm(EMPTY_STUDENT_FORM)
       if (viewMode === 'batch') setSelectedBatchId(String(batchNum))
       await fetchStudents()
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Request failed.', 'error')
+      showToast(err instanceof Error ? err.message : 'درخواست ناموفق بود.', 'error')
       return
     }
     refresh()
@@ -230,7 +230,7 @@ export default function StudentsTab() {
         isActive: full.is_active !== false,
       })
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to load student.', 'error')
+      showToast(err instanceof Error ? err.message : 'بارگذاری فراگیر ناموفق بود.', 'error')
     } finally {
       setEditLoading(false)
     }
@@ -257,12 +257,12 @@ export default function StudentsTab() {
         studentId: (d?.student_id ?? full.student_id ?? s.studentId ?? '') || '—',
         batch: detailBatchIds.map((id) => batches.find((b) => b.id === id)?.name).filter(Boolean).join(', ') || '—',
         course: getCourseTitle(full.course_detail) ?? '—',
-        enrolledAt: full.enrolled_at ? new Date(full.enrolled_at).toLocaleString() : '—',
+        enrolledAt: full.enrolled_at ? new Date(full.enrolled_at).toLocaleString('fa-IR-u-nu-latn') : '—',
         userStatus: d?.status ?? s.userStatus ?? '',
         studentUuid,
       })
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to load student details.', 'error')
+      showToast(err instanceof Error ? err.message : 'بارگذاری جزئیات فراگیر ناموفق بود.', 'error')
       setDetailsOpen(false)
     } finally {
       setDetailsLoading(false)
@@ -275,9 +275,9 @@ export default function StudentsTab() {
     try {
       await reinviteUserApi(details.studentUuid || details.email)
       setDetails((d) => (d ? { ...d, userStatus: 'reinvited' } : d))
-      showToast('Invitation resent successfully.', 'success')
+      showToast('دعوت دوباره ارسال شد.', 'success')
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to resend invitation.', 'error')
+      showToast(err instanceof Error ? err.message : 'ارسال دوباره دعوت ناموفق بود.', 'error')
     } finally {
       setDetailReinviting(false)
     }
@@ -296,9 +296,9 @@ export default function StudentsTab() {
       }
       await fetchStudents()
       setDeleteTarget(null)
-      showToast('Student removed.', 'success')
+      showToast('فراگیر حذف شد.', 'success')
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to remove student.', 'error')
+      showToast(err instanceof Error ? err.message : 'حذف فراگیر ناموفق بود.', 'error')
     } finally {
       setDeleteLoading(false)
     }
@@ -315,10 +315,10 @@ export default function StudentsTab() {
       <ListToolbar
         search={search}
         onSearchChange={handleSearchChange}
-        searchPlaceholder="Search students…"
+        searchPlaceholder="جستجوی فراگیران…"
         onBulkUpload={() => setShowBulkModal(true)}
         onCreate={openCreate}
-        createLabel="Create Student"
+        createLabel="ایجاد فراگیر"
       />
 
       <StudentsTable
@@ -358,9 +358,9 @@ export default function StudentsTab() {
         onConfirm={handleDelete}
         isLoading={deleteLoading}
         type="danger"
-        title="Delete Student"
-        confirmText="Delete"
-        message={`Are you sure you want to delete ${deleteTarget?.firstName ?? ''} ${deleteTarget?.lastName ?? ''}?`}
+        title="حذف فراگیر"
+        confirmText="حذف"
+        message={`آیا از حذف ${deleteTarget?.firstName ?? ''} ${deleteTarget?.lastName ?? ''} مطمئن هستید؟`}
       />
 
       <BulkUploadStudentsModal

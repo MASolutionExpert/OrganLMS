@@ -132,7 +132,7 @@ const results: AssessmentResult[] = [
 
 const alerts: StudentAlert[] = [
   { id: 'al1', type: 'assessment_due', title: 'Assessment Due Soon', message: 'Programming Basics Quiz due Mar 15', date: new Date().toISOString() },
-  { id: 'al2', type: 'feedback', title: 'New Feedback', message: 'Feedback received for HTML Assessment', date: new Date(Date.now() - 86400000).toISOString() },
+  { id: 'al2', type: 'feedback', title: 'بازخورد جدید', message: 'Feedback received for HTML Assessment', date: new Date(Date.now() - 86400000).toISOString() },
 ]
 
 const recommended = [

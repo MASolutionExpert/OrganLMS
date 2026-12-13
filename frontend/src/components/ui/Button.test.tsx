@@ -25,11 +25,11 @@ describe('Button', () => {
   })
 
   it('is disabled and shows busy state while loading', () => {
-    render(<Button loading loadingText="Saving…">Save</Button>)
+    render(<Button loading loadingText="در حال ذخیره…">Save</Button>)
     const btn = screen.getByRole('button')
     expect(btn).toBeDisabled()
     expect(btn).toHaveAttribute('aria-busy', 'true')
-    expect(btn).toHaveTextContent('Saving…')
+    expect(btn).toHaveTextContent('در حال ذخیره…')
   })
 
   it('does not fire onClick when disabled', async () => {

@@ -29,30 +29,30 @@ describe('CourseBuilderProgramInner task modal', () => {
       />,
     )
 
-    await user.click(screen.getByRole('button', { name: /add item/i }))
-    await user.click(screen.getByRole('menuitem', { name: /\+\s*task/i }))
+    await user.click(screen.getByRole('button', { name: /افزودن آیتم/i }))
+    await user.click(screen.getByRole('menuitem', { name: /تکلیف/ }))
 
     // Validation warning if missing title/formats
     const modal = screen.getByRole('dialog')
-    const form1 = within(modal).getByRole('button', { name: /^add$/i }).closest('form')
+    const form1 = within(modal).getByRole('button', { name: /^افزودن$/i }).closest('form')
     expect(form1).toBeTruthy()
     if (!form1) return
     fireEvent.submit(form1)
-    expect(vi.mocked(showToast)).toHaveBeenCalledWith('Title and at least one format are required.', 'warning')
+    expect(vi.mocked(showToast)).toHaveBeenCalledWith('عنوان و حداقل یک قالب الزامی است.', 'warning')
 
-    await user.type(within(modal).getByLabelText(/title/i), 'Task 1')
+    await user.type(within(modal).getByLabelText(/عنوان/i), 'Task 1')
     // pick first submission format checkbox
     const checkbox = within(modal).getAllByRole('checkbox').at(0)
     expect(checkbox).toBeTruthy()
     if (checkbox) await user.click(checkbox)
 
     // Submit creates task and closes modal
-    const form2 = within(modal).getByRole('button', { name: /^add$/i }).closest('form')
+    const form2 = within(modal).getByRole('button', { name: /^افزودن$/i }).closest('form')
     expect(form2).toBeTruthy()
     if (!form2) return
     fireEvent.submit(form2)
     await waitFor(() => {
-      expect(vi.mocked(showToast)).toHaveBeenCalledWith('Task added.', 'success')
+      expect(vi.mocked(showToast)).toHaveBeenCalledWith('تکلیف اضافه شد.', 'success')
     })
     await waitFor(() => {
       expect(screen.queryByRole('dialog')).toBeNull()
@@ -62,23 +62,23 @@ describe('CourseBuilderProgramInner task modal', () => {
     const taskCard = screen.getByText('Task 1').closest('li')
     expect(taskCard).toBeTruthy()
     if (taskCard) {
-      await user.click(within(taskCard).getByRole('button', { name: /^edit$/i }))
+      await user.click(within(taskCard).getByRole('button', { name: /^ویرایش$/i }))
       const editModal = screen.getByRole('dialog')
-      await user.clear(within(editModal).getByLabelText(/title/i))
-      await user.type(within(editModal).getByLabelText(/title/i), 'Task 1 updated')
-      const formEdit = within(editModal).getByRole('button', { name: /^save$/i }).closest('form')
+      await user.clear(within(editModal).getByLabelText(/عنوان/i))
+      await user.type(within(editModal).getByLabelText(/عنوان/i), 'Task 1 updated')
+      const formEdit = within(editModal).getByRole('button', { name: /^ذخیره$/i }).closest('form')
       expect(formEdit).toBeTruthy()
       if (formEdit) fireEvent.submit(formEdit)
       await waitFor(() => {
-        expect(vi.mocked(showToast)).toHaveBeenCalledWith('Task updated.', 'success')
+        expect(vi.mocked(showToast)).toHaveBeenCalledWith('تکلیف به‌روزرسانی شد.', 'success')
       })
     }
 
     // Open again and cancel (covers cancel button branch)
-    await user.click(screen.getByRole('button', { name: /add item/i }))
-    await user.click(screen.getByRole('menuitem', { name: /\+\s*task/i }))
+    await user.click(screen.getByRole('button', { name: /افزودن آیتم/i }))
+    await user.click(screen.getByRole('menuitem', { name: /تکلیف/ }))
     const modal2 = screen.getByRole('dialog')
-    await user.click(within(modal2).getByRole('button', { name: /^cancel$/i }))
+    await user.click(within(modal2).getByRole('button', { name: /^انصراف$/i }))
     expect(screen.queryByRole('dialog')).toBeNull()
   })
 })

@@ -96,7 +96,7 @@ export default function DetailedRoadmap({
         }
       })
       .catch((err: unknown) => {
-        showToast(err instanceof Error ? err.message : "Failed to load course.", "error");
+        showToast(err instanceof Error ? err.message : "بارگذاری دوره ناموفق بود.", "error");
       })
       .finally(() => setLoading(false));
   }, [id, tick, orgId]);
@@ -153,14 +153,14 @@ export default function DetailedRoadmap({
 
   return (
     <div className="max-w-5xl mx-auto space-y-4 animate-in slide-in-from-bottom-4 duration-700">
-      <BackButton label="Back to Courses" onClick={onExit} />
+      <BackButton label="بازگشت به دوره‌ها" onClick={onExit} />
 
       {/* Simplified Status Header */}
       <div className="bg-white rounded-2xl p-6 shadow-sm space-y-5 overflow-hidden relative">
         <div className="flex flex-col md:flex-row md:items-start gap-4 relative z-10">
           <div className="space-y-1 flex-1 min-w-0">
             <span className="px-2 py-0.5 rounded-full bg-brand-teal/10 text-brand-teal text-xs font-semibold uppercase tracking-widest">
-              Ongoing Course
+              دوره در حال اجرا
             </span>
             <h2 className="text-xl font-bold text-slate-800 tracking-tight uppercase">
               {course.title}
@@ -180,7 +180,7 @@ export default function DetailedRoadmap({
         </div>
         <div className="space-y-2 relative z-10 p-4 bg-slate-50/50 rounded-xl">
           <div className="flex justify-between text-xs font-semibold uppercase tracking-widest text-slate-400">
-            <span>Overall progress</span>
+            <span>پیشرفت کلی</span>
             <span className="text-brand-teal">{pct}% achieved</span>
           </div>
           <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden shadow-inner">
@@ -202,14 +202,14 @@ export default function DetailedRoadmap({
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base font-bold text-slate-800">
-                  Course Completed!
+                  دوره کامل شد!
                 </h3>
                 <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold">
                   100% Certified
                 </span>
               </div>
               <p className="text-xs text-slate-600 mt-0.5">
-                Your certificate of completion has been issued and is available to view and download.
+                گواهینامه تکمیل شما صادر شده و برای مشاهده و دانلود در دسترس است.
               </p>
             </div>
           </div>
@@ -221,7 +221,7 @@ export default function DetailedRoadmap({
               className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors shadow-sm cursor-pointer"
             >
               <Eye className="w-3.5 h-3.5 text-slate-500" />
-              View Certificate
+              مشاهده گواهینامه
             </button>
             <button
               type="button"
@@ -232,7 +232,7 @@ export default function DetailedRoadmap({
               className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-brand-teal text-xs font-semibold text-white hover:bg-brand-teal/90 shadow-sm transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
-              Download
+              دانلود
             </button>
           </div>
         </div>
@@ -309,7 +309,7 @@ function RoadmapModule({
   if (isLocked) containerCls = "opacity-60 cursor-not-allowed group";
   else if (isExpanded) containerCls = "shadow-lg";
 
-  const label = isLocked ? "Locked Phase" : "Module Objective";
+  const label = isLocked ? "فاز قفل" : "هدف ماژول";
 
   return (
     <section className="space-y-2">
@@ -331,7 +331,7 @@ function RoadmapModule({
           }}
           data-testid="module-btn"
           disabled={isLocked}
-          className={`w-full flex items-center justify-between p-5 text-left transition-colors ${isLocked ? "cursor-not-allowed" : "cursor-pointer"}`}
+          className={`w-full flex items-center justify-between p-5 text-start transition-colors ${isLocked ? "cursor-not-allowed" : "cursor-pointer"}`}
         >
           <div className="flex items-center gap-4">
             <div

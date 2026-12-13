@@ -68,7 +68,7 @@ describe('StudentMyCourses - progress interactions', () => {
     fireEvent.click(nodeBtn)
     
     // 3. Mark as Completed
-    const completeBtn = await screen.findByText(/MARK AS COMPLETED/i)
+    const completeBtn = await screen.findByText(/علامت‌گذاری به‌عنوان کامل/i)
     fireEvent.click(completeBtn)
     
     // 4. Verify API call with numeric ID

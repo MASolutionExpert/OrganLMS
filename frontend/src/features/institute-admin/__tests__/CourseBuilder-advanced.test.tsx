@@ -99,18 +99,18 @@ describe('CourseBuilder Advanced Interactions', () => {
     await waitFor(() => {
       expect(screen.getByText('Phase One')).toBeTruthy()
     })
-    expect(screen.getByText('Add Item')).toBeTruthy()
+    expect(screen.getByText('افزودن آیتم')).toBeTruthy()
   })
 
   it('adds a Link resource via modal', async () => {
     renderComponent()
-    await waitFor(() => screen.getByText('Add Item'))
+    await waitFor(() => screen.getByText('افزودن آیتم'))
     
     // Open menu
-    fireEvent.click(screen.getByText('Add Item'))
+    fireEvent.click(screen.getByText('افزودن آیتم'))
     
     // Click Add Resource
-    fireEvent.click(screen.getByText('+ Resource / Content'))
+    fireEvent.click(screen.getByText('+ منبع / محتوا'))
     
     // Scoped within Modal
     const modal = screen.getByRole('dialog')
@@ -118,9 +118,9 @@ describe('CourseBuilder Advanced Interactions', () => {
     const [titleInput] = within(modal).getAllByRole('textbox')
     fireEvent.change(titleInput, { target: { value: 'Resource 1' } })
     fireEvent.change(within(modal).getByPlaceholderText('https://...'), { target: { value: 'https://youtube.com/watch?v=123' } })
-    fireEvent.change(within(modal).getByPlaceholderText(/Watch only chapters/i), { target: { value: 'Focus here' } })
+    fireEvent.change(within(modal).getByPlaceholderText(/فقط فصل‌های/), { target: { value: 'Focus here' } })
     
-    fireEvent.click(within(modal).getByRole('button', { name: 'Add' }))
+    fireEvent.click(within(modal).getByRole('button', { name: 'افزودن' }))
 
     // API-backed course: the resource is POSTed immediately instead of queued in the local store
     await waitFor(() => {
@@ -139,16 +139,16 @@ describe('CourseBuilder Advanced Interactions', () => {
     })
     expect(storeModule.addProgramResource).not.toHaveBeenCalled()
     await waitFor(() => {
-      expect(showToast).toHaveBeenCalledWith(expect.stringMatching(/^Resource added\./), 'success')
+      expect(showToast).toHaveBeenCalledWith(expect.stringMatching(/^منبع اضافه شد\./), 'success')
     })
   })
 
   it('adds a Task via modal', async () => {
     renderComponent()
-    await waitFor(() => screen.getByText('Add Item'))
+    await waitFor(() => screen.getByText('افزودن آیتم'))
     
-    fireEvent.click(screen.getByText('Add Item'))
-    fireEvent.click(screen.getByText('+ Task'))
+    fireEvent.click(screen.getByText('افزودن آیتم'))
+    fireEvent.click(screen.getByText('+ تکلیف'))
     
     const modal = screen.getByRole('dialog')
     // Label isn't wired via htmlFor, so target the first textbox (Title input).
@@ -156,7 +156,7 @@ describe('CourseBuilder Advanced Interactions', () => {
     fireEvent.change(titleInput, { target: { value: 'New Task' } })
     fireEvent.click(within(modal).getByRole('checkbox', { name: /^PDF$/i }))
     
-    fireEvent.click(within(modal).getByRole('button', { name: 'Add' }))
+    fireEvent.click(within(modal).getByRole('button', { name: 'افزودن' }))
 
     await waitFor(() => {
       expect(orgApi.createModuleNodeApi).toHaveBeenCalledWith(
@@ -168,24 +168,24 @@ describe('CourseBuilder Advanced Interactions', () => {
     })
     expect(storeModule.addProgramTask).not.toHaveBeenCalled()
     await waitFor(() => {
-      expect(showToast).toHaveBeenCalledWith(expect.stringMatching(/^Task added\./), 'success')
+      expect(showToast).toHaveBeenCalledWith(expect.stringMatching(/^تکلیف اضافه شد\./), 'success')
     })
   })
 
   it('manages Quiz via the full-page quiz builder', async () => {
     renderComponent()
-    await waitFor(() => screen.getByText('Add Item'))
+    await waitFor(() => screen.getByText('افزودن آیتم'))
 
-    fireEvent.click(screen.getByText('Add Item'))
-    fireEvent.click(screen.getByText('+ Quiz'))
+    fireEvent.click(screen.getByText('افزودن آیتم'))
+    fireEvent.click(screen.getByText('+ کوییز'))
 
     // Quiz creation now opens as an inline page instead of a drawer
-    expect(screen.getByText('Add Quiz')).toBeTruthy()
+    expect(screen.getByText('افزودن کوییز')).toBeTruthy()
 
-    fireEvent.change(screen.getByPlaceholderText('e.g. Python Basics Quiz'), { target: { value: 'Midterm Quiz' } })
+    fireEvent.change(screen.getByPlaceholderText('مثلاً کوییز مبانی پایتون'), { target: { value: 'Midterm Quiz' } })
 
     // Draft question
-    fireEvent.change(screen.getByPlaceholderText(/Enter the question text/), { target: { value: 'What is React?' } })
+    fireEvent.change(screen.getByPlaceholderText(/متن سؤال را وارد کنید/), { target: { value: 'What is React?' } })
 
     // Options (4 blank options by default); mark the first as correct
     const optInputs = screen.getAllByPlaceholderText(/^Option [A-Z]$/)
@@ -199,7 +199,7 @@ describe('CourseBuilder Advanced Interactions', () => {
     fireEvent.click(screen.getByText('+ Add option'))
     expect(screen.getAllByPlaceholderText(/^Option [A-Z]$/)).toHaveLength(5)
 
-    fireEvent.click(screen.getByRole('button', { name: /^Create Quiz$/i }))
+    fireEvent.click(screen.getByRole('button', { name: /^ایجاد کوییز$/i }))
 
     // API-backed course: quiz node is created on the server right away
     await waitFor(() => {
@@ -214,7 +214,7 @@ describe('CourseBuilder Advanced Interactions', () => {
     const questions = JSON.parse(String(payload?.questions_input)) as Array<{ question_text: string; correct_option: string }>
     expect(questions[0]).toMatchObject({ question_text: 'What is React?', correct_option: 'a' })
     expect(storeModule.addProgramAssessment).not.toHaveBeenCalled()
-    await waitFor(() => expect(showToast).toHaveBeenCalledWith('Quiz added.', 'success'))
+    await waitFor(() => expect(showToast).toHaveBeenCalledWith('کوییز اضافه شد.', 'success'))
   })
 
   it('handles edit node error mapping safely', async () => {
@@ -232,7 +232,7 @@ describe('CourseBuilder Advanced Interactions', () => {
     await waitFor(() => screen.getByText('Phase One'))
     
     // Note: If there are multiple Edit buttons, we might need to specify
-    const editBtns = screen.getAllByRole('button', { name: /^Edit phase$/i })
+    const editBtns = screen.getAllByRole('button', { name: /^ویرایش فاز$/i })
     fireEvent.click(editBtns[0])
     
     await waitFor(() => {
@@ -240,7 +240,7 @@ describe('CourseBuilder Advanced Interactions', () => {
       expect(orgApi.getModuleNodesApi).toHaveBeenCalled()
     })
     const dialog = await screen.findByRole('dialog')
-    expect(within(dialog).getByText('Edit Chapter')).toBeTruthy()
+    expect(within(dialog).getByText('ویرایش فصل')).toBeTruthy()
     expect(within(dialog).getByDisplayValue('Phase One')).toBeTruthy()
   })
 
@@ -249,17 +249,17 @@ describe('CourseBuilder Advanced Interactions', () => {
     renderComponent()
     await waitFor(() => screen.getByText('Phase One'))
 
-    fireEvent.click(screen.getAllByRole('button', { name: /^Edit phase$/i })[0])
+    fireEvent.click(screen.getAllByRole('button', { name: /^ویرایش فاز$/i })[0])
     const dialog = await screen.findByRole('dialog')
     fireEvent.change(within(dialog).getByDisplayValue('Phase One'), { target: { value: 'Renamed' } })
-    fireEvent.click(within(dialog).getByRole('button', { name: /^save$/i }))
+    fireEvent.click(within(dialog).getByRole('button', { name: /^ذخیره$/i }))
 
     await waitFor(() => {
       expect(orgApi.updateChapterApi).toHaveBeenCalledWith('org-123', 'course-456', 'mod-1', 1, {
         title: 'Renamed',
         description: '',
       })
-      expect(showToast).toHaveBeenCalledWith('Chapter updated.', 'success')
+      expect(showToast).toHaveBeenCalledWith('فصل به‌روزرسانی شد.', 'success')
     })
   })
 
@@ -298,7 +298,7 @@ describe('CourseBuilder Advanced Interactions', () => {
     expect(itemRow).toBeTruthy()
     if (!itemRow) return
 
-    const editBtn = within(itemRow).getByRole('button', { name: /^edit$/i })
+    const editBtn = within(itemRow).getByRole('button', { name: /^ویرایش$/i })
     fireEvent.click(editBtn)
 
     await waitFor(() => {
@@ -306,35 +306,35 @@ describe('CourseBuilder Advanced Interactions', () => {
     })
 
     const modal = screen.getByRole('dialog')
-    expect(within(modal).getByText(/edit item/i)).toBeTruthy()
+    expect(within(modal).getByText(/ویرایش آیتم/i)).toBeTruthy()
 
     // Close via modal X (covers Modal onClose handler)
-    fireEvent.click(within(modal).getByRole('button', { name: /^close$/i }))
-    await waitFor(() => expect(screen.queryByText(/edit item/i)).toBeNull())
+    fireEvent.click(within(modal).getByRole('button', { name: /^بستن$/i }))
+    await waitFor(() => expect(screen.queryByText(/ویرایش آیتم/i)).toBeNull())
 
     // Re-open edit modal for remaining assertions
-    fireEvent.click(within(itemRow).getByRole('button', { name: /^edit$/i }))
+    fireEvent.click(within(itemRow).getByRole('button', { name: /^ویرایش$/i }))
     await waitFor(() => expect(screen.getByRole('dialog')).toBeTruthy())
     const modal2 = screen.getByRole('dialog')
-    expect(within(modal2).getByText(/edit item/i)).toBeTruthy()
+    expect(within(modal2).getByText(/ویرایش آیتم/i)).toBeTruthy()
 
     // Cover Type dropdown onChange branch
-    fireEvent.click(within(modal2).getByRole('button', { name: /^link$/i }))
-    fireEvent.click(within(modal2).getByRole('button', { name: /^video$/i }))
+    fireEvent.click(within(modal2).getByRole('button', { name: /^لینک$/i }))
+    fireEvent.click(within(modal2).getByRole('button', { name: /^ویدیو$/i }))
 
     // Cover focus areas + quick outline onChange branches
-    fireEvent.change(within(modal2).getByLabelText(/what should learners focus on/i), { target: { value: 'focus updated' } })
-    fireEvent.change(within(modal2).getByLabelText(/quick outline/i), { target: { value: 'outline updated' } })
+    fireEvent.change(within(modal2).getByLabelText(/روی چه مواردی تمرکز/i), { target: { value: 'focus updated' } })
+    fireEvent.change(within(modal2).getByLabelText(/طرح درس سریع/i), { target: { value: 'outline updated' } })
 
     // validate required title
-    fireEvent.change(within(modal2).getByLabelText(/title/i), { target: { value: '   ' } })
-    fireEvent.click(within(modal2).getByRole('button', { name: /^save$/i }))
-    expect(showToast).toHaveBeenCalledWith('Title is required.', 'warning')
+    fireEvent.change(within(modal2).getByLabelText(/عنوان/i), { target: { value: '   ' } })
+    fireEvent.click(within(modal2).getByRole('button', { name: /^ذخیره$/i }))
+    expect(showToast).toHaveBeenCalledWith('عنوان الزامی است.', 'warning')
 
     // submit and hit API error path
-    fireEvent.change(within(modal2).getByLabelText(/title/i), { target: { value: 'Lesson 1 updated' } })
-    fireEvent.change(within(modal2).getByLabelText(/url|file url/i), { target: { value: 'https://example.com/new' } })
-    fireEvent.click(within(modal2).getByRole('button', { name: /^save$/i }))
+    fireEvent.change(within(modal2).getByLabelText(/عنوان/i), { target: { value: 'Lesson 1 updated' } })
+    fireEvent.change(within(modal2).getByLabelText(/نشانی اینترنتی/), { target: { value: 'https://example.com/new' } })
+    fireEvent.click(within(modal2).getByRole('button', { name: /^ذخیره$/i }))
 
     await waitFor(() => {
       expect(orgApi.updateModuleNodeApi).toHaveBeenCalled()
@@ -342,8 +342,8 @@ describe('CourseBuilder Advanced Interactions', () => {
     })
 
     // Cancel closes modal (covers cancel handler)
-    fireEvent.click(within(modal2).getByRole('button', { name: /^cancel$/i }))
-    await waitFor(() => expect(screen.queryByText(/edit item/i)).toBeNull())
+    fireEvent.click(within(modal2).getByRole('button', { name: /^انصراف$/i }))
+    await waitFor(() => expect(screen.queryByText(/ویرایش آیتم/i)).toBeNull())
   })
 
   it('saves API item with empty URL (omits url fields) and closes modal on success', async () => {
@@ -379,14 +379,14 @@ describe('CourseBuilder Advanced Interactions', () => {
     expect(itemRow).toBeTruthy()
     if (!itemRow) return
 
-    fireEvent.click(within(itemRow).getByRole('button', { name: /^edit$/i }))
+    fireEvent.click(within(itemRow).getByRole('button', { name: /^ویرایش$/i }))
 
     const modal = await screen.findByRole('dialog')
-    expect(within(modal).getByText(/edit item/i)).toBeTruthy()
+    expect(within(modal).getByText(/ویرایش آیتم/i)).toBeTruthy()
 
     // Clear URL so urlProvided=false branch is used
-    fireEvent.change(within(modal).getByLabelText(/url|file url/i), { target: { value: '' } })
-    fireEvent.click(within(modal).getByRole('button', { name: /^save$/i }))
+    fireEvent.change(within(modal).getByLabelText(/نشانی اینترنتی/), { target: { value: '' } })
+    fireEvent.click(within(modal).getByRole('button', { name: /^ذخیره$/i }))
 
     await waitFor(() => {
       expect(orgApi.updateModuleNodeApi).toHaveBeenCalled()
@@ -405,21 +405,21 @@ describe('CourseBuilder Advanced Interactions', () => {
     expect(phaseCard).toBeTruthy()
     if (!phaseCard) return
 
-    const deleteBtns = screen.getAllByRole('button', { name: /delete phase/i })
+    const deleteBtns = screen.getAllByRole('button', { name: /حذف فاز/i })
     expect(deleteBtns.length).toBeGreaterThan(0)
     fireEvent.click(deleteBtns[0])
 
     const confirmDialog = await screen.findByRole('dialog')
-    expect(within(confirmDialog).getByText(/delete this chapter and its items\?/i)).toBeTruthy()
+    expect(within(confirmDialog).getByText(/این فصل و آیتم‌های آن حذف شود/)).toBeTruthy()
 
     // Close via modal X (covers confirm modal onClose handler)
-    fireEvent.click(within(confirmDialog).getByRole('button', { name: /^close$/i }))
+    fireEvent.click(within(confirmDialog).getByRole('button', { name: /^بستن$/i }))
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
 
     // Open again and cancel via cancel button for branch coverage
     fireEvent.click(deleteBtns[0])
     const confirmDialog2 = await screen.findByRole('dialog')
-    fireEvent.click(within(confirmDialog2).getByRole('button', { name: /cancel/i }))
+    fireEvent.click(within(confirmDialog2).getByRole('button', { name: /انصراف/i }))
 
     await waitFor(() => {
       expect(orgApi.deleteChapterApi).not.toHaveBeenCalled()
@@ -432,15 +432,15 @@ describe('CourseBuilder Advanced Interactions', () => {
     renderComponent()
     await waitFor(() => screen.getByText('Phase One'))
 
-    const deleteBtns = screen.getAllByRole('button', { name: /delete phase/i })
+    const deleteBtns = screen.getAllByRole('button', { name: /حذف فاز/i })
     fireEvent.click(deleteBtns[0])
 
     const confirmDialog = await screen.findByRole('dialog')
-    fireEvent.click(within(confirmDialog).getByRole('button', { name: /^ok$/i }))
+    fireEvent.click(within(confirmDialog).getByRole('button', { name: /^تأیید$/i }))
 
     await waitFor(() => {
       expect(orgApi.deleteChapterApi).toHaveBeenCalledWith('org-123', 'course-456', 'mod-1', 1)
-      expect(showToast).toHaveBeenCalledWith('Chapter deleted.', 'success')
+      expect(showToast).toHaveBeenCalledWith('فصل حذف شد.', 'success')
     })
   })
 
@@ -450,11 +450,11 @@ describe('CourseBuilder Advanced Interactions', () => {
     renderComponent()
     await waitFor(() => screen.getByText('Phase One'))
 
-    const deleteBtns = screen.getAllByRole('button', { name: /delete phase/i })
+    const deleteBtns = screen.getAllByRole('button', { name: /حذف فاز/i })
     fireEvent.click(deleteBtns[0])
 
     const confirmDialog = await screen.findByRole('dialog')
-    fireEvent.click(within(confirmDialog).getByRole('button', { name: /^ok$/i }))
+    fireEvent.click(within(confirmDialog).getByRole('button', { name: /^تأیید$/i }))
 
     await waitFor(() => {
       expect(orgApi.deleteChapterApi).toHaveBeenCalled()

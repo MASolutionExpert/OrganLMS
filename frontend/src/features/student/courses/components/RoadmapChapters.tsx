@@ -61,7 +61,7 @@ function ChapterCard({
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left bg-slate-50/60 hover:bg-slate-50 cursor-pointer"
+        className="w-full flex items-center justify-between gap-3 px-4 py-3 text-start bg-slate-50/60 hover:bg-slate-50 cursor-pointer"
       >
         <div className="min-w-0">
           <span className="text-[11px] font-semibold text-brand-teal uppercase tracking-widest">
@@ -74,7 +74,7 @@ function ChapterCard({
         </div>
         <div className="flex items-center gap-2 shrink-0">
           {allDone ? (
-            <CheckCircle2 className="h-4 w-4 text-emerald-500" aria-label="Chapter completed" />
+            <CheckCircle2 className="h-4 w-4 text-emerald-500" aria-label="فصل کامل شد" />
           ) : null}
           <span className="text-[11px] font-semibold text-slate-400">
             {done}/{completable.length} done
@@ -89,7 +89,7 @@ function ChapterCard({
           <CurriculumSection
             nodes={group.nodes}
             precedingNode={group.precedingNode}
-            emptyText="No items in this chapter yet."
+            emptyText="هنوز آیتمی در این فصل نیست."
             {...section}
           />
         </div>

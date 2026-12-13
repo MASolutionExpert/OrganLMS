@@ -87,15 +87,15 @@ export default function CourseDetail() {
   }>({
     open: false,
     message: "",
-    confirmText: "OK",
-    cancelText: "Cancel",
+    confirmText: "تأیید",
+    cancelText: "انصراف",
   });
   const confirmResolveRef = useRef<null | ((value: boolean) => void)>(null);
 
   const requestConfirm = (
     message: string,
-    confirmText = "OK",
-    cancelText = "Cancel",
+    confirmText = "تأیید",
+    cancelText = "انصراف",
   ) => {
     return new Promise<boolean>((resolve) => {
       confirmResolveRef.current = resolve;
@@ -116,7 +116,7 @@ export default function CourseDetail() {
       .then(setCourse)
       .catch((err) => {
         showToast(
-          err instanceof Error ? err.message : "Failed to load course.",
+          err instanceof Error ? err.message : "بارگذاری دوره ناموفق بود.",
           "error",
         );
       })
@@ -160,7 +160,7 @@ export default function CourseDetail() {
     if (!programModalState || !orgId || !courseId) return;
     const title = programForm.title.trim();
     if (!title) {
-      showToast("Phase title is required.", "warning");
+      showToast("عنوان فاز الزامی است.", "warning");
       return;
     }
     const mid = programModalState.moduleId;
@@ -172,10 +172,10 @@ export default function CourseDetail() {
       });
       await fetchNodes(mid);
       setProgramModalState(null);
-      showToast("Phase added.", "success");
+      showToast("فاز اضافه شد.", "success");
     } catch (err) {
       showToast(
-        err instanceof Error ? err.message : "Failed to add phase.",
+        err instanceof Error ? err.message : "افزودن فاز ناموفق بود.",
         "error",
       );
     } finally {
@@ -187,7 +187,7 @@ export default function CourseDetail() {
     if (!phaseEditModal || !orgId || !courseId) return;
     const title = phaseEditModal.title.trim();
     if (!title) {
-      showToast("Phase title is required.", "warning");
+      showToast("عنوان فاز الزامی است.", "warning");
       return;
     }
     setPhaseEditSaving(true);
@@ -203,11 +203,11 @@ export default function CourseDetail() {
         },
       );
       await fetchNodes(phaseEditModal.moduleId);
-      showToast("Phase updated.", "success");
+      showToast("فاز به‌روزرسانی شد.", "success");
       setPhaseEditModal(null);
     } catch (err) {
       showToast(
-        err instanceof Error ? err.message : "Failed to update phase.",
+        err instanceof Error ? err.message : "به‌روزرسانی فاز ناموفق بود.",
         "error",
       );
     } finally {
@@ -216,15 +216,15 @@ export default function CourseDetail() {
   };
 
   const handlePhaseDelete = async (moduleId: string, chapterId: number) => {
-    if (!(await requestConfirm("Delete this phase and all its items?"))) return;
+    if (!(await requestConfirm("این فاز و همه آیتم‌هایش حذف شود؟"))) return;
     if (!orgId || !courseId) return;
     try {
       await deleteChapterApi(orgId, courseId, moduleId, chapterId);
       await fetchNodes(moduleId);
-      showToast("Phase deleted.", "success");
+      showToast("فاز حذف شد.", "success");
     } catch (err) {
       showToast(
-        err instanceof Error ? err.message : "Failed to delete phase.",
+        err instanceof Error ? err.message : "حذف فاز ناموفق بود.",
         "error",
       );
     }
@@ -233,14 +233,14 @@ export default function CourseDetail() {
   if (loading) {
     return (
       <div className="p-8 text-center text-slate-500">
-        Loading course curriculum...
+        در حال بارگذاری سرفصل دوره...
       </div>
     );
   }
 
   if (!course) {
     return (
-      <div className="p-8 text-center text-slate-500">Course not found.</div>
+      <div className="p-8 text-center text-slate-500">دوره یافت نشد.</div>
     );
   }
 
@@ -248,7 +248,7 @@ export default function CourseDetail() {
     return (
       <div className="w-full max-w-xl mx-auto mt-20 text-center animate-fade-in">
         <BackButton
-          label="Back to Courses"
+          label="بازگشت به دوره‌ها"
           onClick={() => navigate("/trainer/courses")}
         />
         <div className="mt-10 p-8 bg-slate-50 rounded-2xl border border-slate-200">
@@ -267,7 +267,7 @@ export default function CourseDetail() {
             </svg>
           </div>
           <h2 className="text-lg font-bold text-slate-800 mb-2">
-            Course Archived
+            دوره بایگانی شد
           </h2>
           <p className="text-sm text-slate-500">
             This course has been archived and is no longer accessible. Contact
@@ -282,7 +282,7 @@ export default function CourseDetail() {
     <div className="w-full max-w-6xl mx-auto animate-fade-in space-y-6">
       {/* Header */}
       <BackButton
-        label="Back to Assigned Courses"
+        label="بازگشت به دوره‌های تخصیص‌یافته"
         onClick={() => navigate("/trainer/courses")}
       />
 
@@ -290,14 +290,14 @@ export default function CourseDetail() {
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-3 mb-2">
             <span className="px-2.5 py-1 rounded-lg bg-brand-teal/10 text-brand-teal text-xs font-bold uppercase tracking-wider">
-              {course.status || "Draft"}
+              {course.status || "پیش‌نویس"}
             </span>
           </div>
           <h1 className="text-xl font-extrabold text-slate-900 truncate">
             {course.title}
           </h1>
           <p className="text-slate-500 mt-2 line-clamp-2 max-w-2xl">
-            {course.description || "No description provided."}
+            {course.description || "توضیحی داده نشده است."}
           </p>
         </div>
       </div>
@@ -307,16 +307,16 @@ export default function CourseDetail() {
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-bold text-slate-800 flex items-center gap-2">
             <Layers className="h-5 w-5 text-brand-teal" />
-            Curriculum Builder
+            سازنده سرفصل
           </h2>
         </div>
 
         {apiModules.length === 0 ? (
-          <PageCard title="No Modules">
+          <PageCard title="بدون ماژول">
             <div className="py-12 text-center">
               <Layers className="h-12 w-12 text-slate-200 mx-auto mb-4" />
               <p className="text-slate-500 font-medium">
-                No modules found. Start by adding a module above.
+                ماژولی یافت نشد. با افزودن ماژول در بالا شروع کنید.
               </p>
             </div>
           </PageCard>
@@ -346,7 +346,7 @@ export default function CourseDetail() {
             return (
               <div
                 key={m.id}
-                className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden border-l-4 border-l-brand-teal"
+                className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden border-s-4 border-s-brand-teal"
               >
                 <div className="p-5 flex items-center justify-between bg-slate-50/50">
                   <div className="flex items-center gap-4">
@@ -358,7 +358,7 @@ export default function CourseDetail() {
                         {m.title}
                       </h3>
                       <p className="text-xs text-slate-500">
-                        {chapters.length} Phases
+                        {chapters.length} فاز
                       </p>
                     </div>
                   </div>
@@ -405,7 +405,7 @@ export default function CourseDetail() {
                                 })
                               }
                               className="p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:text-brand-teal hover:border-brand-teal/40 transition-colors"
-                              title="Edit phase"
+                              title="ویرایش فاز"
                             >
                               <Pencil className="h-3.5 w-3.5" />
                             </button>
@@ -415,7 +415,7 @@ export default function CourseDetail() {
                                 handlePhaseDelete(String(m.id), chapter.id)
                               }
                               className="p-1.5 rounded-lg border border-red-100 text-red-400 hover:text-red-600 hover:bg-red-50 transition-colors"
-                              title="Delete phase"
+                              title="حذف فاز"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -439,7 +439,7 @@ export default function CourseDetail() {
                       onClick={() => openAddPhase(String(m.id))}
                       className="w-full sm:w-auto px-5 py-2.5 rounded-2xl border-2 border-brand-teal/30 text-brand-teal font-bold hover:bg-brand-teal/5 transition-all text-sm cursor-pointer"
                     >
-                      + Add Phase
+                      + افزودن فاز
                     </button>
                   </div>
                 </div>
@@ -457,14 +457,14 @@ export default function CourseDetail() {
       >
         <form onSubmit={handleSaveProgram} className="space-y-4">
           <h2 className="text-xl font-bold text-slate-900 border-b pb-4 mb-4">
-            Add New Phase
+            افزودن فاز جدید
           </h2>
           <div>
             <label
               htmlFor="phase-title"
               className="block text-sm font-bold text-slate-700 mb-1"
             >
-              Phase Title
+              عنوان فاز
             </label>
             <input
               id="phase-title"
@@ -472,7 +472,7 @@ export default function CourseDetail() {
               onChange={(e) =>
                 setProgramForm((p) => ({ ...p, title: e.target.value }))
               }
-              placeholder="e.g. Introduction to React"
+              placeholder="مثلاً مقدمه‌ای بر React"
               className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none"
             />
           </div>
@@ -481,7 +481,7 @@ export default function CourseDetail() {
               htmlFor="phase-description"
               className="block text-sm font-bold text-slate-700 mb-1"
             >
-              Description (Optional)
+              توضیحات (اختیاری)
             </label>
             <textarea
               id="phase-description"
@@ -489,7 +489,7 @@ export default function CourseDetail() {
               onChange={(e) =>
                 setProgramForm((p) => ({ ...p, description: e.target.value }))
               }
-              placeholder="What will learners achieve in this phase?"
+              placeholder="فراگیران در این فاز به چه چیزی می‌رسند؟"
               rows={3}
               className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none resize-none"
             />
@@ -500,14 +500,14 @@ export default function CourseDetail() {
               onClick={() => setProgramModalState(null)}
               className="px-4 py-2 text-sm font-bold text-slate-500 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
             >
-              Cancel
+              انصراف
             </button>
             <button
               type="submit"
               disabled={programSaving}
               className="px-6 py-2 bg-brand-teal text-white rounded-xl text-sm font-bold shadow-lg shadow-brand-teal/20 cursor-pointer disabled:opacity-60"
             >
-              {programSaving ? "Adding…" : "Add Phase"}
+              {programSaving ? "در حال افزودن…" : "افزودن فاز"}
             </button>
           </div>
         </form>
@@ -517,7 +517,7 @@ export default function CourseDetail() {
       {phaseEditModal && (
         <Modal open onClose={() => setPhaseEditModal(null)} maxWidth="max-w-sm">
           <h2 className="text-base font-bold text-slate-800 mb-4">
-            Edit Phase
+            ویرایش فاز
           </h2>
           <div className="space-y-3">
             <div>
@@ -537,7 +537,7 @@ export default function CourseDetail() {
                   )
                 }
                 className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none text-sm"
-                placeholder="Phase title"
+                placeholder="عنوان فاز"
               />
             </div>
             <div>
@@ -545,7 +545,7 @@ export default function CourseDetail() {
                 htmlFor="phase-edit-description"
                 className="block text-sm font-medium text-slate-700 mb-1"
               >
-                Description
+                توضیحات
               </label>
               <textarea
                 id="phase-edit-description"
@@ -557,7 +557,7 @@ export default function CourseDetail() {
                 }
                 rows={3}
                 className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none text-sm resize-none"
-                placeholder="Optional description"
+                placeholder="توضیح اختیاری"
               />
             </div>
             <div className="flex gap-2 pt-1">
@@ -566,7 +566,7 @@ export default function CourseDetail() {
                 onClick={() => setPhaseEditModal(null)}
                 className="flex-1 px-4 py-2 rounded-lg border border-slate-200 text-slate-600 text-sm font-medium hover:bg-slate-50"
               >
-                Cancel
+                انصراف
               </button>
               <button
                 type="button"
@@ -574,7 +574,7 @@ export default function CourseDetail() {
                 disabled={phaseEditSaving}
                 className="flex-1 px-4 py-2 rounded-lg bg-brand-teal text-white text-sm font-semibold hover:opacity-90 disabled:opacity-60"
               >
-                {phaseEditSaving ? "Saving…" : "Save"}
+                {phaseEditSaving ? "در حال ذخیره…" : "ذخیره"}
               </button>
             </div>
           </div>
@@ -585,7 +585,7 @@ export default function CourseDetail() {
       <Modal open={confirmModal.open} onClose={() => handleConfirmClose(false)}>
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-slate-900 border-b pb-4 mb-4">
-            Confirm Action
+            تأیید عملیات
           </h2>
           <p className="text-slate-600">{confirmModal.message}</p>
           <div className="flex justify-end gap-3">
@@ -615,7 +615,7 @@ export default function CourseDetail() {
             maxWidth="max-w-md"
           >
             <h2 className="text-base font-bold text-slate-800 mb-4">
-              Edit item
+              ویرایش آیتم
             </h2>
             <form
               onSubmit={async (e) => {
@@ -623,7 +623,7 @@ export default function CourseDetail() {
                 if (!orgId || !courseId) return;
                 const title = nodeEditModal.title.trim();
                 if (!title) {
-                  showToast("Title is required.", "warning");
+                  showToast("عنوان الزامی است.", "warning");
                   return;
                 }
                 try {
@@ -657,13 +657,13 @@ export default function CourseDetail() {
                     },
                   );
                   await fetchNodes(nodeEditModal.moduleId);
-                  showToast("Item updated.", "success");
+                  showToast("آیتم به‌روزرسانی شد.", "success");
                   setNodeEditModal(null);
                 } catch (err) {
                   showToast(
                     err instanceof Error
                       ? err.message
-                      : "Failed to update item.",
+                      : "به‌روزرسانی آیتم ناموفق بود.",
                     "error",
                   );
                 }
@@ -675,7 +675,7 @@ export default function CourseDetail() {
                   htmlFor="node-title"
                   className="block text-sm font-medium text-slate-700 mb-1"
                 >
-                  Title
+                  عنوان
                 </label>
                 <input
                   id="node-title"
@@ -693,7 +693,7 @@ export default function CourseDetail() {
                   htmlFor="node-description"
                   className="block text-sm font-medium text-slate-700 mb-1"
                 >
-                  Description
+                  توضیحات
                 </label>
                 <textarea
                   id="node-description"
@@ -709,16 +709,16 @@ export default function CourseDetail() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-1">
                   <p className="block text-sm font-medium text-slate-700 mb-1">
-                    Type
+                    نوع
                   </p>
                   <Dropdown
                     label=""
                     value={nodeEditModal.contentType}
                     options={[
-                      { value: "link", label: "Link" },
-                      { value: "video", label: "Video" },
+                      { value: "link", label: "لینک" },
+                      { value: "video", label: "ویدیو" },
                       { value: "pdf", label: "PDF" },
-                      { value: "document", label: "Document" },
+                      { value: "document", label: "سند" },
                     ]}
                     onChange={(v) =>
                       setNodeEditModal((p) =>
@@ -732,7 +732,7 @@ export default function CourseDetail() {
                     htmlFor="node-content-url"
                     className="block text-sm font-medium text-slate-700 mb-1"
                   >
-                    {nodeEditModal.contentType === "link" ? "URL" : "File URL"}
+                    {nodeEditModal.contentType === "link" ? "URL" : "آدرس فایل"}
                   </label>
                   <input
                     id="node-content-url"
@@ -751,7 +751,7 @@ export default function CourseDetail() {
                   htmlFor="node-focus-areas"
                   className="block text-sm font-medium text-slate-700 mb-1"
                 >
-                  What should learners focus on?
+                  فراگیران روی چه مواردی تمرکز کنند؟
                 </label>
                 <textarea
                   id="node-focus-areas"
@@ -769,7 +769,7 @@ export default function CourseDetail() {
                   htmlFor="node-outline"
                   className="block text-sm font-medium text-slate-700 mb-1"
                 >
-                  Quick outline (optional)
+                  نمای کلی سریع (اختیاری)
                 </label>
                 <input
                   id="node-outline"
@@ -780,7 +780,7 @@ export default function CourseDetail() {
                     )
                   }
                   className="w-full px-4 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none text-sm"
-                  placeholder="Example: What is Python? · Overview · Troubleshooting"
+                  placeholder="مثال: پایتون چیست؟ · مرور کلی · عیب‌یابی"
                 />
               </div>
               <div className="flex gap-3 pt-2">
@@ -789,13 +789,13 @@ export default function CourseDetail() {
                   onClick={() => setNodeEditModal(null)}
                   className="flex-1 px-4 py-2 rounded-xl border border-slate-200 text-slate-700 font-medium hover:bg-slate-50"
                 >
-                  Cancel
+                  انصراف
                 </button>
                 <button
                   type="submit"
                   className="flex-1 px-4 py-2 rounded-xl bg-brand-teal text-white font-semibold hover:shadow-lg"
                 >
-                  Save
+                  ذخیره
                 </button>
               </div>
             </form>
@@ -805,21 +805,21 @@ export default function CourseDetail() {
       {/* ── Edit Task Modal ── */}
       {nodeEditModal?.nodeType === "task" && (
         <Modal open onClose={() => setNodeEditModal(null)} maxWidth="max-w-md">
-          <h2 className="text-base font-bold text-slate-800 mb-4">Edit Task</h2>
+          <h2 className="text-base font-bold text-slate-800 mb-4">ویرایش تکلیف</h2>
           <form
             onSubmit={async (e) => {
               e.preventDefault();
               if (!orgId || !courseId) return;
               const taskTitle = nodeEditModal.taskTitle.trim();
               if (!taskTitle) {
-                showToast("Title is required.", "warning");
+                showToast("عنوان الزامی است.", "warning");
                 return;
               }
               const formats = SUBMISSION_FORMATS.filter(
                 (f) => nodeEditModal[TASK_FORMAT_FIELDS[f.id]],
               );
               if (formats.length === 0) {
-                showToast("Select at least one submission format.", "warning");
+                showToast("حداقل یک قالب ارسال انتخاب کنید.", "warning");
                 return;
               }
               try {
@@ -840,11 +840,11 @@ export default function CourseDetail() {
                   },
                 );
                 await fetchNodes(nodeEditModal.moduleId);
-                showToast("Task updated.", "success");
+                showToast("تکلیف به‌روزرسانی شد.", "success");
                 setNodeEditModal(null);
               } catch (err) {
                 showToast(
-                  err instanceof Error ? err.message : "Failed to update task.",
+                  err instanceof Error ? err.message : "به‌روزرسانی تکلیف ناموفق بود.",
                   "error",
                 );
               }
@@ -856,7 +856,7 @@ export default function CourseDetail() {
                 htmlFor="task-edit-title"
                 className="block text-sm font-medium text-slate-700 mb-1"
               >
-                Title
+                عنوان
               </label>
               <input
                 id="task-edit-title"
@@ -871,7 +871,7 @@ export default function CourseDetail() {
             </div>
             <div>
               <p className="block text-sm font-medium text-slate-700 mb-2">
-                Submission formats
+                قالب‌های ارسال
               </p>
               <div className="grid grid-cols-2 gap-2">
                 {SUBMISSION_FORMATS.map((f) => {
@@ -904,13 +904,13 @@ export default function CourseDetail() {
                 onClick={() => setNodeEditModal(null)}
                 className="flex-1 px-4 py-2 rounded-xl border border-slate-200 text-slate-700 font-medium hover:bg-slate-50"
               >
-                Cancel
+                انصراف
               </button>
               <button
                 type="submit"
                 className="flex-1 px-4 py-2 rounded-xl bg-brand-teal text-white font-semibold hover:shadow-lg"
               >
-                Save
+                ذخیره
               </button>
             </div>
           </form>
@@ -925,28 +925,28 @@ export default function CourseDetail() {
               type="button"
               className="absolute inset-0 bg-slate-900/40 backdrop-blur-[1px]"
               onClick={() => setNodeEditModal(null)}
-              aria-label="Close quiz drawer"
+              aria-label="بستن پنجره کوییز"
             />
             <dialog
               open
-              className="absolute right-0 top-0 h-full w-full sm:w-[560px] bg-white shadow-2xl border-l border-slate-200 m-0 p-0 max-w-none flex flex-col"
+              className="absolute end-0 top-0 h-full w-full sm:w-[560px] bg-white shadow-2xl border-s border-slate-200 m-0 p-0 max-w-none flex flex-col"
               aria-modal="true"
             >
               <div className="h-full flex flex-col">
                 <div className="px-6 py-5 border-b border-slate-100 flex items-start justify-between gap-4">
                   <div>
                     <h2 className="text-base font-bold text-slate-800">
-                      Edit Quiz
+                      ویرایش کوییز
                     </h2>
                     <p className="text-xs text-slate-500 mt-1">
-                      Edit questions and options for this MCQ quiz.
+                      سؤال‌ها و گزینه‌های این کوییز چهارگزینه‌ای را ویرایش کنید.
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setNodeEditModal(null)}
                     className="p-2 rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-50"
-                    aria-label="Close"
+                    aria-label="بستن"
                   >
                     <X className="h-5 w-5" />
                   </button>
@@ -957,7 +957,7 @@ export default function CourseDetail() {
                       htmlFor="quiz-edit-name"
                       className="block text-sm font-medium text-slate-700 mb-1"
                     >
-                      Quiz name
+                      نام کوییز
                     </label>
                     <input
                       id="quiz-edit-name"
@@ -968,7 +968,7 @@ export default function CourseDetail() {
                         )
                       }
                       className="w-full px-4 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none"
-                      placeholder="e.g. Python Basics Quiz"
+                      placeholder="مثلاً کوییز مبانی پایتون"
                     />
                   </div>
                   <div className="space-y-4">
@@ -992,7 +992,7 @@ export default function CourseDetail() {
                                 className="text-brand-teal focus:ring-brand-teal rounded"
                               />
                               <span className="text-xs text-slate-500 font-medium">
-                                Multiple correct
+                                چند گزینه صحیح
                               </span>
                             </label>
                             <button
@@ -1002,7 +1002,7 @@ export default function CourseDetail() {
                               }
                               className="text-xs text-red-500 hover:text-red-700 font-medium"
                             >
-                              Remove
+                              حذف
                             </button>
                           </div>
                         </div>
@@ -1011,14 +1011,14 @@ export default function CourseDetail() {
                           onChange={(e) =>
                             setNodeEditModal(setQuestionText(qi, e.target.value))
                           }
-                          placeholder="Question text"
+                          placeholder="متن سؤال"
                           className="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none bg-white"
                         />
                         <div className="space-y-2">
                           <p className="text-[11px] text-slate-400">
                             {q.multiSelect
-                              ? "Check all correct answers"
-                              : "Select the correct answer"}
+                              ? "علامت‌گذاری همه پاسخ‌های درست"
+                              : "پاسخ درست را انتخاب کنید"}
                           </p>
                           {q.options.map((opt, oi) => (
                             <div
@@ -1033,7 +1033,7 @@ export default function CourseDetail() {
                                   setNodeEditModal(toggleCorrectOption(qi, opt.id))
                                 }
                                 className="text-brand-teal focus:ring-brand-teal"
-                                title="Mark as correct"
+                                title="علامت‌گذاری به‌عنوان درست"
                               />
                               <input
                                 value={opt.text}
@@ -1063,7 +1063,7 @@ export default function CourseDetail() {
                             onClick={() => setNodeEditModal(addOption(qi))}
                             className="text-xs text-brand-teal hover:underline font-medium mt-1"
                           >
-                            + Add option
+                            + افزودن گزینه
                           </button>
                         </div>
                       </div>
@@ -1073,7 +1073,7 @@ export default function CourseDetail() {
                       onClick={() => setNodeEditModal(addQuestion)}
                       className="w-full py-2 rounded-xl border border-dashed border-brand-teal/40 text-brand-teal text-xs font-semibold hover:bg-brand-teal/5"
                     >
-                      + Add question
+                      + افزودن سؤال
                     </button>
                   </div>
                 </div>
@@ -1083,7 +1083,7 @@ export default function CourseDetail() {
                     onClick={() => setNodeEditModal(null)}
                     className="flex-1 px-4 py-2 rounded-xl border border-slate-200 text-slate-700 font-medium hover:bg-slate-50"
                   >
-                    Cancel
+                    انصراف
                   </button>
                   <button
                     type="button"
@@ -1091,11 +1091,11 @@ export default function CourseDetail() {
                       if (!orgId || !courseId) return;
                       const quizName = nodeEditModal.quizName.trim();
                       if (!quizName) {
-                        showToast("Quiz name is required.", "warning");
+                        showToast("نام کوییز الزامی است.", "warning");
                         return;
                       }
                       if (nodeEditModal.quizQuestions.length === 0) {
-                        showToast("Add at least one question.", "warning");
+                        showToast("حداقل یک سؤال اضافه کنید.", "warning");
                         return;
                       }
                       const invalidQIdx = nodeEditModal.quizQuestions.findIndex(
@@ -1140,20 +1140,20 @@ export default function CourseDetail() {
                           },
                         );
                         await fetchNodes(nodeEditModal.moduleId);
-                        showToast("Quiz updated.", "success");
+                        showToast("کوییز به‌روزرسانی شد.", "success");
                         setNodeEditModal(null);
                       } catch (err) {
                         showToast(
                           err instanceof Error
                             ? err.message
-                            : "Failed to update quiz.",
+                            : "به‌روزرسانی کوییز ناموفق بود.",
                           "error",
                         );
                       }
                     }}
                     className="flex-1 px-4 py-2 rounded-xl bg-brand-teal text-white font-semibold hover:shadow-lg"
                   >
-                    Save Quiz
+                    ذخیره کوییز
                   </button>
                 </div>
               </div>
@@ -1250,10 +1250,10 @@ function addQuestion(p: EditState): EditState {
 }
 
 const SUBMISSION_FORMATS: { id: SubmissionFormat; label: string }[] = [
-  { id: "link", label: "Link" },
-  { id: "paragraph", label: "Paragraph" },
+  { id: "link", label: "لینک" },
+  { id: "paragraph", label: "پاراگراف" },
   { id: "pdf", label: "PDF" },
-  { id: "screenshot", label: "Screenshot" },
-  { id: "codeblock", label: "Code Block" },
-  { id: "file", label: "File" },
+  { id: "screenshot", label: "نمای صفحه" },
+  { id: "codeblock", label: "بلوک کد" },
+  { id: "file", label: "فایل" },
 ];

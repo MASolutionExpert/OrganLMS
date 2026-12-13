@@ -14,8 +14,8 @@ export default function FileDropZone({
   file,
   onFileChange,
   accept = '.csv,.xlsx,.xls',
-  idleTitle = 'Click to upload CSV, XLSX or XLS',
-  idleHint = 'Supports CSV, Excel files',
+  idleTitle = 'برای بارگذاری CSV، XLSX یا XLS کلیک کنید',
+  idleHint = 'پشتیبانی از فایل‌های CSV و Excel',
 }: Readonly<{
   file: File | null
   onFileChange: (file: File | null) => void
@@ -56,7 +56,7 @@ export default function FileDropZone({
       {file ? (
         <>
           <p className="text-sm font-semibold text-slate-800">{file.name}</p>
-          <p className="text-xs text-slate-400">Click to choose another file</p>
+          <p className="text-xs text-slate-400">برای انتخاب فایل دیگر کلیک کنید</p>
         </>
       ) : (
         <>

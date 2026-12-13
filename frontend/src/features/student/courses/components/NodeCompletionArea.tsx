@@ -10,7 +10,7 @@ import QuizSection from "./QuizSection";
 
 /**
  * Renders the interactive part of an open node — coding exercise, task
- * submission, quiz, resource link, and/or the "mark as completed" control —
+ * submission, quiz, resource link, and/or the "علامت‌گذاری به‌عنوان کامل‌شده" control —
  * based on the node's resolved meta.
  */
 export default function NodeCompletionArea({
@@ -50,7 +50,7 @@ export default function NodeCompletionArea({
 
   const hasSubmission = meta.taskSubmission != null || submissions.length > 0;
   const taskNotSubmitted = meta.isTask && !hasSubmission;
-  const markLabel = isCompleting ? "MARKING..." : "MARK AS COMPLETED";
+  const markLabel = isCompleting ? "MARKING..." : "علامت‌گذاری به‌عنوان کامل‌شده";
 
   return (
     <div
@@ -107,7 +107,7 @@ export default function NodeCompletionArea({
             </button>
             {taskNotSubmitted && (
               <p className="text-[11px] text-amber-600 font-medium mt-1">
-                Submit your task first to mark as complete.
+                برای علامت‌زدن به‌عنوان کامل، ابتدا تکلیف را ارسال کنید.
               </p>
             )}
           </div>

@@ -45,9 +45,9 @@ function renderPage() {
 
 function fields() {
   return {
-    current: screen.getByLabelText('Current password') as HTMLInputElement,
-    next: screen.getByLabelText('New password') as HTMLInputElement,
-    confirm: screen.getByLabelText('Confirm password') as HTMLInputElement,
+    current: screen.getByLabelText('رمز عبور فعلی') as HTMLInputElement,
+    next: screen.getByLabelText('رمز عبور جدید') as HTMLInputElement,
+    confirm: screen.getByLabelText('تأیید رمز عبور') as HTMLInputElement,
   }
 }
 
@@ -62,7 +62,7 @@ function fillAndSubmit(container: HTMLElement, current: string, next: string, co
 describe('ChangePassword', () => {
   it('shows Change Password heading', () => {
     const { container } = renderPage()
-    expect(container.textContent).toContain('Change Password')
+    expect(container.textContent).toContain('تغییر رمز عبور')
   })
 
   it('renders current, new and confirm password inputs as password fields', () => {
@@ -75,16 +75,16 @@ describe('ChangePassword', () => {
 
   it('toggles visibility of a password field', () => {
     renderPage()
-    fireEvent.click(screen.getByRole('button', { name: 'Show new password' }))
+    fireEvent.click(screen.getByRole('button', { name: 'نمایش رمز عبور جدید' }))
     expect(fields().next.type).toBe('text')
-    fireEvent.click(screen.getByRole('button', { name: 'Hide new password' }))
+    fireEvent.click(screen.getByRole('button', { name: 'پنهان کردن رمز عبور جدید' }))
     expect(fields().next.type).toBe('password')
   })
 
   it('warns when any field is empty', () => {
     const { container } = renderPage()
     fillAndSubmit(container, 'oldpass123', '', '')
-    expect(vi.mocked(showToast)).toHaveBeenCalledWith('Please fill in all password fields.', 'warning')
+    expect(vi.mocked(showToast)).toHaveBeenCalledWith('همه فیلدهای رمز عبور را پر کنید.', 'warning')
     expect(changePasswordApi).not.toHaveBeenCalled()
   })
 
@@ -98,14 +98,14 @@ describe('ChangePassword', () => {
   it('warns when new and confirm passwords do not match', () => {
     const { container } = renderPage()
     fillAndSubmit(container, 'oldpass123', 'newpass123', 'newpass124')
-    expect(vi.mocked(showToast)).toHaveBeenCalledWith('New password and confirm password do not match.', 'warning')
+    expect(vi.mocked(showToast)).toHaveBeenCalledWith('رمز جدید و تأیید آن یکسان نیستند.', 'warning')
     expect(changePasswordApi).not.toHaveBeenCalled()
   })
 
   it('warns when the new password equals the current password', () => {
     const { container } = renderPage()
     fillAndSubmit(container, 'samepass123', 'samepass123', 'samepass123')
-    expect(vi.mocked(showToast)).toHaveBeenCalledWith('New password cannot be the same as current password.', 'warning')
+    expect(vi.mocked(showToast)).toHaveBeenCalledWith('رمز جدید نمی‌تواند با رمز فعلی یکسان باشد.', 'warning')
     expect(changePasswordApi).not.toHaveBeenCalled()
   })
 
@@ -113,7 +113,7 @@ describe('ChangePassword', () => {
     const { container } = renderPage()
     fillAndSubmit(container, 'oldpass123', 'newpass123', 'newpass123')
     await waitFor(() =>
-      expect(vi.mocked(showToast)).toHaveBeenCalledWith('Password changed successfully.', 'success'),
+      expect(vi.mocked(showToast)).toHaveBeenCalledWith('رمز عبور با موفقیت تغییر کرد.', 'success'),
     )
     expect(changePasswordApi).toHaveBeenCalledWith({
       current_password: 'oldpass123',
@@ -141,13 +141,13 @@ describe('ChangePassword', () => {
     const { container } = renderPage()
     fillAndSubmit(container, 'oldpass123', 'newpass123', 'newpass123')
     await waitFor(() =>
-      expect(vi.mocked(showToast)).toHaveBeenCalledWith('Failed to change password. Please try again.', 'error'),
+      expect(vi.mocked(showToast)).toHaveBeenCalledWith('تغییر رمز عبور ناموفق بود. دوباره تلاش کنید.', 'error'),
     )
   })
 
   it('navigates back when Back is clicked', () => {
     renderPage()
-    fireEvent.click(screen.getByRole('button', { name: /back/i }))
+    fireEvent.click(screen.getByRole('button', { name: /بازگشت/ }))
     expect(mockNavigate).toHaveBeenCalledWith(-1)
   })
 })

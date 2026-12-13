@@ -44,12 +44,12 @@ describe('CreateEditModuleModal', () => {
         onSubmit={onSubmit}
       />,
     )
-    expect(screen.queryByRole('heading', { name: 'Create Module' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'ایجاد ماژول' })).toBeNull()
   })
 
   it('renders the Create Module heading when no editingSection', () => {
     renderModal()
-    expect(screen.getByRole('heading', { name: 'Create Module' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'ایجاد ماژول' })).toBeTruthy()
   })
 
   it('renders the Edit Module heading when editingSection is provided', async () => {
@@ -66,7 +66,7 @@ describe('CreateEditModuleModal', () => {
     renderModal({ editingSection: section })
     // queueMicrotask is used, so wait for it
     await waitFor(() => {
-      expect(screen.getByText('Edit Module')).toBeTruthy()
+      expect(screen.getByText('ویرایش ماژول')).toBeTruthy()
     })
   })
 
@@ -83,19 +83,19 @@ describe('CreateEditModuleModal', () => {
     }
     renderModal({ editingSection: section })
     await waitFor(() => {
-      const titleInput = screen.getByPlaceholderText('e.g. Introduction to JavaScript') as HTMLInputElement
+      const titleInput = screen.getByPlaceholderText('مثلاً مقدمه‌ای بر JavaScript') as HTMLInputElement
       expect(titleInput.value).toBe('Existing Module')
     })
-    const descInput = screen.getByPlaceholderText('Describe the module content...') as HTMLTextAreaElement
+    const descInput = screen.getByPlaceholderText('محتوای ماژول را توضیح دهید...') as HTMLTextAreaElement
     expect(descInput.value).toBe('Some description')
-    const durationInput = screen.getByPlaceholderText('e.g. 30') as HTMLInputElement
+    const durationInput = screen.getByPlaceholderText('مثلاً 30') as HTMLInputElement
     expect(durationInput.value).toBe('45')
   })
 
   it('resets fields when opening without editingSection', async () => {
     renderModal({ nextOrder: 5 })
     await waitFor(() => {
-      const titleInput = screen.getByPlaceholderText('e.g. Introduction to JavaScript') as HTMLInputElement
+      const titleInput = screen.getByPlaceholderText('مثلاً مقدمه‌ای بر JavaScript') as HTMLInputElement
       expect(titleInput.value).toBe('')
     })
   })
@@ -103,20 +103,20 @@ describe('CreateEditModuleModal', () => {
   it('calls onSubmit with correct payload when form is filled and submitted', async () => {
     renderModal({ nextOrder: 2 })
     await waitFor(() => {
-      expect(screen.getByPlaceholderText('e.g. Introduction to JavaScript')).toBeTruthy()
+      expect(screen.getByPlaceholderText('مثلاً مقدمه‌ای بر JavaScript')).toBeTruthy()
     })
 
-    fireEvent.change(screen.getByPlaceholderText('e.g. Introduction to JavaScript'), {
+    fireEvent.change(screen.getByPlaceholderText('مثلاً مقدمه‌ای بر JavaScript'), {
       target: { value: 'My New Module' },
     })
-    fireEvent.change(screen.getByPlaceholderText('Describe the module content...'), {
+    fireEvent.change(screen.getByPlaceholderText('محتوای ماژول را توضیح دهید...'), {
       target: { value: 'A description' },
     })
-    fireEvent.change(screen.getByPlaceholderText('e.g. 30'), {
+    fireEvent.change(screen.getByPlaceholderText('مثلاً 30'), {
       target: { value: '60' },
     })
 
-    fireEvent.click(screen.getByRole('button', { name: 'Create Module' }))
+    fireEvent.click(screen.getByRole('button', { name: 'ایجاد ماژول' }))
 
     expect(onSubmit).toHaveBeenCalledWith({
       title: 'My New Module',
@@ -132,11 +132,11 @@ describe('CreateEditModuleModal', () => {
   it('does not submit when title is empty', async () => {
     renderModal()
     await waitFor(() => {
-      expect(screen.getByPlaceholderText('e.g. Introduction to JavaScript')).toBeTruthy()
+      expect(screen.getByPlaceholderText('مثلاً مقدمه‌ای بر JavaScript')).toBeTruthy()
     })
 
     // Leave title empty, click submit
-    fireEvent.click(screen.getByRole('button', { name: 'Create Module' }))
+    fireEvent.click(screen.getByRole('button', { name: 'ایجاد ماژول' }))
     expect(onSubmit).not.toHaveBeenCalled()
     expect(onClose).not.toHaveBeenCalled()
   })
@@ -144,29 +144,29 @@ describe('CreateEditModuleModal', () => {
   it('does not submit when title is only whitespace', async () => {
     renderModal()
     await waitFor(() => {
-      expect(screen.getByPlaceholderText('e.g. Introduction to JavaScript')).toBeTruthy()
+      expect(screen.getByPlaceholderText('مثلاً مقدمه‌ای بر JavaScript')).toBeTruthy()
     })
 
-    fireEvent.change(screen.getByPlaceholderText('e.g. Introduction to JavaScript'), {
+    fireEvent.change(screen.getByPlaceholderText('مثلاً مقدمه‌ای بر JavaScript'), {
       target: { value: '   ' },
     })
-    fireEvent.click(screen.getByRole('button', { name: 'Create Module' }))
+    fireEvent.click(screen.getByRole('button', { name: 'ایجاد ماژول' }))
     expect(onSubmit).not.toHaveBeenCalled()
   })
 
   it('calls onClose when Cancel button is clicked', () => {
     renderModal()
-    fireEvent.click(screen.getByText('Cancel'))
+    fireEvent.click(screen.getByText('انصراف'))
     expect(onClose).toHaveBeenCalled()
   })
 
   it('renders status radio buttons defaulting to draft', async () => {
     renderModal()
     await waitFor(() => {
-      expect(screen.getByPlaceholderText('e.g. Introduction to JavaScript')).toBeTruthy()
+      expect(screen.getByPlaceholderText('مثلاً مقدمه‌ای بر JavaScript')).toBeTruthy()
     })
-    const draftRadio = screen.getByLabelText('Draft') as HTMLInputElement
-    const publishedRadio = screen.getByLabelText('Published') as HTMLInputElement
+    const draftRadio = screen.getByLabelText('پیش‌نویس') as HTMLInputElement
+    const publishedRadio = screen.getByLabelText('منتشرشده') as HTMLInputElement
     expect(draftRadio.checked).toBe(true)
     expect(publishedRadio.checked).toBe(false)
   })
@@ -174,9 +174,9 @@ describe('CreateEditModuleModal', () => {
   it('can switch status to published', async () => {
     renderModal()
     await waitFor(() => {
-      expect(screen.getByPlaceholderText('e.g. Introduction to JavaScript')).toBeTruthy()
+      expect(screen.getByPlaceholderText('مثلاً مقدمه‌ای بر JavaScript')).toBeTruthy()
     })
-    const publishedRadio = screen.getByLabelText('Published') as HTMLInputElement
+    const publishedRadio = screen.getByLabelText('منتشرشده') as HTMLInputElement
     fireEvent.click(publishedRadio)
     expect(publishedRadio.checked).toBe(true)
   })
@@ -184,14 +184,14 @@ describe('CreateEditModuleModal', () => {
   it('submits with published status when switched', async () => {
     renderModal({ nextOrder: 1 })
     await waitFor(() => {
-      expect(screen.getByPlaceholderText('e.g. Introduction to JavaScript')).toBeTruthy()
+      expect(screen.getByPlaceholderText('مثلاً مقدمه‌ای بر JavaScript')).toBeTruthy()
     })
 
-    fireEvent.change(screen.getByPlaceholderText('e.g. Introduction to JavaScript'), {
+    fireEvent.change(screen.getByPlaceholderText('مثلاً مقدمه‌ای بر JavaScript'), {
       target: { value: 'Test' },
     })
-    fireEvent.click(screen.getByLabelText('Published'))
-    fireEvent.click(screen.getByRole('button', { name: 'Create Module' }))
+    fireEvent.click(screen.getByLabelText('منتشرشده'))
+    fireEvent.click(screen.getByRole('button', { name: 'ایجاد ماژول' }))
 
     expect(onSubmit).toHaveBeenCalledWith(
       expect.objectContaining({ status: 'published' }),
@@ -200,18 +200,18 @@ describe('CreateEditModuleModal', () => {
 
   it('renders description label text', () => {
     renderModal()
-    expect(screen.getByText('Description (rich text)')).toBeTruthy()
+    expect(screen.getByText('توضیحات (متن غنی)')).toBeTruthy()
   })
 
   it('renders Content Type label', () => {
     renderModal()
-    expect(screen.getByText('Content Type')).toBeTruthy()
+    expect(screen.getByText('نوع محتوا')).toBeTruthy()
   })
 
   it('renders Duration and Order labels', () => {
     renderModal()
-    expect(screen.getByText('Duration (minutes)')).toBeTruthy()
-    expect(screen.getByText('Order Number')).toBeTruthy()
+    expect(screen.getByText('مدت (دقیقه)')).toBeTruthy()
+    expect(screen.getByText('شماره ترتیب')).toBeTruthy()
   })
 
   it('updates order field', async () => {
@@ -227,14 +227,14 @@ describe('CreateEditModuleModal', () => {
   it('submits with description trimmed and empty description as undefined', async () => {
     renderModal({ nextOrder: 1 })
     await waitFor(() => {
-      expect(screen.getByPlaceholderText('e.g. Introduction to JavaScript')).toBeTruthy()
+      expect(screen.getByPlaceholderText('مثلاً مقدمه‌ای بر JavaScript')).toBeTruthy()
     })
 
-    fireEvent.change(screen.getByPlaceholderText('e.g. Introduction to JavaScript'), {
+    fireEvent.change(screen.getByPlaceholderText('مثلاً مقدمه‌ای بر JavaScript'), {
       target: { value: 'Module X' },
     })
     // Leave description empty
-    fireEvent.click(screen.getByRole('button', { name: 'Create Module' }))
+    fireEvent.click(screen.getByRole('button', { name: 'ایجاد ماژول' }))
 
     expect(onSubmit).toHaveBeenCalledWith(
       expect.objectContaining({ description: undefined }),
@@ -250,10 +250,10 @@ describe('CreateEditModuleModal', () => {
     }
     renderModal({ editingSection: section })
     await waitFor(() => {
-      const titleInput = screen.getByPlaceholderText('e.g. Introduction to JavaScript') as HTMLInputElement
+      const titleInput = screen.getByPlaceholderText('مثلاً مقدمه‌ای بر JavaScript') as HTMLInputElement
       expect(titleInput.value).toBe('No Duration')
     })
-    const durationInput = screen.getByPlaceholderText('e.g. 30') as HTMLInputElement
+    const durationInput = screen.getByPlaceholderText('مثلاً 30') as HTMLInputElement
     expect(durationInput.value).toBe('')
   })
 
@@ -266,20 +266,20 @@ describe('CreateEditModuleModal', () => {
     }
     renderModal({ editingSection: section })
     await waitFor(() => {
-      expect(screen.getByText('Update Module')).toBeTruthy()
+      expect(screen.getByText('به‌روزرسانی ماژول')).toBeTruthy()
     })
   })
 
   it('submits with no duration when field is empty', async () => {
     renderModal({ nextOrder: 1 })
     await waitFor(() => {
-      expect(screen.getByPlaceholderText('e.g. Introduction to JavaScript')).toBeTruthy()
+      expect(screen.getByPlaceholderText('مثلاً مقدمه‌ای بر JavaScript')).toBeTruthy()
     })
 
-    fireEvent.change(screen.getByPlaceholderText('e.g. Introduction to JavaScript'), {
+    fireEvent.change(screen.getByPlaceholderText('مثلاً مقدمه‌ای بر JavaScript'), {
       target: { value: 'No Duration Module' },
     })
-    fireEvent.click(screen.getByRole('button', { name: 'Create Module' }))
+    fireEvent.click(screen.getByRole('button', { name: 'ایجاد ماژول' }))
 
     expect(onSubmit).toHaveBeenCalledWith(
       expect.objectContaining({ duration: undefined }),
@@ -289,7 +289,7 @@ describe('CreateEditModuleModal', () => {
   it('renders helper text about module fields', () => {
     renderModal()
     expect(
-      screen.getByText(/Module Title, Description, Content Type/),
+      screen.getByText(/عنوان ماژول، توضیحات، نوع محتوا/),
     ).toBeTruthy()
   })
 })

@@ -13,7 +13,7 @@ export default function ProjectList({ projects, onOpen }: ProjectListProps) {
   if (projects.length === 0) {
     return (
       <p className="text-slate-500 py-8 text-center">
-        No projects yet. Create your first project to get started.
+        پروژه‌ای نیست. برای شروع، نخستین پروژه خود را بسازید.
       </p>
     )
   }

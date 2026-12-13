@@ -30,8 +30,8 @@ describe('Instructor Students page', () => {
     vi.mocked(getStudents).mockReturnValue([])
     render(<Students />)
 
-    expect(screen.getByText(/No students yet/i)).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: /Add your first student/i }))
+    expect(screen.getByText(/هنوز فراگیری نیست/i)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /نخستین فراگیر را اضافه کنید/ }))
     expect(screen.getByRole('button', { name: /Add Now/i })).toBeTruthy()
   })
 
@@ -42,7 +42,7 @@ describe('Instructor Students page', () => {
     render(<Students />)
 
     expect(screen.getByText(/Alice A/i)).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: /Add Student/i }))
+    fireEvent.click(screen.getByRole('button', { name: /افزودن فراگیر/ }))
     current = [
       { id: 's1', firstName: 'Alice', lastName: 'A', email: 'a@test.com', employeeId: '' },
       { id: 's2', firstName: 'Bob', lastName: 'B', email: 'b@test.com', employeeId: 'E2' },

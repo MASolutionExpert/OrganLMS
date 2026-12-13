@@ -17,8 +17,8 @@ interface HeaderProps {
 }
 
 const ROLE_LABELS: Record<UserRole, string> = {
-  super_admin: 'Super Admin',
-  institute_admin: 'Organization Admin',
+  super_admin: 'مدیر ارشد',
+  institute_admin: 'مدیر سازمان',
   trainer: 'Trainer',
   student: 'Student',
 }
@@ -84,7 +84,7 @@ export default function Header({ title, onToggleSidebar }: Readonly<HeaderProps>
         {onToggleSidebar && (
           <button
             onClick={onToggleSidebar}
-            aria-label="Toggle menu"
+            aria-label="باز و بسته کردن منو"
             className="md:hidden p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors"
           >
             <Menu className="h-5 w-5" strokeWidth={2} />
@@ -102,7 +102,7 @@ export default function Header({ title, onToggleSidebar }: Readonly<HeaderProps>
           <div className="h-9 w-9 rounded-full bg-brand-teal flex items-center justify-center text-white text-sm font-semibold shadow-md shadow-brand-teal/20">
             {(user.name ?? user.email)[0].toUpperCase()}
           </div>
-          <div className="text-left hidden sm:block">
+          <div className="text-start hidden sm:block">
             <p className="text-sm font-medium text-slate-800">{toTitleCase(user.name ?? user.email)}</p>
             <p className="text-xs text-slate-500">{ROLE_LABELS[user.role]}</p>
           </div>
@@ -111,7 +111,7 @@ export default function Header({ title, onToggleSidebar }: Readonly<HeaderProps>
           createPortal(
             <div
               ref={dropdownRef}
-              className="fixed right-5 top-[58px] w-56 bg-white rounded-xl shadow-xl border border-slate-200/80 py-2 z-[9999] animate-slide-down"
+              className="fixed end-5 top-[58px] w-56 bg-white rounded-xl shadow-xl border border-slate-200/80 py-2 z-[9999] animate-slide-down"
             >
               <div className="px-4 py-2 border-b border-slate-100">
                 <p className="text-sm font-medium text-slate-800 truncate">{user.email}</p>
@@ -119,14 +119,14 @@ export default function Header({ title, onToggleSidebar }: Readonly<HeaderProps>
               {availableRoles.length > 0 && (
                 <div className="py-2 border-b border-slate-100">
                   <p className="px-4 text-xs text-slate-500 mb-2">
-                    Switch role
+                    تغییر نقش
                   </p>
                   {availableRoles.map((role) => (
                     <button
                       key={role}
                       type="button"
                       onClick={() => switchRole(role)}
-                      className="w-full px-4 py-2 text-left text-sm text-brand-teal hover:bg-brand-teal/5 transition-colors flex items-center gap-2 font-medium"
+                      className="w-full px-4 py-2 text-start text-sm text-brand-teal hover:bg-brand-teal/5 transition-colors flex items-center gap-2 font-medium"
                     >
                       {ROLE_ICONS[role]}
                       {ROLE_LABELS[role]}
@@ -137,9 +137,9 @@ export default function Header({ title, onToggleSidebar }: Readonly<HeaderProps>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50 font-medium"
+                className="w-full px-4 py-2 text-start text-sm text-red-600 hover:bg-red-50 font-medium"
               >
-                Sign out
+                خروج
               </button>
             </div>,
             document.body

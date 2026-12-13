@@ -40,7 +40,7 @@ export default function Profile() {
         setPhone(data.phone_number ?? '')
         setAvatarPreview(data.profile_picture ?? '')
       })
-      .catch(() => showToast('Failed to load profile.', 'error'))
+      .catch(() => showToast('بارگذاری پروفایل ناموفق بود.', 'error'))
       .finally(() => setLoading(false))
   }, [user?.id])
 
@@ -60,9 +60,9 @@ export default function Profile() {
       setAvatarFile(null)
       const displayName = [updated.first_name, updated.last_name].filter(Boolean).join(' ')
       if (user) setStoredUser({ ...user, name: displayName || user.name })
-      showToast('Profile updated.', 'success')
+      showToast('پروفایل به‌روزرسانی شد.', 'success')
     } catch {
-      showToast('Failed to save profile.', 'error')
+      showToast('ذخیره پروفایل ناموفق بود.', 'error')
     } finally {
       setSaving(false)
     }
@@ -91,7 +91,7 @@ export default function Profile() {
 
   if (loading) {
     return (
-      <PageCard title="My Profile">
+      <PageCard title="پروفایل من">
         <div className="flex items-center justify-center py-16">
           <Loader2 className="h-7 w-7 animate-spin text-brand-teal" />
         </div>
@@ -100,7 +100,7 @@ export default function Profile() {
   }
 
   return (
-    <PageCard title="My Profile">
+    <PageCard title="پروفایل من">
       <div className="max-w-xl space-y-6">
 
         {/* ── Avatar row ── */}
@@ -127,25 +127,25 @@ export default function Profile() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label htmlFor="first-name" className="block text-sm font-medium text-slate-700 mb-1">First Name</label>
+              <label htmlFor="first-name" className="block text-sm font-medium text-slate-700 mb-1">نام</label>
               <input
                 id="first-name"
                 type="text"
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
-                placeholder="First name"
+                placeholder="نام"
                 required
                 className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-teal focus:border-brand-teal outline-none transition"
               />
             </div>
             <div>
-              <label htmlFor="last-name" className="block text-sm font-medium text-slate-700 mb-1">Last Name</label>
+              <label htmlFor="last-name" className="block text-sm font-medium text-slate-700 mb-1">نام خانوادگی</label>
               <input
                 id="last-name"
                 type="text"
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
-                placeholder="Last name"
+                placeholder="نام خانوادگی"
                 required
                 className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-teal focus:border-brand-teal outline-none transition"
               />
@@ -153,7 +153,7 @@ export default function Profile() {
           </div>
 
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">Email</label>
+            <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">ایمیل</label>
             <input
               id="email"
               type="email"
@@ -161,11 +161,11 @@ export default function Profile() {
               disabled
               className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-500 cursor-not-allowed"
             />
-            <p className="text-xs text-slate-400 mt-1">Email is read-only.</p>
+            <p className="text-xs text-slate-400 mt-1">ایمیل فقط برای خواندن است.</p>
           </div>
 
           <div>
-            <label htmlFor="phone" className="block text-sm font-medium text-slate-700 mb-1">Phone</label>
+            <label htmlFor="phone" className="block text-sm font-medium text-slate-700 mb-1">تلفن</label>
             <input
               id="phone"
               type="tel"
@@ -177,7 +177,7 @@ export default function Profile() {
           </div>
 
           <div>
-            <label htmlFor="profile-photo" className="block text-sm font-medium text-slate-700 mb-1">Profile photo</label>
+            <label htmlFor="profile-photo" className="block text-sm font-medium text-slate-700 mb-1">تصویر پروفایل</label>
             <input
               id="profile-photo"
               ref={fileInputRef}
@@ -194,7 +194,7 @@ export default function Profile() {
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-medium hover:bg-slate-50 hover:border-brand-teal/50 transition-colors"
               >
                 <Upload className="h-4 w-4" />
-                {avatarFile ? 'Change photo' : 'Upload photo'}
+                {avatarFile ? 'تغییر عکس' : 'بارگذاری عکس'}
               </button>
               {avatarFile && (
                 <button
@@ -203,11 +203,11 @@ export default function Profile() {
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-red-200 bg-red-50 text-red-600 text-sm font-medium hover:bg-red-100 transition-colors"
                 >
                   <X className="h-4 w-4" />
-                  Remove
+                  حذف
                 </button>
               )}
             </div>
-            <p className="text-xs text-slate-400 mt-1.5">JPEG, PNG, GIF or WebP. Max 2 MB.</p>
+            <p className="text-xs text-slate-400 mt-1.5">JPEG، PNG، GIF یا WebP. حداکثر 2 مگابایت.</p>
           </div>
 
           <div className="flex items-center justify-between pt-2 border-t border-slate-100">
@@ -217,14 +217,14 @@ export default function Profile() {
               className="px-5 py-2.5 rounded-xl bg-brand-teal text-white font-medium hover:opacity-90 disabled:opacity-70 flex items-center gap-2"
             >
               {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-              Save changes
+              ذخیره تغییرات
             </button>
             <Link
               to={`${basePath}/change-password`}
               className="inline-flex items-center gap-2 text-sm text-brand-teal font-medium hover:underline"
             >
               <KeyRound className="h-4 w-4" />
-              Change password
+              تغییر رمز عبور
             </Link>
           </div>
         </form>

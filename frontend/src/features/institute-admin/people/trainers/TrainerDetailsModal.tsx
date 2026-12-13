@@ -33,10 +33,10 @@ export default function TrainerDetailsModal({
 }>) {
   return (
     <Modal open={open} onClose={onClose} maxWidth="max-w-lg">
-      <h2 className="text-base font-bold text-slate-800 mb-4 pr-8">Trainer Details</h2>
+      <h2 className="text-base font-bold text-slate-800 mb-4 pe-8">جزئیات مربی</h2>
 
-      {loading && <div className="py-8 text-sm text-slate-600">Loading…</div>}
-      {!loading && !details && <div className="py-8 text-sm text-slate-600">No details.</div>}
+      {loading && <div className="py-8 text-sm text-slate-600">در حال بارگذاری…</div>}
+      {!loading && !details && <div className="py-8 text-sm text-slate-600">جزئیاتی نیست.</div>}
 
       {!loading && details && (
         <div className="space-y-4">
@@ -49,7 +49,7 @@ export default function TrainerDetailsModal({
               { label: 'Status', value: <UserStatusBadge status={details.userStatus} /> },
               { label: 'Batch', value: details.batch },
               {
-                label: 'Assigned Courses',
+                label: 'دوره‌های تخصیص‌یافته',
                 value: details.assignedCourses.length > 0 ? details.assignedCourses.join(', ') : '—',
               },
               { label: 'Joined', value: details.joinedAt, full: true },
@@ -64,7 +64,7 @@ export default function TrainerDetailsModal({
                     checked={details.isActive}
                     onChange={onToggleActive}
                     disabled={togglingActive}
-                    aria-label={details.isActive ? 'Deactivate trainer' : 'Activate trainer'}
+                    aria-label={details.isActive ? 'غیرفعال‌سازی مربی' : 'فعال‌سازی مربی'}
                     className="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors"
                     label={
                       togglingActive ? (
@@ -81,8 +81,8 @@ export default function TrainerDetailsModal({
               )}
             </div>
 
-            <Button variant="secondary" className="ml-auto" onClick={onClose}>
-              Close
+            <Button variant="secondary" className="ms-auto" onClick={onClose}>
+              بستن
             </Button>
           </div>
         </div>

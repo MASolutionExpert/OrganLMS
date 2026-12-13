@@ -18,6 +18,6 @@ describe('PageCard', () => {
 
   it('renders default placeholder when no children', () => {
     const { container } = render(<PageCard title="Empty" />)
-    expect(container.textContent).toContain('under construction')
+    expect(container.textContent).toContain('در حال ساخت')
   })
 })

@@ -23,7 +23,7 @@ function extractProgressRows(data: ApiMyProgress) {
 
 function formatDate(isoStr: string) {
   if (!isoStr) return ''
-  return new Date(isoStr).toLocaleDateString('en-US', {
+  return new Date(isoStr).toLocaleDateString('fa-IR-u-nu-latn', {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
@@ -82,8 +82,8 @@ export default function StudentProgress() {
   return (
     <div className="w-full max-w-5xl mx-auto space-y-8 animate-fade-in pb-12">
       <div>
-        <h1 className="text-xl font-bold text-slate-800 tracking-tight">My Learning Progress</h1>
-        <p className="text-slate-600 text-xs mt-1">Overall completion and course-wise breakdown</p>
+        <h1 className="text-xl font-bold text-slate-800 tracking-tight">پیشرفت یادگیری من</h1>
+        <p className="text-slate-600 text-xs mt-1">تکمیل کلی و تفکیک بر پایه دوره</p>
       </div>
 
       {/* ── Progress cards ── */}
@@ -91,7 +91,7 @@ export default function StudentProgress() {
         <div className="p-6 bg-white rounded-2xl border border-slate-200/80 shadow-sm">
           <h3 className="font-semibold text-slate-800 mb-4 flex items-center gap-2">
             <TrendingUp className="h-5 w-5 text-brand-teal" />
-            Overall Progress
+            پیشرفت کلی
           </h3>
           {loadingProgress ? (
             <div className="flex items-center justify-center h-24">
@@ -108,28 +108,28 @@ export default function StudentProgress() {
               >
                 <span className="text-xl font-bold text-slate-800">{overallPct}%</span>
               </div>
-              <p className="text-sm text-slate-600">Completion across all courses</p>
+              <p className="text-sm text-slate-600">تکمیل در همه دوره‌ها</p>
             </div>
           )}
         </div>
 
         <div className="p-6 bg-white rounded-2xl border border-slate-200/80 shadow-sm">
-          <h3 className="font-semibold text-slate-800 mb-4">Course-wise Breakdown</h3>
+          <h3 className="font-semibold text-slate-800 mb-4">تفکیک بر پایه دوره</h3>
           {loadingProgress && (
             <div className="flex items-center justify-center h-24">
               <Loader2 className="h-6 w-6 animate-spin text-brand-teal" />
             </div>
           )}
           {!loadingProgress && courseBreakdown.length === 0 && (
-            <p className="text-sm text-slate-400 py-4 text-center">No course data available.</p>
+            <p className="text-sm text-slate-400 py-4 text-center">داده‌ای از دوره در دسترس نیست.</p>
           )}
           {!loadingProgress && courseBreakdown.length > 0 && (
-            <div className="space-y-3 max-h-48 overflow-y-auto pr-1">
+            <div className="space-y-3 max-h-48 overflow-y-auto pe-1">
               {courseBreakdown.map((c) => (
                 <div key={c.title}>
                   <div className="flex justify-between text-sm mb-1">
                     <span className="font-medium text-slate-800 truncate">{c.title}</span>
-                    <span className="text-slate-600 shrink-0 ml-2">{c.pct}%</span>
+                    <span className="text-slate-600 shrink-0 ms-2">{c.pct}%</span>
                   </div>
                   <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
                     <div
@@ -150,12 +150,12 @@ export default function StudentProgress() {
           <div>
             <div className="flex items-center gap-2">
               <Award className="h-5 w-5 text-brand-teal" />
-              <h2 className="text-lg font-bold text-slate-800">My Certificates</h2>
+              <h2 className="text-lg font-bold text-slate-800">گواهینامه‌های من</h2>
               <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-brand-teal/10 text-brand-teal">
                 {certificates.length}
               </span>
             </div>
-            <p className="text-slate-500 text-xs mt-1">Your earned certificates for completed courses</p>
+            <p className="text-slate-500 text-xs mt-1">گواهینامه‌های شما از دوره‌های تکمیل‌شده</p>
           </div>
         </div>
 
@@ -167,9 +167,9 @@ export default function StudentProgress() {
         ) : certificates.length === 0 ? (
           <div className="text-center py-12 px-4 border border-dashed border-slate-200 rounded-xl bg-slate-50/50">
             <Award className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-            <p className="text-sm font-medium text-slate-700">No certificates earned yet</p>
+            <p className="text-sm font-medium text-slate-700">هنوز گواهینی به دست نیامده است</p>
             <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-              Complete all lessons, quizzes, and trainer-reviewed tasks to unlock and download your certificate of completion.
+              برای بازکردن و دانلود گواهینامه تکمیل، همه درس‌ها، کوییزها و تکالیف نیازمند بازبینی مربی را کامل کنید.
             </p>
           </div>
         ) : (
@@ -185,7 +185,7 @@ export default function StudentProgress() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <h3 className="font-semibold text-slate-800 text-sm md:text-base leading-snug line-clamp-2">
-                      {cert.course?.title || 'Course Completion'}
+                      {cert.course?.title || 'تکمیل دوره'}
                     </h3>
                     <p className="text-xs text-slate-500 mt-1">{formatDate(cert.issued_at)}</p>
                     <p className="text-[11px] font-mono text-slate-400 mt-0.5">{cert.certificate_id}</p>
@@ -199,7 +199,7 @@ export default function StudentProgress() {
                     className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
                   >
                     <Eye className="w-3.5 h-3.5 text-slate-500" />
-                    View
+                    مشاهده
                   </button>
                   <button
                     type="button"
@@ -207,7 +207,7 @@ export default function StudentProgress() {
                     className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-brand-teal text-xs font-semibold text-white hover:bg-brand-teal/90 shadow-sm transition-colors cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
-                    Download
+                    دانلود
                   </button>
                 </div>
               </div>

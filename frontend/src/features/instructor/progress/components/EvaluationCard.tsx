@@ -26,7 +26,7 @@ function StatusBadge({ status }: Readonly<{ status: string }>) {
 }
 
 function formatDate(iso: string) {
-  return iso ? new Date(iso).toLocaleString() : '—'
+  return iso ? new Date(iso).toLocaleString('fa-IR-u-nu-latn') : '—'
 }
 
 interface EvaluationCardProps {
@@ -53,12 +53,12 @@ export default function EvaluationCard({ item, expanded, onToggle, onReview }: R
         type="button"
         onClick={onToggle}
         aria-expanded={expanded}
-        className="flex w-full items-start gap-3 p-4 text-left hover:bg-slate-50"
+        className="flex w-full items-start gap-3 p-4 text-start hover:bg-slate-50"
       >
         <div className="min-w-0 flex-1">
           <div className="mb-1 flex flex-wrap items-center gap-2">
             <span className="rounded-lg bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-indigo-600">
-              Task
+              تکلیف
             </span>
             <StatusBadge status={status} />
           </div>
@@ -66,7 +66,7 @@ export default function EvaluationCard({ item, expanded, onToggle, onReview }: R
           <p className="mt-0.5 truncate text-xs text-slate-500">
             {item.module_title} › {item.node_title}
           </p>
-          <p className="mt-1 text-xs text-slate-400">Submitted {formatDate(item.submitted_at)}</p>
+          <p className="mt-1 text-xs text-slate-400">ارسال‌شده {formatDate(item.submitted_at)}</p>
         </div>
         <ChevronDown
           className={`mt-1 h-4 w-4 shrink-0 transition-transform ${expanded ? 'rotate-180 text-brand-teal' : 'text-slate-300'}`}
@@ -79,7 +79,7 @@ export default function EvaluationCard({ item, expanded, onToggle, onReview }: R
 
           {item.awarded_score != null && (
             <div className="flex items-center gap-2">
-              <span className="text-xs font-medium text-slate-500">Score</span>
+              <span className="text-xs font-medium text-slate-500">امتیاز</span>
               <span className="rounded-full bg-brand-teal/10 px-2.5 py-0.5 text-xs font-bold text-brand-teal">
                 {item.awarded_score} / 100
               </span>
@@ -88,7 +88,7 @@ export default function EvaluationCard({ item, expanded, onToggle, onReview }: R
 
           {item.feedback && (
             <div className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-xs text-slate-600">
-              <span className="mb-0.5 block font-semibold text-slate-500">Feedback</span>
+              <span className="mb-0.5 block font-semibold text-slate-500">بازخورد</span>
               {item.feedback}
             </div>
           )}
@@ -111,7 +111,7 @@ export default function EvaluationCard({ item, expanded, onToggle, onReview }: R
                   status.toLowerCase() === 'approved' ? 'text-emerald-700' : 'text-red-600'
                 }`}
               >
-                Submission {status}
+                وضعیت ارسال: {status}
               </span>
             </div>
           ) : (
@@ -132,7 +132,7 @@ function QuizEvaluationCard({ item }: Readonly<{ item: ApiQuizEvaluation }>) {
     <div className="rounded-xl border border-slate-200 bg-white p-4">
       <div className="mb-1 flex flex-wrap items-center gap-2">
         <span className="rounded-lg bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-emerald-600">
-          Quiz
+          کوییز
         </span>
         {item.passed != null && (
           <span
@@ -140,7 +140,7 @@ function QuizEvaluationCard({ item }: Readonly<{ item: ApiQuizEvaluation }>) {
               passed ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-600'
             }`}
           >
-            {passed ? 'Passed' : 'Failed'}
+            {passed ? 'قبول' : 'مردود'}
           </span>
         )}
       </div>
@@ -149,7 +149,7 @@ function QuizEvaluationCard({ item }: Readonly<{ item: ApiQuizEvaluation }>) {
         {item.module_title} › {item.node_title}
       </p>
       <div className="mt-2 flex items-center justify-between">
-        <p className="text-xs text-slate-400">Submitted {formatDate(item.submitted_at)}</p>
+        <p className="text-xs text-slate-400">ارسال‌شده {formatDate(item.submitted_at)}</p>
         {item.score != null && (
           <span className="rounded-full bg-brand-teal/10 px-2.5 py-0.5 text-xs font-bold text-brand-teal">
             {item.score}%

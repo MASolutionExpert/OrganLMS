@@ -95,7 +95,7 @@ function ToastCard({ item }: { item: ToastItem }) {
       className={`flex items-start gap-3 w-full max-w-sm px-4 py-3 rounded-xl border shadow-lg backdrop-blur-sm transition-all duration-300 ${c.bg} ${c.border} ${
         visible && !exiting
           ? 'opacity-100 translate-x-0'
-          : 'opacity-0 translate-x-8'
+          : 'opacity-0 -translate-x-8'
       }`}
     >
       <span className={`mt-0.5 shrink-0 ${c.icon}`}>{ICON_MAP[item.type]}</span>
@@ -119,7 +119,7 @@ export default function ToastContainer() {
   if (items.length === 0) return null
 
   return createPortal(
-    <div className="fixed top-5 right-5 z-[99999] flex flex-col gap-2.5 pointer-events-auto">
+    <div className="fixed top-5 end-5 z-[99999] flex flex-col gap-2.5 pointer-events-auto">
       {items.map((item) => (
         <ToastCard key={item.id} item={item} />
       ))}

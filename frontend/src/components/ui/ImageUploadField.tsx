@@ -57,7 +57,7 @@ export default function ImageUploadField({
     e.target.value = ''
     if (!file) return
     if (!allowedTypes.includes(file.type)) {
-      showToast('Only JPEG, PNG, or WebP images are allowed.', 'warning')
+      showToast('فقط تصاویر JPEG، PNG یا WebP مجاز است.', 'warning')
       return
     }
     if (file.size > maxBytes) {
@@ -82,7 +82,7 @@ export default function ImageUploadField({
       {label != null && (
         <label className="block text-sm font-medium text-slate-700 mb-1">
           {label}
-          {hint ? <span className="ml-1.5 text-xs font-normal text-slate-400">{hint}</span> : null}
+          {hint ? <span className="ms-1.5 text-xs font-normal text-slate-400">{hint}</span> : null}
         </label>
       )}
       <div className="flex items-start gap-4">
@@ -95,14 +95,14 @@ export default function ImageUploadField({
               <img src={previewUrl} alt="Preview" className="w-full h-full object-cover" />
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity">
                 <ImageIcon className="h-5 w-5 text-white" />
-                <span className="text-[11px] font-semibold text-white">Change image</span>
+                <span className="text-[11px] font-semibold text-white">تغییر تصویر</span>
               </div>
             </>
           ) : (
             <>
               <ImageIcon className="h-7 w-7 text-slate-400 mb-1.5" />
-              <span className="text-xs text-slate-500 font-medium">Upload image</span>
-              <span className="text-[10px] text-slate-400 mt-0.5">Click to browse</span>
+              <span className="text-xs text-slate-500 font-medium">بارگذاری تصویر</span>
+              <span className="text-[10px] text-slate-400 mt-0.5">برای انتخاب کلیک کنید</span>
             </>
           )}
           <input id={inputId} type="file" accept={accept} className="sr-only" onChange={handleFile} />
@@ -111,24 +111,24 @@ export default function ImageUploadField({
           {previewUrl ? (
             <>
               <span className="text-xs font-medium text-slate-600">
-                {isNewSelection ? 'New image selected' : 'Current thumbnail'}
+                {isNewSelection ? 'تصویر جدید انتخاب شد' : 'تصویر بندانگشتی فعلی'}
               </span>
               <label
                 htmlFor={inputId}
                 className="w-fit text-xs font-semibold text-brand-teal hover:text-brand-teal/80 cursor-pointer"
               >
-                Replace image
+                جایگزینی تصویر
               </label>
               <button
                 type="button"
                 onClick={onRemove}
                 className="w-fit text-xs text-red-500 hover:text-red-700 font-medium"
               >
-                Remove
+                حذف
               </button>
             </>
           ) : (
-            <span className="text-xs text-slate-400">No thumbnail added yet.</span>
+            <span className="text-xs text-slate-400">هنوز تصویر بندانگشتی اضافه نشده است.</span>
           )}
         </div>
       </div>

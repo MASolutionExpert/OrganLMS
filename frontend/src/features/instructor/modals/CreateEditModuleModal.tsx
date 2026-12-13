@@ -75,41 +75,41 @@ export default function CreateEditModuleModal({
   return (
     <Modal open={open} onClose={onClose} maxWidth="max-w-lg">
       <h2 className="text-base font-bold text-slate-800 mb-4">
-        {isEdit ? 'Edit Module' : 'Create Module'}
+        {isEdit ? 'ویرایش ماژول' : 'ایجاد ماژول'}
       </h2>
       <p className="text-sm text-slate-500 mb-4">
-        Module Title, Description, Content Type (Video/PDF/Interactive/SCORM), Duration, Order, Status.
+        عنوان ماژول، توضیحات، نوع محتوا (ویدیو/PDF/تعاملی/SCORM)، مدت، ترتیب، وضعیت.
       </p>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="module-title" className="block text-sm font-medium text-slate-700 mb-1">Module Title *</label>
+          <label htmlFor="module-title" className="block text-sm font-medium text-slate-700 mb-1">عنوان ماژول *</label>
           <input
             id="module-title"
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="e.g. Introduction to JavaScript"
+            placeholder="مثلاً مقدمه‌ای بر JavaScript"
             className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none text-sm"
             required
           />
         </div>
         <div>
-          <label htmlFor="module-description" className="block text-sm font-medium text-slate-700 mb-1">Description (rich text)</label>
+          <label htmlFor="module-description" className="block text-sm font-medium text-slate-700 mb-1">توضیحات (متن غنی)</label>
           <textarea
             id="module-description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Describe the module content..."
+            placeholder="محتوای ماژول را توضیح دهید..."
             rows={4}
             className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none text-sm resize-none"
           />
         </div>
         <div>
           <Dropdown
-            label="Content Type"
+            label="نوع محتوا"
             value={contentType}
             options={[
-              { value: '', label: 'Select type' },
+              { value: '', label: 'انتخاب نوع' },
               ...CONTENT_TYPES.map((t) => ({ value: t.value, label: t.label })),
             ]}
             onChange={(v) => setContentType(v as ModuleContentType | '')}
@@ -117,18 +117,18 @@ export default function CreateEditModuleModal({
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Duration (minutes)</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">مدت (دقیقه)</label>
             <input
               type="number"
               min={1}
               value={duration}
               onChange={(e) => setDuration(e.target.value)}
-              placeholder="e.g. 30"
+              placeholder="مثلاً 30"
               className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none text-sm"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Order Number</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">شماره ترتیب</label>
             <input
               type="number"
               min={1}
@@ -139,7 +139,7 @@ export default function CreateEditModuleModal({
           </div>
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Status</label>
+          <label className="block text-sm font-medium text-slate-700 mb-1">وضعیت</label>
           <div className="flex gap-3">
             <label className="flex items-center gap-2 cursor-pointer">
               <input
@@ -149,7 +149,7 @@ export default function CreateEditModuleModal({
                 onChange={() => setStatus('draft')}
                 className="rounded-full border-slate-300 text-brand-teal focus:ring-brand-teal"
               />
-              <span className="text-sm text-slate-700">Draft</span>
+              <span className="text-sm text-slate-700">پیش‌نویس</span>
             </label>
             <label className="flex items-center gap-2 cursor-pointer">
               <input
@@ -159,7 +159,7 @@ export default function CreateEditModuleModal({
                 onChange={() => setStatus('published')}
                 className="rounded-full border-slate-300 text-brand-teal focus:ring-brand-teal"
               />
-              <span className="text-sm text-slate-700">Published</span>
+              <span className="text-sm text-slate-700">منتشرشده</span>
             </label>
           </div>
         </div>
@@ -169,13 +169,13 @@ export default function CreateEditModuleModal({
             onClick={onClose}
             className="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 font-medium hover:bg-slate-50"
           >
-            Cancel
+            انصراف
           </button>
           <button
             type="submit"
             className="px-4 py-2 rounded-xl bg-brand-teal text-white font-semibold hover:opacity-90"
           >
-            {isEdit ? 'Update Module' : 'Create Module'}
+            {isEdit ? 'به‌روزرسانی ماژول' : 'ایجاد ماژول'}
           </button>
         </div>
       </form>

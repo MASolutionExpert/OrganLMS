@@ -6,7 +6,7 @@ import type { SubmissionFormat } from '../store'
 
 /**
  * Everything needed to POST a new curriculum item node the moment it is created,
- * instead of queuing it locally for a later "Save Curriculum" pass. Built from
+ * instead of queuing it locally for a later "ذخیره سرفصل" pass. Built from
  * the phase's `ApiCurriculumContext` + the course id — see ProgramInner.
  */
 export type ItemCreateContext = {

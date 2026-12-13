@@ -39,8 +39,8 @@ export default function Modal({ open, onClose, children, maxWidth = 'max-w-md' }
             <button
               type="button"
               onClick={onClose}
-              className="absolute top-4 right-4 p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
-              aria-label="Close"
+              className="absolute top-4 end-4 p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+              aria-label="بستن"
             >
               <X className="h-5 w-5" />
             </button>

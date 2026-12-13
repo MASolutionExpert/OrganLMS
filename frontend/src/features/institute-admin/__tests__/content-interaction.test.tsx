@@ -60,7 +60,7 @@ describe('InstituteAdminContent Component', () => {
   it('renders loading state initially and then shows courses (archived hidden)', async () => {
     vi.mocked(orgApi.getCoursesPaginatedApi).mockResolvedValue(
       page([
-        { id: 101, title: 'Data Science', description: 'desc 1', status: 'Published', created_at: '2026-03-20T10:00:00Z' },
+        { id: 101, title: 'Data Science', description: 'desc 1', status: 'منتشرشده', created_at: '2026-03-20T10:00:00Z' },
         { id: 102, title: 'Machine Learning', description: 'desc 2', status: undefined, created_at: undefined },
         { id: 103, title: 'Old Course', status: 'Archived' },
       ]),
@@ -69,14 +69,14 @@ describe('InstituteAdminContent Component', () => {
     renderContent()
 
     // Initially should show loading
-    expect(screen.getByText('Loading courses…')).toBeTruthy()
+    expect(screen.getByText('در حال بارگذاری دوره‌ها…')).toBeTruthy()
 
     // Then courses should appear
     await waitFor(() => {
       expect(screen.getByText('Data Science')).toBeTruthy()
     })
     expect(screen.getByText('Machine Learning')).toBeTruthy()
-    expect(screen.getByText('Published')).toBeTruthy()
+    expect(screen.getByText('منتشرشده')).toBeTruthy()
     expect(screen.queryByText('Old Course')).toBeNull()
     expect(orgApi.getCoursesPaginatedApi).toHaveBeenCalledWith('1', 1, undefined, undefined, undefined)
   })
@@ -87,7 +87,7 @@ describe('InstituteAdminContent Component', () => {
     renderContent()
 
     await waitFor(() => {
-      expect(screen.getByText('No courses found.')).toBeTruthy()
+      expect(screen.getByText('دوره‌ای یافت نشد.')).toBeTruthy()
     })
   })
 
@@ -104,8 +104,8 @@ describe('InstituteAdminContent Component', () => {
   it('sends the search term to the API after debouncing', async () => {
     vi.mocked(orgApi.getCoursesPaginatedApi).mockResolvedValue(
       page([
-        { id: 101, title: 'Data Science', description: 'desc 1', status: 'Published' },
-        { id: 102, title: 'Machine Learning', description: 'desc 2', status: 'Draft' },
+        { id: 101, title: 'Data Science', description: 'desc 1', status: 'منتشرشده' },
+        { id: 102, title: 'Machine Learning', description: 'desc 2', status: 'پیش‌نویس' },
       ]),
     )
 
@@ -115,7 +115,7 @@ describe('InstituteAdminContent Component', () => {
       expect(screen.getByText('Data Science')).toBeTruthy()
     })
 
-    const searchInput = screen.getByPlaceholderText('Search course...')
+    const searchInput = screen.getByPlaceholderText('جستجوی دوره…')
     await userEvent.type(searchInput, 'machine')
 
     await waitFor(() => {
@@ -129,25 +129,25 @@ describe('InstituteAdminContent Component', () => {
     renderContent()
 
     await waitFor(() => {
-      expect(screen.getByText('Create Course')).toBeTruthy()
+      expect(screen.getByText('ایجاد دوره')).toBeTruthy()
     })
 
-    await userEvent.click(screen.getByText('Create Course'))
+    await userEvent.click(screen.getByText('ایجاد دوره'))
     expect(mockNavigate).toHaveBeenCalledWith('/org-admin/content/new')
   })
 
   it('navigates to manage course page when Manage is clicked', async () => {
     vi.mocked(orgApi.getCoursesPaginatedApi).mockResolvedValue(
-      page([{ id: 101, title: 'Data Science', status: 'Published' }]),
+      page([{ id: 101, title: 'Data Science', status: 'منتشرشده' }]),
     )
 
     renderContent()
 
     await waitFor(() => {
-      expect(screen.getByText('Manage')).toBeTruthy()
+      expect(screen.getByText('مدیریت')).toBeTruthy()
     })
 
-    await userEvent.click(screen.getByText('Manage'))
+    await userEvent.click(screen.getByText('مدیریت'))
     expect(mockNavigate).toHaveBeenCalledWith('/org-admin/content/101')
   })
 
@@ -157,7 +157,7 @@ describe('InstituteAdminContent Component', () => {
     renderContent()
 
     await waitFor(() => {
-      expect(toastApi.showToast).toHaveBeenCalledWith('Failed to load courses.', 'error')
+      expect(toastApi.showToast).toHaveBeenCalledWith('بارگذاری دوره‌ها ناموفق بود.', 'error')
     })
   })
 
@@ -172,31 +172,31 @@ describe('InstituteAdminContent Component', () => {
 
   it('calls deleteCourseApi when Delete is clicked and confirmed via modal', async () => {
     vi.mocked(orgApi.getCoursesPaginatedApi)
-      .mockResolvedValueOnce(page([{ id: 101, title: 'Data Science', status: 'Published' }]))
+      .mockResolvedValueOnce(page([{ id: 101, title: 'Data Science', status: 'منتشرشده' }]))
       .mockResolvedValueOnce(page([])) // for the refresh
     vi.mocked(orgApi.deleteCourseApi).mockResolvedValue()
 
     renderContent()
 
     await waitFor(() => {
-      expect(screen.getByText('Delete')).toBeTruthy()
+      expect(screen.getByText('حذف')).toBeTruthy()
     })
 
     // Click the Delete button to open the ConfirmationModal
-    await userEvent.click(screen.getByText('Delete'))
+    await userEvent.click(screen.getByText('حذف'))
 
     // The ConfirmationModal should appear with confirm button
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Delete Course' })).toBeTruthy()
+      expect(screen.getByRole('button', { name: 'حذف دوره' })).toBeTruthy()
     })
 
-    // Click the confirm button ("Delete Course") inside the modal
-    await userEvent.click(screen.getByRole('button', { name: 'Delete Course' }))
+    // Click the confirm button ("حذف دوره") inside the modal
+    await userEvent.click(screen.getByRole('button', { name: 'حذف دوره' }))
 
     await waitFor(() => {
       expect(orgApi.deleteCourseApi).toHaveBeenCalledWith('1', 101)
     })
-    expect(toastApi.showToast).toHaveBeenCalledWith('Course deleted successfully', 'success')
+    expect(toastApi.showToast).toHaveBeenCalledWith('دوره با موفقیت حذف شد', 'success')
 
     // It should refresh courses after delete
     await waitFor(() => {
@@ -206,7 +206,7 @@ describe('InstituteAdminContent Component', () => {
 
   it('archives a course via the Archive confirmation', async () => {
     vi.mocked(orgApi.getCoursesPaginatedApi).mockResolvedValue(
-      page([{ id: 101, title: 'Data Science', status: 'Published' }]),
+      page([{ id: 101, title: 'Data Science', status: 'منتشرشده' }]),
     )
     vi.mocked(orgApi.updateCourseApi).mockResolvedValue({ id: 101, title: 'Data Science', status: 'Archived' })
 
@@ -216,13 +216,13 @@ describe('InstituteAdminContent Component', () => {
       expect(screen.getByText('Data Science')).toBeTruthy()
     })
 
-    await userEvent.click(screen.getByRole('button', { name: /^archive$/i }))
-    const confirmBtns = await screen.findAllByRole('button', { name: /^archive$/i })
+    await userEvent.click(screen.getByRole('button', { name: /^بایگانی$/i }))
+    const confirmBtns = await screen.findAllByRole('button', { name: /^بایگانی$/i })
     await userEvent.click(confirmBtns.at(-1) as HTMLElement)
 
     await waitFor(() => {
       expect(orgApi.updateCourseApi).toHaveBeenCalledWith('1', 101, { status: 'Archived' })
     })
-    expect(toastApi.showToast).toHaveBeenCalledWith('Course archived successfully', 'success')
+    expect(toastApi.showToast).toHaveBeenCalledWith('دوره بایگانی شد', 'success')
   })
 })

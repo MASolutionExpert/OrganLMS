@@ -49,8 +49,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     FIELD_BASE,
     error ? FIELD_ERROR : FIELD_OK,
     'px-4 py-2',
-    leftIcon ? 'pl-10' : '',
-    rightIcon ? 'pr-10' : '',
+    leftIcon ? 'ps-10' : '',
+    rightIcon ? 'pe-10' : '',
     disabled ? 'opacity-60 cursor-not-allowed bg-slate-50' : '',
     className,
   ]
@@ -62,12 +62,12 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       {label != null && (
         <label htmlFor={inputId} className="block text-sm font-medium text-slate-700 mb-1">
           {label}
-          {required && <span className="ml-0.5 text-red-500">*</span>}
+          {required && <span className="ms-0.5 text-red-500">*</span>}
         </label>
       )}
       <div className="relative">
         {leftIcon && (
-          <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+          <span className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3 text-slate-400">
             {leftIcon}
           </span>
         )}
@@ -82,7 +82,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           {...rest}
         />
         {rightIcon && (
-          <span className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">{rightIcon}</span>
+          <span className="absolute inset-y-0 end-0 flex items-center pe-3 text-slate-400">{rightIcon}</span>
         )}
       </div>
       {error ? (

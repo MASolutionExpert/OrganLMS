@@ -72,16 +72,16 @@ export function ResourceModal({
   )
   const [saving, setSaving] = useState(false)
 
-  const submitLabel = getSubmitLabel({ saving, editing: !!editingResource, addLabel: 'Add', saveLabel: 'Save' })
+  const submitLabel = getSubmitLabel({ saving, editing: !!editingResource, addLabel: 'افزودن', saveLabel: 'ذخیره' })
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!form.title.trim()) {
-      showToast('Title is required.', 'warning')
+      showToast('عنوان الزامی است.', 'warning')
       return
     }
     if (!form.url.trim()) {
-      showToast('URL is required.', 'warning')
+      showToast('نشانی اینترنتی الزامی است.', 'warning')
       return
     }
 
@@ -97,11 +97,11 @@ export function ResourceModal({
       setSaving(true)
       try {
         await createResourceNode(immediateCreate, { ...common, url: form.url.trim() })
-        showToast('Resource added.', 'success')
+        showToast('منبع اضافه شد.', 'success')
         onClose()
         onSaved()
       } catch (err) {
-        showToast(err instanceof Error ? err.message : 'Failed to add resource.', 'error')
+        showToast(err instanceof Error ? err.message : 'افزودن منبع ناموفق بود.', 'error')
       } finally {
         setSaving(false)
       }
@@ -110,10 +110,10 @@ export function ResourceModal({
 
     if (editingResource) {
       updateProgramResource(editingResource.id, { ...common, url: form.url.trim() })
-      showToast('Resource updated.', 'success')
+      showToast('منبع به‌روزرسانی شد.', 'success')
     } else {
       addProgramResource({ programId, ...common, url: form.url.trim() })
-      showToast('Resource added.', 'success')
+      showToast('منبع اضافه شد.', 'success')
     }
     onClose()
     onSaved()
@@ -121,11 +121,11 @@ export function ResourceModal({
 
   return (
     <Modal open onClose={onClose} maxWidth="max-w-md">
-      <h2 className="text-base font-bold text-slate-800 mb-4">{editingResource ? 'Edit Resource' : 'Add Resource'}</h2>
+      <h2 className="text-base font-bold text-slate-800 mb-4">{editingResource ? 'ویرایش منبع' : 'افزودن منبع'}</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <Input
           id={`res-title-${programId}`}
-          label="Title"
+          label="عنوان"
           value={form.title}
           onChange={(e) => setForm((p) => ({ ...p, title: e.target.value }))}
           required
@@ -140,27 +140,27 @@ export function ResourceModal({
         />
         <div>
           <label htmlFor={`res-focus-${programId}`} className="block text-sm font-medium text-slate-700 mb-1">
-            What should learners focus on?
+            فراگیران روی چه مواردی تمرکز کنند؟
           </label>
           <textarea
             id={`res-focus-${programId}`}
             value={form.focusNotes}
             onChange={(e) => setForm((p) => ({ ...p, focusNotes: e.target.value }))}
             className={`${FIELD_CLASS} min-h-[72px] text-sm`}
-            placeholder="Example: Watch only chapters 1–5. Focus on variables and basic troubleshooting."
+            placeholder="مثال: فقط فصل‌های 1 تا 5 را ببینید. روی متغیرها و عیب‌یابی پایه تمرکز کنید."
           />
         </div>
         <Input
           id={`res-outline-${programId}`}
-          label="Quick outline (optional)"
+          label="طرح درس سریع (اختیاری)"
           value={form.outline}
           onChange={(e) => setForm((p) => ({ ...p, outline: e.target.value }))}
           className="text-sm"
-          placeholder="Example: What is JavaScript? · Overview · Troubleshooting · Variables"
+          placeholder="مثال: جاوااسکریپت چیست؟ · مرور کلی · عیب‌یابی · متغیرها"
         />
         <div className="flex gap-3 pt-2">
           <Button type="button" variant="secondary" fullWidth onClick={onClose} disabled={saving}>
-            Cancel
+            انصراف
           </Button>
           <Button type="submit" fullWidth loading={saving}>
             {submitLabel}
@@ -213,12 +213,12 @@ export function TaskModal({
     }))
   }
 
-  const submitLabel = getSubmitLabel({ saving, editing: !!editingTask, addLabel: 'Add', saveLabel: 'Save' })
+  const submitLabel = getSubmitLabel({ saving, editing: !!editingTask, addLabel: 'افزودن', saveLabel: 'ذخیره' })
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!form.title.trim() || form.formats.length === 0) {
-      showToast('Title and at least one format are required.', 'warning')
+      showToast('عنوان و حداقل یک قالب الزامی است.', 'warning')
       return
     }
 
@@ -242,7 +242,7 @@ export function TaskModal({
         // Uploads can be slow — close the modal right away and let the toast
         // track progress in the background so the user can keep working.
         onClose()
-        withUploadToast('attachment', create, { successMessage: 'Task added.' })
+        withUploadToast('attachment', create, { successMessage: 'تکلیف اضافه شد.' })
           .then(() => onSaved())
           .catch(() => {})
         return
@@ -250,11 +250,11 @@ export function TaskModal({
       setSaving(true)
       try {
         await create()
-        showToast('Task added.', 'success')
+        showToast('تکلیف اضافه شد.', 'success')
         onClose()
         onSaved()
       } catch (err) {
-        showToast(err instanceof Error ? err.message : 'Failed to add task.', 'error')
+        showToast(err instanceof Error ? err.message : 'افزودن تکلیف ناموفق بود.', 'error')
       } finally {
         setSaving(false)
       }
@@ -263,10 +263,10 @@ export function TaskModal({
 
     if (editingTask) {
       updateProgramTask(editingTask.id, payload)
-      showToast('Task updated.', 'success')
+      showToast('تکلیف به‌روزرسانی شد.', 'success')
     } else {
       addProgramTask({ programId, ...payload })
-      showToast('Task added.', 'success')
+      showToast('تکلیف اضافه شد.', 'success')
     }
     onClose()
     onSaved()
@@ -274,11 +274,11 @@ export function TaskModal({
 
   return (
     <Modal open onClose={onClose} maxWidth="max-w-md">
-      <h2 className="text-base font-bold text-slate-800 mb-4">{editingTask ? 'Edit Task' : 'Add Task'}</h2>
+      <h2 className="text-base font-bold text-slate-800 mb-4">{editingTask ? 'ویرایش تکلیف' : 'افزودن تکلیف'}</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <Input
           id={`task-title-${programId}`}
-          label="Title"
+          label="عنوان"
           value={form.title}
           onChange={(e) => setForm((p) => ({ ...p, title: e.target.value }))}
         />
@@ -291,7 +291,7 @@ export function TaskModal({
             rows={3}
             value={form.description}
             onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
-            placeholder="Instructions or details for students…"
+            placeholder="دستورالعمل یا جزئیات برای فراگیران…"
             className={`${FIELD_CLASS} resize-none text-sm`}
           />
         </div>
@@ -307,7 +307,7 @@ export function TaskModal({
           />
           <div className="flex items-center gap-3">
             <Button type="button" variant="secondary" onClick={() => attachmentRef.current?.click()}>
-              {form.attachment ? 'Change file' : 'Choose file'}
+              {form.attachment ? 'تغییر فایل' : 'انتخاب فایل'}
             </Button>
             {form.attachment && (
               <span className="text-xs text-slate-500 truncate max-w-[180px]">{form.attachment.name}</span>
@@ -316,7 +316,7 @@ export function TaskModal({
         </div>
         <div>
           <p className="block text-sm font-medium text-slate-700 mb-2" id={`task-formats-${programId}`}>
-            Submission formats
+            قالب‌های ارسال
           </p>
           <div className="grid grid-cols-2 gap-2">
             {SUBMISSION_FORMATS.map((f) => (
@@ -334,7 +334,7 @@ export function TaskModal({
         </div>
         <div className="flex gap-3 pt-2">
           <Button type="button" variant="secondary" fullWidth onClick={onClose} disabled={saving}>
-            Cancel
+            انصراف
           </Button>
           <Button type="submit" fullWidth loading={saving}>
             {submitLabel}
@@ -408,10 +408,10 @@ function QuizQuestionEditor({
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-4">
       <div className="flex items-start justify-between gap-3 mb-3">
-        <p className="text-sm font-semibold text-slate-800">Question {index + 1}</p>
+        <p className="text-sm font-semibold text-slate-800">سؤال {index + 1}</p>
         {canRemove && (
           <Button type="button" variant="secondary" onClick={onRemove}>
-            Remove
+            حذف
           </Button>
         )}
       </div>
@@ -419,21 +419,21 @@ function QuizQuestionEditor({
       <div className="space-y-3">
         <div>
           <label htmlFor={`dq-text-${question.id}`} className="block text-sm font-medium text-slate-700 mb-1">
-            Question
+            سؤال
           </label>
           <textarea
             id={`dq-text-${question.id}`}
             value={question.text}
             onChange={(e) => onChange({ text: e.target.value })}
             className={`${FIELD_CLASS} min-h-[72px] text-sm`}
-            placeholder="Enter the question text"
+            placeholder="متن سؤال را وارد کنید"
           />
         </div>
 
         <div>
           <div className="flex items-center justify-between mb-2">
             <p className="text-sm font-medium text-slate-700" id={`dq-options-${question.id}`}>
-              Options {question.multiSelect ? '(check all correct answers)' : '(select correct answer)'}
+              Options {question.multiSelect ? '(همه پاسخ‌های درست را علامت بزنید)' : '(پاسخ درست را انتخاب کنید)'}
             </p>
             <label className="flex items-center gap-1.5 cursor-pointer select-none">
               <input
@@ -444,7 +444,7 @@ function QuizQuestionEditor({
                 }
                 className="text-brand-teal focus:ring-brand-teal rounded"
               />
-              <span className="text-xs text-slate-500 font-medium">Multiple correct</span>
+              <span className="text-xs text-slate-500 font-medium">چند گزینه صحیح</span>
             </label>
           </div>
           <div className="space-y-2">
@@ -472,7 +472,7 @@ function QuizQuestionEditor({
                     type="button"
                     onClick={() => removeOption(idx)}
                     className="px-2 py-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50"
-                    aria-label="Remove option"
+                    aria-label="حذف گزینه"
                   >
                     ×
                   </button>
@@ -588,7 +588,7 @@ export function QuizDrawer({
       return
     }
     if (!name.trim()) {
-      showToast('Quiz name is required.', 'warning')
+      showToast('نام کوییز الزامی است.', 'warning')
       return
     }
 
@@ -602,11 +602,11 @@ export function QuizDrawer({
           allowMultipleCorrect: draftQuestions.some((dq) => dq.multiSelect),
           questionsInputJson: buildDraftQuestionsInput(),
         })
-        showToast('Quiz added.', 'success')
+        showToast('کوییز اضافه شد.', 'success')
         onClose()
         onSaved()
       } catch (err) {
-        showToast(err instanceof Error ? err.message : 'Failed to add quiz.', 'error')
+        showToast(err instanceof Error ? err.message : 'افزودن کوییز ناموفق بود.', 'error')
       } finally {
         setSaving(false)
       }
@@ -619,7 +619,7 @@ export function QuizDrawer({
     addQuestionsFromDraft(asm.id)
     resetDraftQuestions()
     onSaved()
-    showToast('Quiz saved with questions.', 'success')
+    showToast('کوییز با سؤالات ذخیره شد.', 'success')
   }
 
   const savedQuestions = quizId ? getQuestions(quizId) : []
@@ -629,14 +629,14 @@ export function QuizDrawer({
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6">
         <div className="flex items-start justify-between gap-4 mb-6 pb-5 border-b border-slate-100">
           <div>
-            <h2 className="text-xl font-bold text-slate-800">{quizId ? 'Edit Quiz' : 'Add Quiz'}</h2>
-            <p className="text-sm text-slate-500 mt-1">Create MCQ questions for this quiz.</p>
+            <h2 className="text-xl font-bold text-slate-800">{quizId ? 'ویرایش کوییز' : 'افزودن کوییز'}</h2>
+            <p className="text-sm text-slate-500 mt-1">برای این کوییز سؤال چهارگزینه‌ای بسازید.</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             className="p-2 rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-700"
-            aria-label="Close"
+            aria-label="بستن"
           >
             <X className="h-5 w-5" />
           </button>
@@ -646,24 +646,24 @@ export function QuizDrawer({
           <div className="grid grid-cols-[1fr_auto] gap-3 items-start">
             <div>
               <label htmlFor={`quiz-name-${programId}`} className="block text-sm font-medium text-slate-700 mb-1">
-                Quiz name
+                نام کوییز
               </label>
               <input
                 id={`quiz-name-${programId}`}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className={FIELD_CLASS}
-                placeholder="e.g. JS Basics Quiz"
+                placeholder="مثلاً کوییز مبانی JS"
               />
               {!quizId && (
                 <p className="text-[11px] text-slate-500 mt-1">
-                  After you click <span className="font-semibold">Create quiz</span>, you can add questions below.
+                  After you click <span className="font-semibold">ایجاد کوییز</span>, you can add questions below.
                 </p>
               )}
             </div>
             <div className="w-28">
               <label htmlFor={`quiz-timer-${programId}`} className="block text-sm font-medium text-slate-700 mb-1">
-                Timer (min)
+                زمان‌سنج (دقیقه)
               </label>
               <input
                 id={`quiz-timer-${programId}`}
@@ -672,18 +672,18 @@ export function QuizDrawer({
                 value={timerMinutes}
                 onChange={(e) => setTimerMinutes(e.target.value === '' ? '' : Number(e.target.value))}
                 className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none"
-                placeholder="e.g. 30"
+                placeholder="مثلاً 30"
               />
             </div>
           </div>
 
           {quizId && (
             <div className="rounded-2xl border border-slate-200 bg-slate-50/40 p-4">
-              <p className="text-sm font-semibold text-slate-800">Questions</p>
+              <p className="text-sm font-semibold text-slate-800">سؤال‌ها</p>
               <p className="text-xs text-slate-500 mt-0.5">{savedQuestions.length} added</p>
 
               {savedQuestions.length === 0 ? (
-                <p className="text-xs text-slate-500 mt-3">No questions yet. Add the first one below.</p>
+                <p className="text-xs text-slate-500 mt-3">هنوز سؤالی نیست. نخستین سؤال را در زیر اضافه کنید.</p>
               ) : (
                 <div className="mt-3 space-y-2">
                   {savedQuestions.map((q, idx) => (
@@ -724,10 +724,10 @@ export function QuizDrawer({
 
             <div className="flex gap-3">
               <Button type="button" fullWidth onClick={() => setDraftQuestions((p) => [...p, makeEmptyDraftQuestion()])}>
-                Add another question
+                افزودن سؤال دیگر
               </Button>
               <Button type="button" variant="secondary" onClick={resetDraftQuestions}>
-                Reset
+                بازنشانی
               </Button>
             </div>
           </div>
@@ -735,7 +735,7 @@ export function QuizDrawer({
 
         <div className="mt-6 pt-4 border-t border-slate-100">
           <Button type="button" fullWidth loading={saving} disabled={!!quizId} onClick={handleSaveQuiz}>
-            {getSubmitLabel({ saving, editing: !!quizId, addLabel: 'Create quiz', saveLabel: 'Quiz created' })}
+            {getSubmitLabel({ saving, editing: !!quizId, addLabel: 'ایجاد کوییز', saveLabel: 'کوییز ایجاد شد' })}
           </Button>
         </div>
       </div>

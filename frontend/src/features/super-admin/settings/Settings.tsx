@@ -61,7 +61,7 @@ export default function Settings() {
         if (list.length > 0) setOrgId((current) => current || list[0].id)
       })
       .catch((err: unknown) => {
-        showToast(err instanceof Error ? err.message : 'Could not load organizations.')
+        showToast(err instanceof Error ? err.message : 'بارگذاری سازمان‌ها ناموفق بود.')
       })
   }, [])
 
@@ -90,7 +90,7 @@ export default function Settings() {
   const handleSave = async () => {
     if (!orgId) return
     if (!form.name.trim() || !form.contact_email.trim()) {
-      showToast('Name and contact email are required.')
+      showToast('نام و ایمیل تماس الزامی است.')
       return
     }
     setSaving(true)
@@ -105,9 +105,9 @@ export default function Settings() {
         is_active: form.is_active,
       })
       setOrgs((current) => current.map((o) => (o.id === updated.id ? updated : o)))
-      showToast('Organization settings saved.', 'success')
+      showToast('تنظیمات سازمان ذخیره شد.', 'success')
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Could not save organization settings.')
+      showToast(err instanceof Error ? err.message : 'ذخیره تنظیمات سازمان ناموفق بود.')
     } finally {
       setSaving(false)
       setLoading(false)
@@ -120,59 +120,59 @@ export default function Settings() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="w-full sm:w-80">
             <Dropdown
-              label="Organization"
+              label="سازمان"
               value={orgId}
               options={orgOptions}
               onChange={(value) => {
                 setLoading(true)
                 setOrgId(value)
               }}
-              placeholder="Select organization…"
+              placeholder="انتخاب سازمان…"
             />
           </div>
           <Button
-            className="sm:ml-auto"
+            className="sm:ms-auto"
             leftIcon={<Save className="h-4 w-4" />}
             loading={saving}
             disabled={!orgId || loading}
             onClick={handleSave}
           >
-            Save settings
+            ذخیره تنظیمات
           </Button>
         </div>
 
         {!orgId ? (
-          <p className="mt-8 text-center text-slate-500">Select an organization to edit its settings.</p>
+          <p className="mt-8 text-center text-slate-500">برای ویرایش تنظیمات، سازمانی را انتخاب کنید.</p>
         ) : (
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <Input
-              label="Name"
+              label="نام"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
             />
             <Input
-              label="Contact email"
+              label="ایمیل تماس"
               type="email"
               value={form.contact_email}
               onChange={(e) => setForm({ ...form, contact_email: e.target.value })}
             />
             <Input
-              label="Contact phone"
+              label="تلفن تماس"
               value={form.contact_phone}
               onChange={(e) => setForm({ ...form, contact_phone: e.target.value })}
             />
             <Input
-              label="Code"
+              label="کد"
               value={form.code}
               onChange={(e) => setForm({ ...form, code: e.target.value })}
             />
             <Input
-              label="Industry"
+              label="صنعت"
               value={form.industry}
               onChange={(e) => setForm({ ...form, industry: e.target.value })}
             />
             <Input
-              label="Location"
+              label="موقعیت"
               value={form.location}
               onChange={(e) => setForm({ ...form, location: e.target.value })}
             />
@@ -180,13 +180,13 @@ export default function Settings() {
               <ToggleSwitch
                 checked={form.is_active}
                 onChange={(checked) => setForm({ ...form, is_active: checked })}
-                label={<span className="text-sm text-slate-600">Active</span>}
-                aria-label="Organization active"
+                label={<span className="text-sm text-slate-600">فعال</span>}
+                aria-label="سازمان فعال"
               />
             </div>
             <div className="flex items-center gap-2 pt-6 text-sm text-slate-500">
               <Building2 className="h-4 w-4" />
-              Changes apply to this organization immediately.
+              تغییرات بلافاصله روی این سازمان اعمال می‌شود.
             </div>
           </div>
         )}

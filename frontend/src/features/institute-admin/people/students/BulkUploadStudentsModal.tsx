@@ -86,7 +86,7 @@ export default function BulkUploadStudentsModal({
     try {
       setParseResult(parseAndValidateCsv(await file.text()))
     } catch {
-      showToast('Failed to read CSV file.', 'error')
+      showToast('خواندن فایل CSV ناموفق بود.', 'error')
     }
   }
 
@@ -102,7 +102,7 @@ export default function BulkUploadStudentsModal({
     if (!parseResult || !canUpload || !orgId) return
     const targetBatchId = batchId || fallbackBatchId || batches[0]?.id
     if (!targetBatchId) {
-      showToast('Please select a batch for bulk upload.', 'warning')
+      showToast('برای بارگذاری گروهی، یک گروه انتخاب کنید.', 'warning')
       return
     }
     const batchNum = Number(targetBatchId)
@@ -116,12 +116,12 @@ export default function BulkUploadStudentsModal({
           batch_ids: Number.isNaN(batchNum) ? undefined : [batchNum],
         })),
       })
-      showToast(`${parseResult.valid.length} student(s) uploaded.`, 'success')
+      showToast(`${parseResult.valid.length} فراگیر بارگذاری شد.`, 'success')
       resetInputs()
       setBatchId('')
       onUploaded(batchNum)
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Bulk upload failed.', 'error')
+      showToast(err instanceof Error ? err.message : 'بارگذاری گروهی ناموفق بود.', 'error')
     }
   }
 
@@ -132,20 +132,20 @@ export default function BulkUploadStudentsModal({
 
   return (
     <Modal open={open} onClose={handleClose} maxWidth="max-w-lg">
-      <h2 className="text-base font-bold text-slate-800 mb-4">Bulk Upload Students</h2>
+      <h2 className="text-base font-bold text-slate-800 mb-4">بارگذاری گروهی فراگیران</h2>
       <p className="text-sm text-slate-600 mb-3">Columns: email, first_name, last_name, phone_number, student_id.</p>
       <a href={SAMPLE_CSV} download="students_template.csv" className="text-xs text-brand-teal hover:underline font-medium mb-4 inline-block">
-        Download sample CSV
+        دانلود نمونه CSV
       </a>
 
       <div className="flex gap-2 mb-4">
         <button type="button" onClick={() => { setMode('upload'); resetInputs() }} className={modeButtonClass(mode === 'upload')}>
           <Upload className="h-4 w-4" />
-          CSV Upload
+          بارگذاری CSV
         </button>
         <button type="button" onClick={() => { setMode('paste'); resetInputs() }} className={modeButtonClass(mode === 'paste')}>
           <ClipboardPaste className="h-4 w-4" />
-          CSV Paste
+          چسباندن CSV
         </button>
       </div>
 
@@ -155,12 +155,12 @@ export default function BulkUploadStudentsModal({
             file={csvFile}
             onFileChange={handleFileChange}
             accept=".csv"
-            idleTitle="Upload CSV File"
-            idleHint="Click to choose a .csv file"
+            idleTitle="بارگذاری فایل CSV"
+            idleHint="برای انتخاب فایل .csv کلیک کنید"
           />
         ) : (
           <div>
-            <label htmlFor="bulk-paste-csv" className="block text-sm font-medium text-slate-700 mb-1.5">Paste CSV data</label>
+            <label htmlFor="bulk-paste-csv" className="block text-sm font-medium text-slate-700 mb-1.5">چسباندن داده CSV</label>
             <textarea
               id="bulk-paste-csv"
               value={pasteText}
@@ -176,20 +176,20 @@ export default function BulkUploadStudentsModal({
 
         <div className="grid grid-cols-2 gap-4">
           <Dropdown
-            label="Default Batch"
+            label="گروه پیش‌فرض"
             value={batchId}
             options={batches.map((b) => ({ value: b.id, label: b.name }))}
             onChange={setBatchId}
-            placeholder="Select batch"
+            placeholder="انتخاب گروه"
           />
         </div>
 
         <div className="flex gap-3 pt-2">
           <Button variant="secondary" fullWidth onClick={handleClose}>
-            Cancel
+            انصراف
           </Button>
           <Button type="submit" fullWidth disabled={!canUpload}>
-            Upload
+            بارگذاری
           </Button>
         </div>
       </form>

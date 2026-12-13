@@ -107,7 +107,7 @@ describe('CodeBlock', () => {
 
     it('shows Test results label in tests mode', () => {
       const { container } = renderCodeBlock({ mode: 'tests' })
-      expect(container.textContent).toContain('Test results')
+      expect(container.textContent).toContain('نتایج تست')
     })
 
     it('shows the default JavaScript filename', () => {
@@ -245,7 +245,7 @@ describe('CodeBlock', () => {
         const showStdinBtn = Array.from(container.querySelectorAll('button')).find((b) => b.textContent?.includes('Show stdin'))
         if (showStdinBtn) {
           fireEvent.click(showStdinBtn)
-          const stdinTextarea = container.querySelector('textarea[placeholder="One value per line"]')
+          const stdinTextarea = container.querySelector('textarea[placeholder="یک مقدار در هر خط"]')
           expect(stdinTextarea).toBeTruthy()
         }
       }
@@ -263,7 +263,7 @@ describe('CodeBlock', () => {
           const hideBtn = Array.from(container.querySelectorAll('button')).find((b) => b.textContent?.includes('Hide stdin'))
           if (hideBtn) {
             fireEvent.click(hideBtn)
-            const stdinTextarea = container.querySelector('textarea[placeholder="One value per line"]')
+            const stdinTextarea = container.querySelector('textarea[placeholder="یک مقدار در هر خط"]')
             expect(stdinTextarea).toBeFalsy()
           }
         }
@@ -474,7 +474,7 @@ describe('CodeBlock', () => {
       fireEvent.click(preEnterInput)
       const showStdinBtn = Array.from(container.querySelectorAll('button')).find((b) => b.textContent?.includes('Show stdin'))!
       fireEvent.click(showStdinBtn)
-      const stdinTextarea = container.querySelector('textarea[placeholder="One value per line"]') as HTMLTextAreaElement
+      const stdinTextarea = container.querySelector('textarea[placeholder="یک مقدار در هر خط"]') as HTMLTextAreaElement
       fireEvent.change(stdinTextarea, { target: { value: 'x' } })
 
       const textarea = container.querySelector('textarea') as HTMLTextAreaElement
@@ -550,8 +550,8 @@ describe('CodeBlock', () => {
       fireEvent.click(runBtn)
       await waitFor(() => expect(container.textContent).toContain('test cases passed'), { timeout: 3000 })
 
-      // The output panel has a Trash2 clear button (title="Clear results")
-      const clearResultsBtn = container.querySelector('button[title="Clear results"]') as HTMLButtonElement
+      // The output panel has a Trash2 clear button (title="پاک کردن نتایج")
+      const clearResultsBtn = container.querySelector('button[title="پاک کردن نتایج"]') as HTMLButtonElement
       if (clearResultsBtn) {
         fireEvent.click(clearResultsBtn)
         expect(container.textContent).toContain('Run your code to see test case results.')
@@ -566,7 +566,7 @@ describe('CodeBlock', () => {
       fireEvent.click(runBtn)
       await waitFor(() => expect(container.textContent).toContain('clear me'), { timeout: 3000 })
 
-      const clearOutputBtn = container.querySelector('button[title="Clear output"]') as HTMLButtonElement
+      const clearOutputBtn = container.querySelector('button[title="پاک کردن خروجی"]') as HTMLButtonElement
       if (clearOutputBtn) {
         fireEvent.click(clearOutputBtn)
         expect(container.textContent).toContain('Run your code to see output.')
@@ -584,7 +584,7 @@ describe('CodeBlock', () => {
         const showStdinBtn = Array.from(container.querySelectorAll('button')).find((b) => b.textContent?.includes('Show stdin'))
         if (showStdinBtn) {
           fireEvent.click(showStdinBtn)
-          const stdinTextarea = container.querySelector('textarea[placeholder="One value per line"]') as HTMLTextAreaElement
+          const stdinTextarea = container.querySelector('textarea[placeholder="یک مقدار در هر خط"]') as HTMLTextAreaElement
           if (stdinTextarea) {
             fireEvent.change(stdinTextarea, { target: { value: 'line1\nline2' } })
             expect(stdinTextarea.value).toBe('line1\nline2')
@@ -605,7 +605,7 @@ describe('CodeBlock', () => {
         const showStdinBtn = Array.from(container.querySelectorAll('button')).find((b) => b.textContent?.includes('Show stdin'))
         if (showStdinBtn) {
           fireEvent.click(showStdinBtn)
-          const stdinTextarea = container.querySelector('textarea[placeholder="One value per line"]') as HTMLTextAreaElement
+          const stdinTextarea = container.querySelector('textarea[placeholder="یک مقدار در هر خط"]') as HTMLTextAreaElement
           if (stdinTextarea) {
             fireEvent.change(stdinTextarea, { target: { value: 'World' } })
           }

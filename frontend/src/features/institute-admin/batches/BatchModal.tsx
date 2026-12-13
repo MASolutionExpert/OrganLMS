@@ -52,11 +52,11 @@ export default function BatchModal({ orgId, batch, onClose, onDone }: BatchModal
     // On create, a new batch can't start in the past. In edit mode the batch may
     // already have started, so past/present/future start dates are all allowed.
     if (!batch && startDate && startDate < today()) {
-      showToast('Start date must be today or a future date.', 'warning')
+      showToast('تاریخ شروع باید امروز یا آینده باشد.', 'warning')
       return
     }
     if (startDate && endDate && endDate < startDate) {
-      showToast('End date must be on or after start date.', 'warning')
+      showToast('تاریخ پایان باید برابر یا بعد از تاریخ شروع باشد.', 'warning')
       return
     }
     setSaving(true)
@@ -76,11 +76,11 @@ export default function BatchModal({ orgId, batch, onClose, onDone }: BatchModal
       : createBatchApi(orgId, payload)
     request
       .then(() => {
-        showToast(batch ? 'Batch updated.' : 'Batch created.', 'success')
+        showToast(batch ? 'گروه به‌روزرسانی شد.' : 'گروه ایجاد شد.', 'success')
         onDone()
       })
       .catch((err: unknown) => {
-        showToast(err instanceof Error ? err.message : 'Failed to save batch.', 'error')
+        showToast(err instanceof Error ? err.message : 'ذخیره گروه ناموفق بود.', 'error')
       })
       .finally(() => setSaving(false))
   }
@@ -88,27 +88,27 @@ export default function BatchModal({ orgId, batch, onClose, onDone }: BatchModal
   return (
     <Modal open onClose={onClose} maxWidth="max-w-md">
       <h2 className="text-base font-bold text-slate-800 mb-4">
-        {batch ? 'Edit Batch' : 'Create Batch'}
+        {batch ? 'ویرایش گروه' : 'ایجاد گروه'}
       </h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <Input
-          label="Batch Name"
+          label="نام گروه"
           required
           value={name}
           onChange={e => setName(e.target.value)}
-          placeholder="e.g. Batch 2026"
+          placeholder="مثلاً گروه 2026"
         />
 
         <div className="grid grid-cols-2 gap-3">
           <Input
-            label="Start Date"
+            label="تاریخ شروع"
             type="date"
             value={startDate}
             min={batch ? undefined : today()}
             onChange={e => setStartDate(e.target.value)}
           />
           <Input
-            label="End Date"
+            label="تاریخ پایان"
             type="date"
             value={endDate}
             min={startDate || undefined}
@@ -117,28 +117,28 @@ export default function BatchModal({ orgId, batch, onClose, onDone }: BatchModal
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Assign Courses</label>
+          <label className="block text-sm font-medium text-slate-700 mb-1">تخصیص دوره‌ها</label>
           <SearchableMultiSelect
             options={courseOptions}
             selectedIds={selectedCourseIds}
             onChange={setSelectedCourseIds}
-            placeholder="Select courses…"
-            searchPlaceholder="Search courses…"
-            emptyText="No courses found."
+            placeholder="انتخاب دوره‌ها…"
+            searchPlaceholder="جستجوی دوره‌ها…"
+            emptyText="دوره‌ای یافت نشد."
           />
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="text-sm font-medium text-slate-700">Active</span>
-          <ToggleSwitch checked={isActive} onChange={setIsActive} aria-label="Batch active" />
+          <span className="text-sm font-medium text-slate-700">فعال</span>
+          <ToggleSwitch checked={isActive} onChange={setIsActive} aria-label="گروه فعال" />
         </div>
 
         <div className="flex gap-3 justify-end pt-2">
           <Button type="button" variant="secondary" onClick={onClose}>
-            Cancel
+            انصراف
           </Button>
-          <Button type="submit" loading={saving} loadingText="Saving…">
-            {batch ? 'Update Batch' : 'Create Batch'}
+          <Button type="submit" loading={saving} loadingText="در حال ذخیره…">
+            {batch ? 'به‌روزرسانی گروه' : 'ایجاد گروه'}
           </Button>
         </div>
       </form>

@@ -61,7 +61,7 @@ export default function InstituteAdminContent() {
         setCourses(filtered)
         setTotal(data.count)
       })
-      .catch((err) => showToast(err instanceof Error ? err.message : 'Failed to load courses.', 'error'))
+      .catch((err) => showToast(err instanceof Error ? err.message : 'بارگذاری دوره‌ها ناموفق بود.', 'error'))
       .finally(() => setLoading(false))
   }, [orgId, page, debouncedSearch, ordering, statusFilter, showArchived])
 
@@ -69,33 +69,33 @@ export default function InstituteAdminContent() {
     <div className="w-full max-w-6xl mx-auto animate-fade-in space-y-6">
       <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-800 tracking-tight">Courses & Content</h1>
-          <p className="text-slate-600 mt-1">Main courses only. Use Manage to configure levels, programs, and content.</p>
+          <h1 className="text-xl font-bold text-slate-800 tracking-tight">دوره‌ها و محتوا</h1>
+          <p className="text-slate-600 mt-1">فقط دوره‌های اصلی. برای پیکربندی سطوح، برنامه‌ها و محتوا از «مدیریت» استفاده کنید.</p>
         </div>
         <button
           onClick={() => navigate('/org-admin/content/new')}
           className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-teal text-white font-semibold hover:shadow-lg transition-all shrink-0"
         >
           <PlusCircle className="h-4 w-4" />
-          Create Course
+          ایجاد دوره
         </button>
       </div>
 
-      <PageCard title={showArchived ? 'Archived Courses' : 'Courses'}>
+      <PageCard title={showArchived ? 'دوره‌های بایگانی‌شده' : 'دوره‌ها'}>
         <div className="flex flex-wrap items-center gap-3 mb-4">
           <input
             value={search}
             onChange={(e) => handleSearchChange(e.target.value)}
-            placeholder="Search course..."
+            placeholder="جستجوی دوره…"
             className="flex-1 min-w-40 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none"
           />
-          <div className="flex items-center gap-3 ml-auto shrink-0">
+          <div className="flex items-center gap-3 ms-auto shrink-0">
           {!showArchived && (
             <Dropdown
               value={statusFilter}
               onChange={setStatusFilter}
               options={[
-                { value: '', label: 'All Active' },
+                { value: '', label: 'همه فعال' },
                 { value: 'Draft', label: 'Draft' },
                 { value: 'Published', label: 'Published' },
               ]}
@@ -111,7 +111,7 @@ export default function InstituteAdminContent() {
             }`}
           >
             <Archive className="w-4 h-4" />
-            {showArchived ? 'Viewing Archived' : 'Archived'}
+            {showArchived ? 'در حال مشاهده بایگانی' : 'بایگانی‌شده‌ها'}
           </button>
           </div>
         </div>
@@ -120,24 +120,24 @@ export default function InstituteAdminContent() {
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50/80">
-                <SortableHeader label="Course Name" sortKey="title" activeSortKey={sortKey as string | null} sortDir={sortDir} onSort={handleSort as (k: string) => void} />
-                <SortableHeader label="Status" sortKey="status" activeSortKey={sortKey as string | null} sortDir={sortDir} onSort={handleSort as (k: string) => void} />
-                <SortableHeader label="Created" sortKey="created_at" activeSortKey={sortKey as string | null} sortDir={sortDir} onSort={handleSort as (k: string) => void} />
-                <th className="text-left py-3 px-4 font-semibold text-slate-700">Actions</th>
+                <SortableHeader label="نام دوره" sortKey="title" activeSortKey={sortKey as string | null} sortDir={sortDir} onSort={handleSort as (k: string) => void} />
+                <SortableHeader label="وضعیت" sortKey="status" activeSortKey={sortKey as string | null} sortDir={sortDir} onSort={handleSort as (k: string) => void} />
+                <SortableHeader label="تاریخ ایجاد" sortKey="created_at" activeSortKey={sortKey as string | null} sortDir={sortDir} onSort={handleSort as (k: string) => void} />
+                <th className="text-start py-3 px-4 font-semibold text-slate-700">عملیات</th>
               </tr>
             </thead>
             <tbody>
               {loading && (
                 <tr>
                   <td colSpan={4} className="py-8 px-4 text-center text-slate-500">
-                    Loading courses…
+                    در حال بارگذاری دوره‌ها…
                   </td>
                 </tr>
               )}
               {!loading && courses.length === 0 && (
                 <tr>
                   <td colSpan={4} className="py-8 px-4 text-center text-slate-500">
-                    No courses found.
+                    دوره‌ای یافت نشد.
                   </td>
                 </tr>
               )}
@@ -163,11 +163,11 @@ export default function InstituteAdminContent() {
                             ? 'bg-slate-200 text-slate-500'
                             : 'bg-slate-100 text-slate-600'
                         }`}>
-                          {c.status ?? '—'}
+                          {c.status === 'Published' ? 'منتشرشده' : c.status === 'Archived' ? 'بایگانی‌شده' : c.status === 'Draft' ? 'پیش‌نویس' : (c.status ?? '—')}
                         </span>
                       </td>
                       <td className="py-3 px-4 text-slate-500">
-                        {c.created_at ? new Date(c.created_at).toLocaleDateString() : '—'}
+                        {c.created_at ? new Date(c.created_at).toLocaleDateString('fa-IR-u-nu-latn') : '—'}
                       </td>
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-2">
@@ -177,7 +177,7 @@ export default function InstituteAdminContent() {
                               onClick={() => navigate(`/org-admin/content/${c.id}`)}
                               className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-brand-teal/30 bg-brand-teal/10 text-brand-teal hover:bg-brand-teal/20 transition-all cursor-pointer"
                             >
-                              Manage
+                              مدیریت
                             </button>
                           )}
                           <button
@@ -189,14 +189,14 @@ export default function InstituteAdminContent() {
                                 : 'border border-amber-100 bg-amber-50 text-amber-700 hover:bg-amber-100'
                             }`}
                           >
-                            {isArchived ? <><ArchiveRestore className="w-3 h-3" /> Restore</> : <><Archive className="w-3 h-3" /> Archive</>}
+                            {isArchived ? <><ArchiveRestore className="w-3 h-3" /> بازگردانی</> : <><Archive className="w-3 h-3" /> بایگانی</>}
                           </button>
                           <button
                             type="button"
                             onClick={() => { setCourseToDelete(c); setIsDeleteModalOpen(true) }}
                             className="px-3 py-1.5 rounded-lg border border-red-100/60 bg-red-50/50 text-xs font-semibold text-red-600 hover:bg-red-50 hover:border-red-100 transition-all cursor-pointer"
                           >
-                            Delete
+                            حذف
                           </button>
                         </div>
                       </td>
@@ -218,24 +218,24 @@ export default function InstituteAdminContent() {
           setIsDeleting(true)
           try {
             await deleteCourseApi(orgId, courseToDelete.id)
-            showToast('Course deleted successfully', 'success')
+            showToast('دوره با موفقیت حذف شد', 'success')
             const data = await getCoursesPaginatedApi(orgId, page, debouncedSearch || undefined, ordering, statusFilter || undefined)
             setCourses(data.results)
             setTotal(data.count)
             setIsDeleteModalOpen(false)
             setCourseToDelete(null)
           } catch (err) {
-            showToast(err instanceof Error ? err.message : 'Failed to delete course.', 'error')
+            showToast(err instanceof Error ? err.message : 'حذف دوره ناموفق بود.', 'error')
           } finally {
             setIsDeleting(false)
           }
         }}
         isLoading={isDeleting}
-        title="Delete Course"
+        title="حذف دوره"
         message={
-          <>Are you sure you want to delete <span className="font-semibold text-slate-900">"{courseToDelete?.title}"</span>? This action cannot be undone.</>
+          <>مطمئنید که می‌خواهید <span className="font-semibold text-slate-900">"{courseToDelete?.title}"</span> را حذف کنید؟ این عمل قابل بازگشت نیست.</>
         }
-        confirmText="Delete Course"
+        confirmText="حذف دوره"
         type="danger"
       />
 
@@ -248,25 +248,25 @@ export default function InstituteAdminContent() {
           const isRestoring = archiveTarget.status === 'Archived'
           try {
             await updateCourseApi(orgId, archiveTarget.id, { status: isRestoring ? 'Draft' : 'Archived' })
-            showToast(`Course ${isRestoring ? 'restored to Draft' : 'archived'} successfully`, 'success')
+            showToast(isRestoring ? 'دوره به پیش‌نویس بازگردانده شد' : 'دوره بایگانی شد', 'success')
             const data = await getCoursesPaginatedApi(orgId, page, debouncedSearch || undefined, ordering, statusFilter || undefined)
             setCourses(data.results)
             setTotal(data.count)
             setArchiveTarget(null)
           } catch (err) {
-            showToast(err instanceof Error ? err.message : 'Failed to update course.', 'error')
+            showToast(err instanceof Error ? err.message : 'به‌روزرسانی دوره ناموفق بود.', 'error')
           } finally {
             setIsArchiving(false)
           }
         }}
         isLoading={isArchiving}
-        title={archiveTarget?.status === 'Archived' ? 'Restore Course' : 'Archive Course'}
+        title={archiveTarget?.status === 'Archived' ? 'بازیابی دوره' : 'بایگانی دوره'}
         message={
           archiveTarget?.status === 'Archived'
-            ? <>Restore <span className="font-semibold text-slate-900">"{archiveTarget?.title}"</span>? It will be moved back to Draft and become editable again.</>
-            : <>Archive <span className="font-semibold text-slate-900">"{archiveTarget?.title}"</span>? Teachers and students will lose access. You can restore it later.</>
+            ? <>مطمئنید که می‌خواهید <span className="font-semibold text-slate-900">"{archiveTarget?.title}"</span> را بازگردانی کنید؟ به پیش‌نویس بازمی‌گردد و دوباره قابل ویرایش خواهد بود.</>
+            : <>مطمئنید که می‌خواهید <span className="font-semibold text-slate-900">"{archiveTarget?.title}"</span> را بایگانی کنید؟ مربیان و فراگیران دسترسی خود را از دست می‌دهند. بعداً می‌توانید آن را بازگردانید.</>
         }
-        confirmText={archiveTarget?.status === 'Archived' ? 'Restore' : 'Archive'}
+        confirmText={archiveTarget?.status === 'Archived' ? 'بازگردانی' : 'بایگانی'}
         type={archiveTarget?.status === 'Archived' ? 'info' : 'warning'}
       />
     </div>

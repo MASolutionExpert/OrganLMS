@@ -18,7 +18,7 @@ export default function InstructorMyCourses() {
 
   return (
     <>
-      <PageCard title="Projects">
+      <PageCard title="پروژه‌ها">
         <ProjectsHeader onCreate={() => setCreateOpen(true)} />
         <ProjectList projects={projects} onOpen={openProject} />
       </PageCard>

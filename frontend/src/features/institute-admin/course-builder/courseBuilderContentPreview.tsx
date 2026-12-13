@@ -15,17 +15,17 @@ const PREVIEW_BOX =
 
 function videoThumb(url: string, title: string, thumb: string | null, badge?: string): ReactNode {
   return (
-    <a href={url} target="_blank" rel="noreferrer" className={`relative ${PREVIEW_BOX} bg-white group`} title="Open content">
+    <a href={url} target="_blank" rel="noreferrer" className={`relative ${PREVIEW_BOX} bg-white group`} title="مشاهده محتوا">
       {thumb ? (
         <img src={thumb} alt={`${title} thumbnail`} className="w-full h-full object-cover" loading="lazy" />
       ) : (
         <div className="w-full h-full flex items-center justify-center bg-slate-100 text-slate-500 text-[12px] font-semibold">
-          Video
+          ویدیو
         </div>
       )}
       <div className="absolute inset-0 bg-linear-to-t from-black/45 via-black/10 to-transparent opacity-90" />
       {badge ? (
-        <div className="absolute bottom-2 left-2">
+        <div className="absolute bottom-2 start-2">
           <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wide bg-emerald-50 text-emerald-700">
             {badge}
           </span>
@@ -56,7 +56,7 @@ function docThumb(url: string): ReactNode {
       target="_blank"
       rel="noreferrer"
       className={`${PREVIEW_BOX} bg-slate-50 flex items-center justify-center text-slate-600 text-[12px] font-semibold`}
-      title="Open document"
+      title="باز کردن سند"
     >
       DOC
     </a>
@@ -69,7 +69,7 @@ export function renderLocalResourcePreview(r: ProgramResource): ReactNode {
   const isYouTube = r.type === 'youtube' || (r.type === 'link' && !!yid)
   const thumb = isYouTube && yid ? `https://img.youtube.com/vi/${yid}/mqdefault.jpg` : null
 
-  if (r.type === 'video' || isYouTube) return videoThumb(r.url, r.title, thumb, isYouTube ? 'YouTube Video' : 'Video')
+  if (r.type === 'video' || isYouTube) return videoThumb(r.url, r.title, thumb, isYouTube ? 'ویدیوی یوتیوب' : 'ویدیو')
   if (r.type === 'pdf') return pdfThumb(r.url, r.title)
   return null
 }

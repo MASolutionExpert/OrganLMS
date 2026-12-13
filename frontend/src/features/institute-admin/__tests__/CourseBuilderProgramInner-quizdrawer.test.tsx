@@ -31,19 +31,19 @@ describe('CourseBuilderProgramInner quiz drawer', () => {
       />,
     )
 
-    await user.click(screen.getByRole('button', { name: /add item/i }))
-    await user.click(screen.getByRole('menuitem', { name: /\+\s*quiz/i }))
+    await user.click(screen.getByRole('button', { name: /افزودن آیتم/i }))
+    await user.click(screen.getByRole('menuitem', { name: /کوییز/ }))
 
-    expect(screen.getByText(/add quiz/i)).toBeTruthy()
+    expect(screen.getByText(/افزودن کوییز/i)).toBeTruthy()
 
     // Add second question, then remove one (covers removeDraft branch)
-    await user.click(screen.getByRole('button', { name: /add another question/i }))
-    const removeQuestionBtn = screen.getAllByRole('button', { name: /remove/i }).at(0)
+    await user.click(screen.getByRole('button', { name: /سؤال دیگر/i }))
+    const removeQuestionBtn = screen.getAllByRole('button', { name: /حذف/i }).at(0)
     expect(removeQuestionBtn).toBeTruthy()
     if (removeQuestionBtn) await user.click(removeQuestionBtn)
 
     // Fill draft question + options and select correct option (covers radio onChange branch)
-    const questionText = screen.getByPlaceholderText(/enter the question text/i)
+    const questionText = screen.getByPlaceholderText(/متن سؤال را وارد کنید/i)
     await user.type(questionText, 'What is 2+2?')
     const opt1 = screen.getByPlaceholderText(/option 1/i)
     const opt2 = screen.getByPlaceholderText(/option 2/i)
@@ -58,37 +58,37 @@ describe('CourseBuilderProgramInner quiz drawer', () => {
     await user.click(screen.getByRole('button', { name: /add option/i }))
     const opt3 = screen.getByPlaceholderText(/option 3/i)
     await user.type(opt3, '6')
-    const removeButtons = screen.getAllByLabelText(/remove option/i)
+    const removeButtons = screen.getAllByLabelText(/حذف گزینه/i)
     expect(removeButtons.length).toBeGreaterThanOrEqual(1)
     const removeBtn = removeButtons.at(-1)
     expect(removeBtn).toBeTruthy()
     if (removeBtn) await user.click(removeBtn)
 
-    // Create quiz: in local mode the drawer stays open and switches to "Edit Quiz"
-    await user.type(screen.getByPlaceholderText(/js basics quiz/i), 'Quick quiz')
-    await user.click(screen.getByRole('button', { name: /create quiz/i }))
-    expect(await screen.findByText(/edit quiz/i)).toBeTruthy()
+    // Create quiz: in local mode the drawer stays open and switches to "ویرایش کوییز"
+    await user.type(screen.getByPlaceholderText(/کوییز مبانی JS/), 'Quick quiz')
+    await user.click(screen.getByRole('button', { name: /ایجاد کوییز/i }))
+    expect(await screen.findByText(/ویرایش کوییز/i)).toBeTruthy()
 
     // Questions panel + option rendering
-    expect(screen.getByText(/^Questions$/)).toBeTruthy()
+    expect(screen.getByText(/^سؤال‌ها$/)).toBeTruthy()
     expect(screen.getByText(/^q1$/i)).toBeTruthy()
     expect(screen.getByText(/what is 2\+2\?/i)).toBeTruthy()
-    expect(screen.getByRole('button', { name: /quiz created/i })).toHaveProperty('disabled', true)
+    expect(screen.getByRole('button', { name: /کوییز ایجاد شد/i })).toHaveProperty('disabled', true)
 
     // Close drawer via X button (covers close handler while editing)
-    await user.click(screen.getByRole('button', { name: /^close$/i }))
-    expect(screen.queryByText(/edit quiz/i)).toBeNull()
+    await user.click(screen.getByRole('button', { name: /^بستن$/i }))
+    expect(screen.queryByText(/ویرایش کوییز/i)).toBeNull()
 
     // Open edit drawer for the created quiz from the curriculum list
     const quizCard = screen.getByText('Quick quiz').closest('li')
     expect(quizCard).toBeTruthy()
     if (!quizCard) return
-    await user.click(within(quizCard).getByRole('button', { name: /^edit$/i }))
-    expect(await screen.findByText(/edit quiz/i)).toBeTruthy()
+    await user.click(within(quizCard).getByRole('button', { name: /^ویرایش$/i }))
+    expect(await screen.findByText(/ویرایش کوییز/i)).toBeTruthy()
     expect(screen.getByText(/what is 2\+2\?/i)).toBeTruthy()
 
-    await user.click(screen.getByRole('button', { name: /^close$/i }))
-    expect(screen.queryByText(/edit quiz/i)).toBeNull()
+    await user.click(screen.getByRole('button', { name: /^بستن$/i }))
+    expect(screen.queryByText(/ویرایش کوییز/i)).toBeNull()
   })
 })
 

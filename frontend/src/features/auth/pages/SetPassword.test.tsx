@@ -47,8 +47,8 @@ describe('SetPassword', () => {
         <SetPassword />
       </MemoryRouter>
     )
-    expect(screen.getByText(/Invalid or expired link/i)).toBeTruthy()
-    expect(screen.getByRole('link', { name: /Back to sign in/i })).toBeTruthy()
+    expect(screen.getByText(/لینک نامعتبر یا منقضی است/i)).toBeTruthy()
+    expect(screen.getByRole('link', { name: /بازگشت به ورود/i })).toBeTruthy()
   })
 
   it('validates form inputs before calling API', async () => {
@@ -63,17 +63,17 @@ describe('SetPassword', () => {
     const form = document.querySelector('form') as HTMLFormElement
 
     fireEvent.submit(form)
-    expect(screen.getByText('Please fill both fields.')).toBeTruthy()
+    expect(screen.getByText('لطفاً هر دو فیلد را پر کنید.')).toBeTruthy()
 
-    fireEvent.change(screen.getByLabelText(/New password/i), { target: { value: '12345678' } })
-    fireEvent.change(screen.getByLabelText(/Confirm password/i, { selector: 'input' }), { target: { value: '87654321' } })
+    fireEvent.change(screen.getByLabelText(/رمز عبور جدید/i), { target: { value: '12345678' } })
+    fireEvent.change(screen.getByLabelText(/تکرار رمز عبور/, { selector: 'input' }), { target: { value: '87654321' } })
     fireEvent.submit(form)
-    expect(screen.getByText('Passwords do not match.')).toBeTruthy()
+    expect(screen.getByText('رمزهای عبور یکسان نیستند.')).toBeTruthy()
 
-    fireEvent.change(screen.getByLabelText(/New password/i), { target: { value: '123' } })
-    fireEvent.change(screen.getByLabelText(/Confirm password/i, { selector: 'input' }), { target: { value: '123' } })
+    fireEvent.change(screen.getByLabelText(/رمز عبور جدید/i), { target: { value: '123' } })
+    fireEvent.change(screen.getByLabelText(/تکرار رمز عبور/, { selector: 'input' }), { target: { value: '123' } })
     fireEvent.submit(form)
-    expect(screen.getByText('Password must be at least 8 characters.')).toBeTruthy()
+    expect(screen.getByText('رمز عبور باید حداقل 8 کاراکتر باشد.')).toBeTruthy()
 
     expect(mockAcceptInviteApi).not.toHaveBeenCalled()
   })
@@ -89,15 +89,15 @@ describe('SetPassword', () => {
       </MemoryRouter>
     )
 
-    fireEvent.change(screen.getByLabelText(/New password/i), { target: { value: '12345678' } })
-    fireEvent.change(screen.getByLabelText(/Confirm password/i, { selector: 'input' }), { target: { value: '12345678' } })
+    fireEvent.change(screen.getByLabelText(/رمز عبور جدید/i), { target: { value: '12345678' } })
+    fireEvent.change(screen.getByLabelText(/تکرار رمز عبور/, { selector: 'input' }), { target: { value: '12345678' } })
     const form = document.querySelector('form') as HTMLFormElement
     fireEvent.submit(form)
 
     await waitFor(() => {
       expect(mockAcceptInviteApi).toHaveBeenCalledWith({ token: 'abc', password: '12345678' })
     })
-    expect(showToast).toHaveBeenCalledWith('Password set successfully. You can now sign in.', 'success')
+    expect(showToast).toHaveBeenCalledWith('رمز عبور با موفقیت تنظیم شد. اکنون می‌توانید وارد شوید.', 'success')
 
     await new Promise((r) => setTimeout(r, 850))
     expect(mockNavigate).toHaveBeenCalledWith('/login', { replace: true })
@@ -113,8 +113,8 @@ describe('SetPassword', () => {
       </MemoryRouter>
     )
 
-    fireEvent.change(screen.getByLabelText(/New password/i), { target: { value: '12345678' } })
-    fireEvent.change(screen.getByLabelText(/Confirm password/i, { selector: 'input' }), { target: { value: '12345678' } })
+    fireEvent.change(screen.getByLabelText(/رمز عبور جدید/i), { target: { value: '12345678' } })
+    fireEvent.change(screen.getByLabelText(/تکرار رمز عبور/, { selector: 'input' }), { target: { value: '12345678' } })
     const form = document.querySelector('form') as HTMLFormElement
     fireEvent.submit(form)
 

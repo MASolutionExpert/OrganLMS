@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { useState } from "react";
-import { CheckCircle, XCircle, ArrowLeft } from "lucide-react";
+import { CheckCircle, XCircle, ArrowRight } from "lucide-react";
 import type { ApiNodeQuizReview, ApiNodeQuizReviewQuestion } from "@/lib/api/organizations";
 import QuestionStepper from "@/components/common/QuestionStepper";
 
@@ -62,9 +62,9 @@ export default function QuizReview({
     <div className="bg-white rounded-2xl shadow-sm p-6 space-y-6 animate-in fade-in duration-500">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h4 className="text-sm font-bold text-slate-800">Answer Review</h4>
+          <h4 className="text-sm font-bold text-slate-800">مرور پاسخ‌ها</h4>
           <p className="text-[10px] text-slate-400 uppercase tracking-widest mt-0.5">
-            Your answers highlighted
+            پاسخ‌های شما برجسته شد
           </p>
         </div>
         <button
@@ -72,12 +72,12 @@ export default function QuizReview({
           onClick={onBack}
           className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all shrink-0"
         >
-          <ArrowLeft className="h-3.5 w-3.5" /> Back
+          <ArrowRight className="h-3.5 w-3.5" /> بازگشت
         </button>
       </div>
 
       {questions.length === 0 ? (
-        <p className="py-10 text-center text-sm text-slate-400">No question data available.</p>
+        <p className="py-10 text-center text-sm text-slate-400">داده سؤالی در دسترس نیست.</p>
       ) : (
         <QuestionStepper
           mode="review"
@@ -95,7 +95,7 @@ export default function QuizReview({
                   </p>
                 )}
                 <p className="text-sm font-semibold text-slate-800">
-                  <span className="text-brand-teal mr-2">{i + 1}.</span>
+                  <span className="text-brand-teal me-2">{i + 1}.</span>
                   {q.question_text}
                 </p>
                 <div className="space-y-2">
@@ -122,7 +122,7 @@ export default function QuizReview({
                       return (
                         <div
                           key={opt.id}
-                          className={`w-full text-left px-4 py-3 rounded-xl border text-sm font-medium flex items-center gap-3 ${optClass}`}
+                          className={`w-full text-start px-4 py-3 rounded-xl border text-sm font-medium flex items-center gap-3 ${optClass}`}
                         >
                           {icon}
                           <span className="flex-1">{opt.option_text}</span>
@@ -130,7 +130,7 @@ export default function QuizReview({
                             <span
                               className={`text-[10px] font-bold uppercase tracking-widest shrink-0 ${rightPick ? "text-emerald-600" : "text-red-500"}`}
                             >
-                              Your answer
+                              پاسخ شما
                             </span>
                           )}
                         </div>

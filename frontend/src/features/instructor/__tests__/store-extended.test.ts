@@ -334,7 +334,7 @@ describe('addContentItem', () => {
     const course = addCourse({ name: 'Quiz Item Course', code: 'QIC1', summary: '' })
     const section = addContentSection(course.id, 'Quiz Section')
     const item = addContentItem(course.id, section!.id, {
-      type: 'quiz',
+      type: 'کوییز',
       title: 'Quiz 1',
       linkedAssessmentId: 'a1',
     })

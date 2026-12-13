@@ -25,8 +25,8 @@ import { showToast } from '@/lib/toastApi'
 const PAGE_SIZE = 10
 
 const ROLE_OPTIONS = [
-  { value: 'org_admin', label: 'Organization Admin' },
-  { value: 'teacher', label: 'Operator (Trainer)' },
+  { value: 'org_admin', label: 'مدیر سازمان' },
+  { value: 'teacher', label: 'اپراتور (مربی)' },
 ] as const
 
 type StaffRole = (typeof ROLE_OPTIONS)[number]['value']
@@ -86,7 +86,7 @@ export default function Operators() {
         if (list.length > 0) setOrgId((current) => current || list[0].id)
       })
       .catch((err: unknown) => {
-        showToast(err instanceof Error ? err.message : 'Could not load organizations.')
+        showToast(err instanceof Error ? err.message : 'بارگذاری سازمان‌ها ناموفق بود.')
       })
   }, [])
 
@@ -107,7 +107,7 @@ export default function Operators() {
       setStaff(data.results)
       setCount(data.count)
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Could not load admins and operators.')
+      showToast(err instanceof Error ? err.message : 'بارگذاری مدیران و اپراتورها ناموفق بود.')
     } finally {
       setLoading(false)
     }
@@ -128,7 +128,7 @@ export default function Operators() {
 
   const openCreate = () => {
     if (!orgId) {
-      showToast('Create an organization first.')
+      showToast('ابتدا یک سازمان ایجاد کنید.')
       return
     }
     setEditing(null)
@@ -153,7 +153,7 @@ export default function Operators() {
   const handleSubmit = async () => {
     if (!orgId) return
     if (!form.email.trim() || !form.firstName.trim() || !form.lastName.trim()) {
-      showToast('Email, first name and last name are required.')
+      showToast('ایمیل، نام و نام خانوادگی الزامی است.')
       return
     }
     setSaving(true)
@@ -167,7 +167,7 @@ export default function Operators() {
           role_name: form.role,
           is_active: form.isActive,
         })
-        showToast('Admin/operator updated.', 'success')
+        showToast('مدیر/اپراتور به‌روزرسانی شد.', 'success')
       } else {
         await createStaffApi(orgId, {
           user_email: form.email.trim(),
@@ -177,12 +177,12 @@ export default function Operators() {
           role_name: form.role,
           is_active: form.isActive,
         })
-        showToast('Admin/operator created.', 'success')
+        showToast('مدیر/اپراتور ایجاد شد.', 'success')
       }
       setFormOpen(false)
       fetchStaff()
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Could not save admin/operator.')
+      showToast(err instanceof Error ? err.message : 'ذخیره مدیر/اپراتور ناموفق بود.')
     } finally {
       setSaving(false)
     }
@@ -193,12 +193,12 @@ export default function Operators() {
     setDeleting(true)
     try {
       await deleteStaffApi(orgId, String(deleteTarget.id))
-      showToast('Admin/operator removed.', 'success')
+      showToast('مدیر/اپراتور حذف شد.', 'success')
       setDeleteTarget(null)
       if (staff.length === 1 && page > 1) setPage(page - 1)
       else fetchStaff()
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Could not remove admin/operator.')
+      showToast(err instanceof Error ? err.message : 'حذف مدیر/اپراتور ناموفق بود.')
     } finally {
       setDeleting(false)
     }
@@ -210,58 +210,58 @@ export default function Operators() {
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           <div className="w-full lg:w-72">
             <Dropdown
-              label="Organization"
+              label="سازمان"
               value={orgId}
               options={orgOptions}
               onChange={(value) => {
                 setOrgId(value)
                 setPage(1)
               }}
-              placeholder="Select organization…"
+              placeholder="انتخاب سازمان…"
             />
           </div>
           <Input
             value={search}
             onChange={(e) => handleSearchChange(e.target.value)}
-            placeholder="Search by name or email…"
+            placeholder="جستجو بر اساس نام یا ایمیل…"
             leftIcon={<Search className="h-4 w-4" />}
             containerClassName="w-full lg:w-64"
           />
-          <Button className="lg:ml-auto" leftIcon={<Plus className="h-4 w-4" />} onClick={openCreate}>
-            New Admin / Operator
+          <Button className="lg:ms-auto" leftIcon={<Plus className="h-4 w-4" />} onClick={openCreate}>
+            مدیر / اپراتور جدید
           </Button>
         </div>
 
         <div className="mt-6 overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-slate-200 text-left text-slate-500">
-                <th className="py-3 pr-4 font-medium">Person</th>
-                <th className="py-3 pr-4 font-medium">Role</th>
-                <th className="py-3 pr-4 font-medium">Status</th>
-                <th className="py-3 pr-4 font-medium">Joined</th>
-                <th className="py-3 font-medium text-right">Actions</th>
+              <tr className="border-b border-slate-200 text-start text-slate-500">
+                <th className="py-3 pe-4 font-medium">شخص</th>
+                <th className="py-3 pe-4 font-medium">نقش</th>
+                <th className="py-3 pe-4 font-medium">وضعیت</th>
+                <th className="py-3 pe-4 font-medium">تاریخ عضویت</th>
+                <th className="py-3 font-medium text-end">عملیات</th>
               </tr>
             </thead>
             <tbody>
               {!orgId ? (
                 <tr>
                   <td colSpan={5} className="py-8 text-center text-slate-500">
-                    Select an organization to see its admins and operators.
+                    سازمانی را انتخاب کنید تا مدیران و اپراتورهای آن را ببینید.
                   </td>
                 </tr>
               ) : loading ? (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-slate-500">Loading people…</td>
+                  <td colSpan={5} className="py-8 text-center text-slate-500">در حال بارگذاری افراد…</td>
                 </tr>
               ) : staff.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-slate-500">No admins or operators found.</td>
+                  <td colSpan={5} className="py-8 text-center text-slate-500">مدیر یا اپراتوری یافت نشد.</td>
                 </tr>
               ) : (
                 staff.map((member) => (
                   <tr key={member.id} className="border-b border-slate-100 last:border-0">
-                    <td className="py-3 pr-4">
+                    <td className="py-3 pe-4">
                       <div className="flex items-center gap-3">
                         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-600">
                           <UserCog className="h-4 w-4" />
@@ -274,30 +274,30 @@ export default function Operators() {
                         </div>
                       </div>
                     </td>
-                    <td className="py-3 pr-4">
+                    <td className="py-3 pe-4">
                       <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${
                         member.role_detail?.name === 'org_admin'
                           ? 'bg-violet-100 text-violet-700'
                           : 'bg-sky-100 text-sky-700'
                       }`}>
-                        {member.role_detail?.name === 'org_admin' ? 'Organization Admin' : 'Operator'}
+                        {member.role_detail?.name === 'org_admin' ? 'مدیر سازمان' : 'Operator'}
                       </span>
                     </td>
-                    <td className="py-3 pr-4">
+                    <td className="py-3 pe-4">
                       <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${
                         member.is_active ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'
                       }`}>
                         {member.is_active ? 'Active' : 'Inactive'}
                       </span>
                     </td>
-                    <td className="py-3 pr-4 text-slate-600">
-                      {member.joined_at ? new Date(member.joined_at).toLocaleDateString() : '—'}
+                    <td className="py-3 pe-4 text-slate-600">
+                      {member.joined_at ? new Date(member.joined_at).toLocaleDateString('fa-IR-u-nu-latn') : '—'}
                     </td>
                     <td className="py-3">
                       <div className="flex items-center justify-end gap-2">
                         <button
                           type="button"
-                          title="Edit"
+                          title="ویرایش"
                           onClick={() => openEdit(member)}
                           className="rounded-lg border border-amber-200 bg-amber-50 p-2 text-amber-700 hover:bg-amber-100"
                         >
@@ -305,7 +305,7 @@ export default function Operators() {
                         </button>
                         <button
                           type="button"
-                          title="Remove"
+                          title="حذف"
                           onClick={() => setDeleteTarget(member)}
                           className="rounded-lg border border-red-200 bg-red-50 p-2 text-red-600 hover:bg-red-100"
                         >
@@ -326,32 +326,32 @@ export default function Operators() {
       <Modal open={formOpen} onClose={() => setFormOpen(false)} maxWidth="max-w-xl">
         <div className="space-y-4">
           <h2 className="text-lg font-bold text-slate-800">
-            {editing ? 'Edit admin / operator' : 'New admin / operator'}
+            {editing ? 'ویرایش مدیر / اپراتور' : 'مدیر / اپراتور جدید'}
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <Input
-              label="Email"
+              label="ایمیل"
               type="email"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
             />
             <Input
-              label="Phone"
+              label="تلفن"
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
             />
             <Input
-              label="First name"
+              label="نام"
               value={form.firstName}
               onChange={(e) => setForm({ ...form, firstName: e.target.value })}
             />
             <Input
-              label="Last name"
+              label="نام خانوادگی"
               value={form.lastName}
               onChange={(e) => setForm({ ...form, lastName: e.target.value })}
             />
             <Dropdown
-              label="Role"
+              label="نقش"
               value={form.role}
               options={ROLE_OPTIONS.map((o) => ({ value: o.value, label: o.label }))}
               onChange={(value) => setForm({ ...form, role: value })}
@@ -360,15 +360,15 @@ export default function Operators() {
               <ToggleSwitch
                 checked={form.isActive}
                 onChange={(checked) => setForm({ ...form, isActive: checked })}
-                label={<span className="text-sm text-slate-600">Active</span>}
-                aria-label="Person active"
+                label={<span className="text-sm text-slate-600">فعال</span>}
+                aria-label="شخص فعال"
               />
             </div>
           </div>
           <div className="flex justify-end gap-2 pt-2">
-            <Button variant="secondary" onClick={() => setFormOpen(false)}>Cancel</Button>
+            <Button variant="secondary" onClick={() => setFormOpen(false)}>انصراف</Button>
             <Button loading={saving} onClick={handleSubmit}>
-              {editing ? 'Save changes' : 'Create'}
+              {editing ? 'ذخیره تغییرات' : 'Create'}
             </Button>
           </div>
         </div>
@@ -376,9 +376,9 @@ export default function Operators() {
 
       <ConfirmationModal
         isOpen={Boolean(deleteTarget)}
-        title="Remove admin / operator"
+        title="حذف مدیر / اپراتور"
         message={`Remove "${deleteTarget?.user_detail.email ?? ''}" from this organization?`}
-        confirmText="Remove"
+        confirmText="حذف"
         type="danger"
         isLoading={deleting}
         onConfirm={handleDelete}

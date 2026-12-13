@@ -61,7 +61,7 @@ export default function DonutChart({
         aria-labelledby={titleId}
         className="shrink-0 -rotate-90"
       >
-        <title id={titleId}>{centerLabel ?? 'Donut chart'}</title>
+        <title id={titleId}>{centerLabel ?? 'نمودار دونات'}</title>
         {/* Track */}
         <circle
           cx={size / 2}
@@ -103,7 +103,7 @@ export default function DonutChart({
                 <li key={s.label} className="flex items-center gap-2 text-[13px]">
                   <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: s.color }} />
                   <span className="text-slate-600 truncate">{s.label}</span>
-                  <span className="ml-auto font-semibold text-slate-800 tabular-nums">{s.value.toLocaleString()}</span>
+                  <span className="ms-auto font-semibold text-slate-800 tabular-nums">{s.value.toLocaleString()}</span>
                 </li>
               ))}
             </ul>

@@ -32,38 +32,38 @@ export default function CreateProgramModal({
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
-          aria-label="Close"
+          className="absolute top-4 end-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+          aria-label="بستن"
         >
           <X className="h-5 w-5" />
         </button>
-        <h3 className="text-base font-semibold text-slate-800 mb-4 pr-8">
-          Create Program
+        <h3 className="text-base font-semibold text-slate-800 mb-4 pe-8">
+          ایجاد برنامه
         </h3>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label htmlFor="program-name" className="block text-sm font-medium text-slate-700 mb-1">
-              Program name
+              نام برنامه
             </label>
             <input
               id="program-name"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Advanced JavaScript"
+              placeholder="مثلاً JavaScript پیشرفته"
               className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none transition-all"
               required
             />
           </div>
           <div>
             <label htmlFor="program-summary" className="block text-sm font-medium text-slate-700 mb-1">
-              Summary
+              خلاصه
             </label>
             <textarea
               id="program-summary"
               value={summary}
               onChange={(e) => setSummary(e.target.value)}
-              placeholder="Brief description..."
+              placeholder="توضیح کوتاه..."
               rows={3}
               className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none transition-all"
             />
@@ -74,13 +74,13 @@ export default function CreateProgramModal({
               onClick={onClose}
               className="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors"
             >
-              Cancel
+              انصراف
             </button>
             <button
               type="submit"
               className="px-4 py-2 rounded-xl bg-brand-teal text-white font-medium hover:opacity-90 transition-opacity active:scale-[0.99]"
             >
-              Create
+              ایجاد
             </button>
           </div>
         </form>

@@ -4,7 +4,7 @@
 import { CheckCircle, Sparkles } from "lucide-react";
 import type { RoadmapNodeData } from "./courseMeta";
 
-/** "Quick Outline" + "Focus Areas" guidance shown inside an expanded node. */
+/** "سرفصل سریع" + "حوزه‌های تمرکز" guidance shown inside an expanded node. */
 type GuidanceItem = { id: string | number; text: string };
 
 /** The node-detail payload carries these as lists, though RoadmapNodeData doesn't declare them. */
@@ -32,14 +32,14 @@ export default function GuidanceSection({ node }: { readonly node: GuidanceNode 
           <div className="flex items-center gap-1.5 text-brand-teal">
             <CheckCircle className="h-3 w-3" />
             <span className="text-[10px] font-bold uppercase tracking-widest leading-none">
-              Quick Outline
+              نمای کلی سریع
             </span>
           </div>
           <ul className="space-y-1.5">
             {outline.map((item) => (
               <li
                 key={item.id}
-                className="text-xs font-medium text-slate-800 leading-relaxed pr-4 flex items-start gap-2"
+                className="text-xs font-medium text-slate-800 leading-relaxed pe-4 flex items-start gap-2"
               >
                 <span className="h-1 w-1 rounded-full bg-brand-teal/40 mt-1.5 shrink-0" />
                 {item.text}
@@ -53,7 +53,7 @@ export default function GuidanceSection({ node }: { readonly node: GuidanceNode 
           <div className="flex items-center gap-1.5 text-indigo-400">
             <Sparkles className="h-3 w-3" />
             <span className="text-[10px] font-bold uppercase tracking-widest leading-none">
-              Focus Areas
+              نواحی تمرکز
             </span>
           </div>
           <ul className="space-y-1.5">

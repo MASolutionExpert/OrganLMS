@@ -105,7 +105,7 @@ function ModuleAccordion({
       <button
         type="button"
         onClick={() => toggleModule(moduleId)}
-        className="w-full flex items-center justify-between gap-3 p-5 text-left"
+        className="w-full flex items-center justify-between gap-3 p-5 text-start"
       >
         <div>
           <p className="text-xs font-semibold text-slate-500 tracking-wide uppercase">Step {idx + 1}</p>
@@ -127,7 +127,7 @@ function ModuleAccordion({
               onClick={() => { void onAddPhase(moduleId) }}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-brand-teal/40 bg-white hover:bg-brand-teal/5 text-brand-teal"
             >
-              Add Chapter
+              افزودن فصل
             </button>
           </div>
 
@@ -154,7 +154,7 @@ function ModuleAccordion({
                     <button
                       type="button"
                       onClick={() => togglePhase(ch.id)}
-                      className="w-full flex items-center justify-between gap-2 p-3.5 text-left"
+                      className="w-full flex items-center justify-between gap-2 p-3.5 text-start"
                     >
                       <div className="min-w-0">
                         <p className="text-sm font-semibold text-slate-800">{ch.title}</p>
@@ -173,8 +173,8 @@ function ModuleAccordion({
                             e.stopPropagation()
                             void onEditChapter(moduleId, ch.id)
                           }}
-                          aria-label="Edit phase"
-                          title="Edit"
+                          aria-label="ویرایش فاز"
+                          title="ویرایش"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                         </button>
@@ -185,8 +185,8 @@ function ModuleAccordion({
                             e.stopPropagation()
                             void onDeleteChapter(moduleId, ch.id)
                           }}
-                          aria-label="Delete phase"
-                          title="Delete"
+                          aria-label="حذف فاز"
+                          title="حذف"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -209,7 +209,7 @@ function ModuleAccordion({
               })}
             </div>
           ) : (
-            <p className="text-xs text-slate-500">No programs added for this level yet.</p>
+            <p className="text-xs text-slate-500">هنوز برنامه‌ای برای این سطح اضافه نشده است.</p>
           )}
         </div>
       )}
@@ -217,7 +217,7 @@ function ModuleAccordion({
   )
 }
 
-/** "Levels & Programs" card: every level as a collapsible accordion of phases. */
+/** "سطح‌ها و برنامه‌ها" card: every level as a collapsible accordion of phases. */
 export default function LevelProgramsSection({
   visibleApiModules,
   ...rest
@@ -235,7 +235,7 @@ export default function LevelProgramsSection({
   }
 
   return (
-    <PageCard title="Levels & Programs">
+    <PageCard title="سطح‌ها و برنامه‌ها">
       <div className="space-y-5">
         {[...visibleApiModules]
           .sort((a, b) => (a.sequence_order ?? 0) - (b.sequence_order ?? 0))

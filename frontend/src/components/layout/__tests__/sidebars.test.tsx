@@ -34,7 +34,7 @@ describe('InstructorSidebar', () => {
   it('renders expanded with links under /trainer', () => {
     const { container } = renderInRouter(<InstructorSidebar collapsed={false} />, '/trainer')
     expect(container.querySelector('aside')?.className).toContain('w-64')
-    expect(screen.getByRole('link', { name: /assigned courses/i })).toHaveAttribute('href', '/trainer/courses')
+    expect(screen.getByRole('link', { name: /دوره‌های تخصیص‌یافته/i })).toHaveAttribute('href', '/trainer/courses')
   })
 })
 
@@ -42,6 +42,6 @@ describe('StudentSidebar', () => {
   it('renders without crashing', () => {
     const { container } = renderInRouter(<StudentSidebar collapsed={false} />, '/student')
     expect(container.querySelector('aside')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /my courses/i })).toHaveAttribute('href', '/student/my-courses')
+    expect(screen.getByRole('link', { name: /دوره‌های من/i })).toHaveAttribute('href', '/student/my-courses')
   })
 })

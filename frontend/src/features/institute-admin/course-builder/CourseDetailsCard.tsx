@@ -41,12 +41,12 @@ export default function CourseDetailsCard({
   onCreateNew,
 }: CourseDetailsCardProps) {
   return (
-    <PageCard title="Course Details">
+    <PageCard title="جزئیات دوره">
       <form onSubmit={onSubmit} className="space-y-4">
         <div className="grid sm:grid-cols-2 gap-4">
           <Input
             id="course-name"
-            label="Course Name"
+            label="نام دوره"
             value={form.name}
             onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
             required
@@ -56,13 +56,13 @@ export default function CourseDetailsCard({
               htmlFor="course-status"
               className="block text-sm font-medium text-slate-700 mb-1"
             >
-              Status
+              وضعیت
             </label>
             <Dropdown
               value={form.status}
               options={[
-                { value: "draft", label: "Draft" },
-                { value: "published", label: "Published" },
+                { value: "draft", label: "پیش‌نویس" },
+                { value: "published", label: "منتشرشده" },
               ]}
               onChange={(v) =>
                 setForm((p) => ({ ...p, status: toCourseStatus(v) }))
@@ -73,7 +73,7 @@ export default function CourseDetailsCard({
 
         <Textarea
           id="course-description"
-          label="Description"
+          label="توضیحات"
           value={form.description}
           onChange={(e) =>
             setForm((p) => ({ ...p, description: e.target.value }))
@@ -82,8 +82,8 @@ export default function CourseDetailsCard({
         />
 
         <ImageUploadField
-          label="Thumbnail"
-          hint="JPG, PNG, WEBP · Max 2 MB · Recommended 1280×720"
+          label="تصویر بندانگشتی"
+          hint="JPG، PNG، WEBP · حداکثر 2 MB · اندازه پیشنهادی 1280×720"
           id="course-thumbnail"
           previewUrl={form.thumbnailPreview}
           isNewSelection={!!form.thumbnailFile}
@@ -105,11 +105,11 @@ export default function CourseDetailsCard({
 
         <div className="flex justify-end pt-2 gap-3">
           {isEditMode ? (
-            <Button type="submit">Update Course Meta</Button>
+            <Button type="submit">به‌روزرسانی اطلاعات دوره</Button>
           ) : (
             <Button
               loading={creatingCourse}
-              loadingText="Creating…"
+              loadingText="در حال ایجاد…"
               onClick={onCreateNew}
             >
               {createButtonLabel}

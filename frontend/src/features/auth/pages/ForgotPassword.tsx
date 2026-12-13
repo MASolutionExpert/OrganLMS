@@ -18,11 +18,11 @@ export default function ForgotPassword() {
     e.preventDefault()
     setError('')
     if (!email.trim()) {
-      setError('Please enter your email.')
+      setError('لطفاً ایمیل خود را وارد کنید.')
       return
     }
     if (!isValidEmail(email)) {
-      showToast('Enter a valid email address.', 'warning')
+      showToast('نشانی ایمیل معتبر وارد کنید.', 'warning')
       return
     }
     setLoading(true)
@@ -30,7 +30,7 @@ export default function ForgotPassword() {
       await forgotPasswordApi(email.trim().toLowerCase())
       setSent(true)
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to send reset link. Please try again.', 'error')
+      showToast(err instanceof Error ? err.message : 'ارسال لینک بازنشانی ناموفق بود. لطفاً دوباره تلاش کنید.', 'error')
     } finally {
       setLoading(false)
     }
@@ -40,7 +40,7 @@ export default function ForgotPassword() {
     return (
       <div className="min-h-full flex items-center justify-center bg-slate-50 px-4">
         <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 border border-slate-200 text-center">
-          <h1 className="text-2xl font-bold text-slate-800 mb-4">Check your email</h1>
+          <h1 className="text-2xl font-bold text-slate-800 mb-4">ایمیل خود را بررسی کنید</h1>
           <p className="text-slate-600 mb-6">
             If an account exists for <span className="font-medium text-slate-800">{email}</span>,
             a password reset link has been sent. Please check your inbox.
@@ -48,7 +48,7 @@ export default function ForgotPassword() {
 
           <div className="mt-4 flex justify-center">
             <Link to="/login" className="text-sm text-slate-500 hover:text-slate-700">
-              Back to sign in
+              بازگشت به ورود
             </Link>
           </div>
         </div>
@@ -59,14 +59,14 @@ export default function ForgotPassword() {
   return (
     <div className="min-h-full flex items-center justify-center bg-slate-50 px-4">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 border border-slate-200">
-        <h1 className="text-2xl font-bold text-slate-800 text-center mb-6">Forgot password</h1>
+        <h1 className="text-2xl font-bold text-slate-800 text-center mb-6">فراموشی رمز عبور</h1>
         <p className="text-slate-600 text-center mb-6">
-          Enter your email and we&apos;ll send you a link to reset your password.
+          ایمیل خود را وارد کنید تا لینک بازیابی رمز عبور برایتان ارسال شود.
         </p>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">
-              Email
+              ایمیل
             </label>
             <input
               id="email"
@@ -83,10 +83,10 @@ export default function ForgotPassword() {
             disabled={loading}
             className="w-full py-2.5 px-4 rounded-lg bg-brand-teal text-white font-medium hover:opacity-90 transition disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            {loading ? 'Sending…' : 'Send reset link'}
+            {loading ? 'در حال ارسال…' : 'ارسال لینک بازنشانی'}
           </button>
           <div className="flex justify-center">
-            <BackButton label="Back to sign in" to="/login" />
+            <BackButton label="بازگشت به ورود" to="/login" />
           </div>
         </form>
       </div>

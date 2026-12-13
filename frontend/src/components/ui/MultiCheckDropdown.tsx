@@ -29,10 +29,10 @@ export default function MultiCheckDropdown({
   options,
   selected,
   onChange,
-  placeholder = 'Select…',
+  placeholder = 'انتخاب کنید…',
   disabled = false,
   searchable = true,
-  searchPlaceholder = 'Search…',
+  searchPlaceholder = 'جستجو…',
 }: MultiCheckDropdownProps) {
   const [open, setOpen] = useState(false)
   const [search, setSearch] = useState('')
@@ -69,8 +69,8 @@ export default function MultiCheckDropdown({
   }, [options, search, searchable])
 
   let label = placeholder
-  if (selected.length === 1) label = options.find((o) => o.id === selected[0])?.name ?? '1 selected'
-  else if (selected.length > 1) label = `${selected.length} selected`
+  if (selected.length === 1) label = options.find((o) => o.id === selected[0])?.name ?? '1 انتخاب‌شده'
+  else if (selected.length > 1) label = `${selected.length} انتخاب‌شده`
 
   return (
     <div ref={ref} className="relative">
@@ -90,13 +90,13 @@ export default function MultiCheckDropdown({
           {searchable && (
             <div className="p-2 border-b border-slate-100">
               <div className="relative">
-                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 pointer-events-none" />
+                <Search className="absolute start-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 pointer-events-none" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder={searchPlaceholder}
-                  className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 text-sm outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20 transition-colors"
+                  className="w-full ps-8 pe-3 py-1.5 rounded-lg border border-slate-200 text-sm outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20 transition-colors"
                   autoFocus
                 />
               </div>
@@ -104,10 +104,10 @@ export default function MultiCheckDropdown({
           )}
           <ul className="max-h-52 overflow-y-auto">
             {options.length === 0 && (
-              <li className="px-4 py-2.5 text-sm text-slate-400">No options available</li>
+              <li className="px-4 py-2.5 text-sm text-slate-400">گزینه‌ای در دسترس نیست</li>
             )}
             {options.length > 0 && filtered.length === 0 && (
-              <li className="px-4 py-2.5 text-sm text-slate-400">No matches found</li>
+              <li className="px-4 py-2.5 text-sm text-slate-400">موردی یافت نشد</li>
             )}
             {filtered.map((opt) => {
               const isSelected = selected.includes(opt.id)
@@ -116,7 +116,7 @@ export default function MultiCheckDropdown({
                   <button
                     type="button"
                     onClick={() => toggle(opt.id)}
-                    className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-left text-slate-700 hover:bg-slate-50 transition-colors"
+                    className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-start text-slate-700 hover:bg-slate-50 transition-colors"
                   >
                     <span className={`shrink-0 w-4 h-4 rounded border-2 flex items-center justify-center transition-colors ${
                       isSelected ? 'bg-brand-teal border-brand-teal' : 'border-slate-300 bg-white'

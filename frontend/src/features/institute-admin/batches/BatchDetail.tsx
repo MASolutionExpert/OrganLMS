@@ -104,7 +104,7 @@ export default function BatchDetail() {
       await updateStudentApi(orgId, batchId, getStudentApiId(s), { is_active: !s.is_active })
       setStudents(prev => prev.map(x => x.id === s.id ? { ...x, is_active: !s.is_active } : x))
     } catch {
-      showToast('Failed to update status.', 'error')
+      showToast('به‌روزرسانی وضعیت ناموفق بود.', 'error')
     } finally {
       setTogglingIds(prev => { const s2 = new Set(prev); s2.delete(id); return s2 })
     }
@@ -131,10 +131,10 @@ export default function BatchDetail() {
     setDeleting(true)
     try {
       await removeStudentApi(orgId, batchId, deleteId)
-      showToast('Student removed.', 'success')
+      showToast('فراگیر حذف شد.', 'success')
       fetchStudents()
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to remove student.', 'error')
+      showToast(err instanceof Error ? err.message : 'حذف فراگیر ناموفق بود.', 'error')
     } finally {
       setDeleting(false)
       setDeleteId(null)
@@ -153,11 +153,11 @@ export default function BatchDetail() {
     if (!orgId || !batchId || !editTarget) return
     try {
       await updateStudentApi(orgId, batchId, getStudentApiId(editTarget), payload)
-      showToast('Student updated.', 'success')
+      showToast('فراگیر به‌روزرسانی شد.', 'success')
       setEditTarget(null)
       fetchStudents()
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to update student.', 'error')
+      showToast(err instanceof Error ? err.message : 'به‌روزرسانی فراگیر ناموفق بود.', 'error')
     }
   }
 
@@ -174,7 +174,7 @@ export default function BatchDetail() {
       {/* ── Header ── */}
       <div className="flex items-center gap-4 mb-6">
         <BackButton
-          label={isOrgAdmin ? 'Back to Batches' : 'Back to Organization'}
+          label={isOrgAdmin ? 'بازگشت به گروه‌ها' : 'بازگشت به سازمان'}
           onClick={() => navigate(isOrgAdmin ? '/org-admin/batches' : `/super-admin/organizations/${orgId}`)}
         />
         <div className="flex items-center gap-3 flex-1">
@@ -194,19 +194,19 @@ export default function BatchDetail() {
           <GraduationCap className="h-5 w-5 text-brand-teal" />
           Students
           {totalCount > 0 && (
-            <span className="ml-1 px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[11px] font-semibold">{totalCount}</span>
+            <span className="ms-1 px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[11px] font-semibold">{totalCount}</span>
           )}
         </h3>
 
         {/* Search */}
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+          <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
-            placeholder="Search by name or email…"
-            className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none text-sm bg-white"
+            placeholder="جستجو بر اساس نام یا ایمیل…"
+            className="w-full ps-9 pe-4 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none text-sm bg-white"
           />
         </div>
 
@@ -229,7 +229,7 @@ export default function BatchDetail() {
       {loadingStudents && (
         <div className="py-20 flex flex-col items-center justify-center">
           <Loader2 className="h-8 w-8 animate-spin text-brand-teal" />
-          <p className="text-slate-400 mt-3 text-sm">Loading students…</p>
+          <p className="text-slate-400 mt-3 text-sm">در حال بارگذاری فراگیران…</p>
         </div>
       )}
 
@@ -238,12 +238,12 @@ export default function BatchDetail() {
           <div className="h-16 w-16 bg-brand-teal/10 rounded-2xl flex items-center justify-center mb-4">
             <GraduationCap className="h-8 w-8 text-brand-teal" />
           </div>
-          <p className="text-slate-500 font-medium mb-6">No students in this batch yet</p>
+          <p className="text-slate-500 font-medium mb-6">هنوز فراگیری در این گروه نیست</p>
           <button
             onClick={() => setAddOpen(true)}
             className="px-6 py-2.5 rounded-xl bg-brand-teal text-white font-semibold hover:shadow-lg hover:shadow-brand-teal/30 hover:opacity-90 transition-all active:scale-[0.98]"
           >
-            Add your first student
+            نخستین فراگیر را اضافه کنید
           </button>
         </div>
       )}
@@ -261,10 +261,10 @@ export default function BatchDetail() {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50/50">
-                  <SortableHeader label="Name" sortKey="id" activeSortKey={sortKey as string | null} sortDir={sortDir} onSort={handleSort as (k: string) => void} className="text-xs font-semibold text-slate-500 uppercase" />
-                  <th className="text-left py-3 px-4 text-xs font-semibold text-slate-500 uppercase">Email</th>
-                  <SortableHeader label="Status" sortKey="is_active" activeSortKey={sortKey as string | null} sortDir={sortDir} onSort={handleSort as (k: string) => void} className="text-xs font-semibold text-slate-500 uppercase" />
-                  <SortableHeader label="Enrolled" sortKey="enrolled_at" activeSortKey={sortKey as string | null} sortDir={sortDir} onSort={handleSort as (k: string) => void} className="text-xs font-semibold text-slate-500 uppercase" />
+                  <SortableHeader label="نام" sortKey="id" activeSortKey={sortKey as string | null} sortDir={sortDir} onSort={handleSort as (k: string) => void} className="text-xs font-semibold text-slate-500 uppercase" />
+                  <th className="text-start py-3 px-4 text-xs font-semibold text-slate-500 uppercase">ایمیل</th>
+                  <SortableHeader label="وضعیت" sortKey="is_active" activeSortKey={sortKey as string | null} sortDir={sortDir} onSort={handleSort as (k: string) => void} className="text-xs font-semibold text-slate-500 uppercase" />
+                  <SortableHeader label="تاریخ ثبت‌نام" sortKey="enrolled_at" activeSortKey={sortKey as string | null} sortDir={sortDir} onSort={handleSort as (k: string) => void} className="text-xs font-semibold text-slate-500 uppercase" />
                   <th className="py-3 px-4" />
                 </tr>
               </thead>
@@ -275,26 +275,26 @@ export default function BatchDetail() {
                       <td className="py-3 px-4 text-slate-500 text-sm">{getStudentEmail(s) ?? '—'}</td>
                       <td className="py-3 px-4">
                         <button type="button" onClick={() => handleToggleActive(s)} disabled={togglingIds.has(String(s.id))} className={`flex items-center gap-2 ${togglingIds.has(String(s.id)) ? 'opacity-50' : ''}`}>
-                          <span className={`relative inline-flex h-5 w-9 shrink-0 rounded-full transition-colors duration-200 ${s.is_active !== false ? 'bg-emerald-500' : 'bg-slate-300'}`}><span className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform duration-200 mt-0.5 ml-0.5 ${s.is_active !== false ? 'translate-x-4' : 'translate-x-0'}`} /></span>
+                          <span className={`relative inline-flex h-5 w-9 shrink-0 rounded-full transition-colors duration-200 ${s.is_active !== false ? 'bg-emerald-500' : 'bg-slate-300'}`}><span className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform duration-200 mt-0.5 ms-0.5 ${s.is_active !== false ? '-translate-x-4' : 'translate-x-0'}`} /></span>
                           <span className={`text-[11px] font-bold uppercase tracking-wider ${s.is_active !== false ? 'text-emerald-600' : 'text-slate-400'}`}>{togglingIds.has(String(s.id)) ? '…' : s.is_active !== false ? 'Active' : 'Inactive'}</span>
                         </button>
                       </td>
                       <td className="py-3 px-4 text-slate-400 text-sm whitespace-nowrap">
-                        {s.enrolled_at ? new Date(s.enrolled_at).toLocaleDateString() : '—'}
+                        {s.enrolled_at ? new Date(s.enrolled_at).toLocaleDateString('fa-IR-u-nu-latn') : '—'}
                       </td>
                       <td className="py-3 px-4">
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             onClick={() => setEditTarget(s)}
                             className="h-8 w-8 rounded-lg bg-slate-50 flex items-center justify-center hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-all"
-                            title="Edit"
+                            title="ویرایش"
                           >
                             <Pencil className="h-3.5 w-3.5" />
                           </button>
                           <button
                             onClick={() => setDeleteId(getStudentApiId(s))}
                             className="h-8 w-8 rounded-lg bg-slate-50 flex items-center justify-center hover:bg-red-50 hover:text-red-500 text-slate-400 transition-all"
-                            title="Remove"
+                            title="حذف"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -403,7 +403,7 @@ function EditStudentModal({
     <div className="fixed inset-0 z-[9998] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-fade-in">
         <div className="bg-brand-teal px-6 py-4 flex items-center justify-between">
-          <h3 className="text-white font-bold text-[16px]">Edit Student</h3>
+          <h3 className="text-white font-bold text-[16px]">ویرایش فراگیر</h3>
           <button onClick={onClose} className="p-1.5 rounded-full bg-white/20 text-white hover:bg-white/30 transition-colors">
             <X className="h-4 w-4" />
           </button>
@@ -417,11 +417,11 @@ function EditStudentModal({
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-semibold text-slate-500 mb-1 uppercase tracking-wide">First Name</label>
+              <label className="block text-[11px] font-semibold text-slate-500 mb-1 uppercase tracking-wide">نام</label>
               <input value={firstName} onChange={(e) => setFirstName(e.target.value)} className={inputClass} />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold text-slate-500 mb-1 uppercase tracking-wide">Last Name</label>
+              <label className="block text-[11px] font-semibold text-slate-500 mb-1 uppercase tracking-wide">نام خانوادگی</label>
               <input value={lastName} onChange={(e) => setLastName(e.target.value)} className={inputClass} />
             </div>
           </div>
@@ -429,32 +429,32 @@ function EditStudentModal({
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label htmlFor="batch-phone" className="block text-[11px] font-semibold text-slate-500 mb-1 uppercase tracking-wide">
-                Phone Number
+                شماره تلفن
               </label>
               <input
                 id="batch-phone"
                 value={phoneNumber}
                 onChange={(e) => setPhoneNumber(e.target.value)}
-                placeholder="e.g. +91 9876543210"
+                placeholder="مثلاً +91 9876543210"
                 className={inputClass}
               />
             </div>
             <div>
               <label htmlFor="batch-student-id" className="block text-[11px] font-semibold text-slate-500 mb-1 uppercase tracking-wide">
-                Student ID
+                شناسه فراگیر
               </label>
               <input
                 id="batch-student-id"
                 value={studentId}
                 onChange={(e) => setStudentId(e.target.value)}
-                placeholder="e.g. ST001"
+                placeholder="مثلاً ST001"
                 className={inputClass}
               />
             </div>
           </div>
 
           <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-slate-50 border border-slate-100">
-            <label className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Active</label>
+            <label className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">فعال</label>
             <button type="button" onClick={() => setIsActive((p) => !p)} className="flex items-center">
               <div className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${isActive ? 'bg-emerald-500' : 'bg-slate-300'}`}>
                 <span className={`inline-block h-4 w-4 rounded-full bg-white shadow-sm transform transition-transform ${isActive ? 'translate-x-6' : 'translate-x-1'}`} />
@@ -464,11 +464,11 @@ function EditStudentModal({
 
           <div className="flex gap-3 justify-end pt-2">
             <button type="button" onClick={onClose} className="px-5 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-[13px] font-semibold hover:bg-slate-50 transition-colors">
-              Cancel
+              انصراف
             </button>
             <button type="submit" disabled={saving} className="flex items-center gap-1.5 px-5 py-2 rounded-xl bg-brand-teal text-white text-[13px] font-semibold hover:opacity-90 transition-all disabled:opacity-60">
               {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-              {saving ? 'Saving…' : 'Save'}
+              {saving ? 'در حال ذخیره…' : 'Save'}
             </button>
           </div>
         </form>
@@ -549,7 +549,7 @@ function AddStudentModal({
       showToast(`${valid.length} student${valid.length > 1 ? 's' : ''} added!`, 'success')
       onDone()
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to add student(s).', 'error')
+      showToast(err instanceof Error ? err.message : 'افزودن فراگیر(ها) ناموفق بود.', 'error')
     } finally {
       setSaving(false)
     }
@@ -561,7 +561,7 @@ function AddStudentModal({
     <div className="fixed inset-0 z-[9998] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden animate-fade-in max-h-[90vh] flex flex-col">
         <div className="bg-brand-teal px-6 py-4 flex items-center justify-between shrink-0">
-          <h3 className="text-white font-bold text-[16px]">Add Students</h3>
+          <h3 className="text-white font-bold text-[16px]">افزودن فراگیران</h3>
           <button onClick={onClose} className="p-1.5 rounded-full bg-white/20 text-white hover:bg-white/30 transition-colors">
             <X className="h-4 w-4" />
           </button>
@@ -573,7 +573,7 @@ function AddStudentModal({
                 <button
                   type="button"
                   onClick={() => removeRow(i)}
-                  className="absolute top-2 right-2 h-6 w-6 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:text-red-500 hover:border-red-200 transition-colors"
+                  className="absolute top-2 end-2 h-6 w-6 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:text-red-500 hover:border-red-200 transition-colors"
                 >
                   <X className="h-3 w-3" />
                 </button>
@@ -594,7 +594,7 @@ function AddStudentModal({
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-500 mb-1 uppercase tracking-wide">First Name</label>
+                  <label className="block text-[11px] font-semibold text-slate-500 mb-1 uppercase tracking-wide">نام</label>
                   <input
                     value={entry.firstName}
                     onChange={(e) => update(i, 'firstName', e.target.value)}
@@ -603,7 +603,7 @@ function AddStudentModal({
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-500 mb-1 uppercase tracking-wide">Last Name</label>
+                  <label className="block text-[11px] font-semibold text-slate-500 mb-1 uppercase tracking-wide">نام خانوادگی</label>
                   <input
                     value={entry.lastName}
                     onChange={(e) => update(i, 'lastName', e.target.value)}
@@ -619,13 +619,13 @@ function AddStudentModal({
                     htmlFor={`batch-entry-phone-${entry.id}`}
                     className="block text-[11px] font-semibold text-slate-500 mb-1 uppercase tracking-wide"
                   >
-                    Phone Number
+                    شماره تلفن
                   </label>
                   <input
                     id={`batch-entry-phone-${entry.id}`}
                     value={entry.phoneNumber}
                     onChange={(e) => update(i, 'phoneNumber', e.target.value)}
-                    placeholder="e.g. +91 9876543210"
+                    placeholder="مثلاً +91 9876543210"
                     className={inputClass}
                   />
                 </div>
@@ -634,13 +634,13 @@ function AddStudentModal({
                     htmlFor={`batch-entry-student-${entry.id}`}
                     className="block text-[11px] font-semibold text-slate-500 mb-1 uppercase tracking-wide"
                   >
-                    Student ID
+                    شناسه فراگیر
                   </label>
                   <input
                     id={`batch-entry-student-${entry.id}`}
                     value={entry.studentId}
                     onChange={(e) => update(i, 'studentId', e.target.value)}
-                    placeholder="e.g. ST001"
+                    placeholder="مثلاً ST001"
                     className={inputClass}
                   />
                 </div>
@@ -657,10 +657,10 @@ function AddStudentModal({
           </button>
 
           <div className="flex gap-3 justify-end pt-2">
-            <button type="button" onClick={onClose} className="px-5 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-[13px] font-semibold hover:bg-slate-50 transition-colors">Cancel</button>
+            <button type="button" onClick={onClose} className="px-5 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-[13px] font-semibold hover:bg-slate-50 transition-colors">انصراف</button>
             <button type="submit" disabled={saving} className="flex items-center gap-1.5 px-5 py-2 rounded-xl bg-brand-teal text-white text-[13px] font-semibold hover:opacity-90 transition-all disabled:opacity-60">
               {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-              {saving ? 'Adding…' : `Add ${entries.length > 1 ? `${entries.length} Students` : 'Student'}`}
+              {saving ? 'در حال افزودن…' : `Add ${entries.length > 1 ? `${entries.length} Students` : 'Student'}`}
             </button>
           </div>
         </form>
@@ -687,14 +687,14 @@ function DeleteConfirm({
         <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-red-100 flex items-center justify-center">
           <Trash2 className="h-6 w-6 text-red-500" />
         </div>
-        <h4 className="text-[16px] font-bold text-slate-800 mb-1">Remove Student</h4>
+        <h4 className="text-[16px] font-bold text-slate-800 mb-1">حذف فراگیر</h4>
         <p className="text-[13px] text-slate-500 mb-5">
-          Are you sure?<br /><span className="text-red-500 font-medium">This action cannot be undone.</span>
+          مطمئن هستید؟<br /><span className="text-red-500 font-medium">این عمل قابل بازگشت نیست.</span>
         </p>
         <div className="flex gap-3">
-          <button onClick={onCancel} className="flex-1 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 text-[13px] font-semibold hover:bg-slate-50 transition-colors">Cancel</button>
+          <button onClick={onCancel} className="flex-1 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 text-[13px] font-semibold hover:bg-slate-50 transition-colors">انصراف</button>
           <button onClick={onConfirm} disabled={deleting} className="flex-1 px-4 py-2.5 rounded-xl bg-red-500 text-white text-[13px] font-semibold hover:bg-red-600 transition-colors disabled:opacity-60">
-            {deleting ? 'Removing…' : 'Yes, Remove'}
+            {deleting ? 'در حال حذف…' : 'بله، حذف کن'}
           </button>
         </div>
       </div>

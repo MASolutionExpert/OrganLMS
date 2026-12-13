@@ -161,14 +161,14 @@ type User = ReturnType<typeof userEvent.setup>
 /** Opens the quiz node and starts the quiz. */
 async function startQuiz(user: User) {
   fireEvent.click(await screen.findByTestId('node-btn'))
-  await user.click(await screen.findByRole('button', { name: /^Start$/i }))
+  await user.click(await screen.findByRole('button', { name: 'شروع' }))
   await screen.findByText(/What is Python\?/i)
 }
 
 /** Questions are shown one at a time: answer Q1, go Next, answer Q2. */
 async function answerAll(user: User) {
   await user.click(screen.getByText(/A programming language/i))
-  await user.click(screen.getByRole('button', { name: /^Next$/i }))
+  await user.click(screen.getByRole('button', { name: 'بعدی' }))
   await user.click(await screen.findByText(/A storage container/i))
 }
 
@@ -184,8 +184,8 @@ describe('Quiz node — start screen', () => {
     const nodeBtn = await screen.findByTestId('node-btn')
     fireEvent.click(nodeBtn)
 
-    expect(await screen.findByText(/Quiz Ready/i)).toBeDefined()
-    expect(screen.getByText(/Start/i)).toBeDefined()
+    expect(await screen.findByText(/کوییز آماده/i)).toBeDefined()
+    expect(screen.getByText(/شروع/)).toBeDefined()
     expect(screen.getByText(/1 quiz/i)).toBeDefined()
   })
 
@@ -194,7 +194,7 @@ describe('Quiz node — start screen', () => {
     const nodeBtn = await screen.findByTestId('node-btn')
     fireEvent.click(nodeBtn)
 
-    await screen.findByText(/Quiz Ready/i)
+    await screen.findByText(/کوییز آماده/i)
     expect(screen.getByText(/2 questions/i)).toBeDefined()
   })
 
@@ -205,8 +205,8 @@ describe('Quiz node — start screen', () => {
     const nodeBtn = await screen.findByTestId('node-btn')
     fireEvent.click(nodeBtn)
 
-    await screen.findByText(/Quiz Completed/i)
-    expect(screen.queryByRole('button', { name: /Start/i })).toBeNull()
+    await screen.findByText(/کوییز کامل شد/i)
+    expect(screen.queryByRole('button', { name: /شروع/ })).toBeNull()
   })
 })
 
@@ -232,7 +232,7 @@ describe('Quiz node — answering questions', () => {
     await startQuiz(user)
 
     expect(screen.getByText(/A programming language/i)).toBeDefined()
-    expect(screen.getByText(/Question 1 of 2/i)).toBeDefined()
+    expect(screen.getByText(/سؤال 1 از 2/)).toBeDefined()
   })
 
   it('Submit button is disabled until all questions answered', async () => {
@@ -241,8 +241,8 @@ describe('Quiz node — answering questions', () => {
     await startQuiz(user)
 
     // Submit lives on the last question
-    await user.click(screen.getByRole('button', { name: /^Next$/i }))
-    const submitBtn = await screen.findByRole('button', { name: /Submit Quiz/i })
+    await user.click(screen.getByRole('button', { name: 'بعدی' }))
+    const submitBtn = await screen.findByRole('button', { name: /ثبت کوییز/i })
     expect((submitBtn as HTMLButtonElement).disabled).toBe(true)
   })
 
@@ -256,7 +256,7 @@ describe('Quiz node — answering questions', () => {
 
     // Option button should now have selected styling
     expect(option.closest('button')?.className).toContain('border-brand-teal')
-    expect(screen.getByText(/1 answered/i)).toBeDefined()
+    expect(screen.getByText(/1 پاسخ‌داده/)).toBeDefined()
   })
 
   it('enables Submit after answering all questions', async () => {
@@ -265,7 +265,7 @@ describe('Quiz node — answering questions', () => {
     await startQuiz(user)
     await answerAll(user)
 
-    const submitBtn = screen.getByRole('button', { name: /Submit Quiz/i })
+    const submitBtn = screen.getByRole('button', { name: /ثبت کوییز/i })
     expect((submitBtn as HTMLButtonElement).disabled).toBe(false)
   })
 
@@ -275,7 +275,7 @@ describe('Quiz node — answering questions', () => {
     await startQuiz(user)
     await answerAll(user)
 
-    await user.click(screen.getByRole('button', { name: /Submit Quiz/i }))
+    await user.click(screen.getByRole('button', { name: /ثبت کوییز/i }))
 
     await waitFor(() => {
       expect(orgApi.submitQuizApi).toHaveBeenCalledWith(10, expect.arrayContaining([
@@ -291,14 +291,14 @@ describe('Quiz node — answering questions', () => {
     renderRoadmap()
     await startQuiz(user)
     await answerAll(user)
-    await user.click(screen.getByRole('button', { name: /Submit Quiz/i }))
+    await user.click(screen.getByRole('button', { name: /ثبت کوییز/i }))
 
     await waitFor(() => {
-      expect(screen.getByText(/Quiz Submitted/i)).toBeDefined()
+      expect(screen.getByText(/کوییز ثبت شد/i)).toBeDefined()
     })
     expect(screen.getAllByText(/100%/i).length).toBeGreaterThan(0)
-    expect(screen.getByText(/2 \/ 2 correct/i)).toBeDefined()
-    expect(showToast).toHaveBeenCalledWith('Quiz submitted successfully.', 'success')
+    expect(screen.getByText(/2 \/ 2 درست/)).toBeDefined()
+    expect(showToast).toHaveBeenCalledWith('کوییز با موفقیت ثبت شد.', 'success')
     await waitFor(() => expect(orgApi.completeModuleNodeApi).toHaveBeenCalledWith(301))
   })
 
@@ -323,18 +323,18 @@ describe('Quiz node — answering questions', () => {
     renderRoadmap()
     await startQuiz(user)
     await answerAll(user)
-    await user.click(screen.getByRole('button', { name: /Submit Quiz/i }))
+    await user.click(screen.getByRole('button', { name: /ثبت کوییز/i }))
 
-    expect(await screen.findByText(/Quiz Not Passed/i)).toBeDefined()
-    expect(screen.getByText(/You must score at least 80% to continue/i)).toBeDefined()
+    expect(await screen.findByText(/کوییز قبول نشد/i)).toBeDefined()
+    expect(screen.getByText(/حداقل 80 درصد بگیرید/)).toBeDefined()
     expect(showToast).toHaveBeenCalledWith(
-      'You need to pass this quiz before continuing. Please retake it.',
+      'برای ادامه باید در این کوییز قبول شوید. دوباره امتحان کنید.',
       'warning',
     )
     expect(orgApi.completeModuleNodeApi).not.toHaveBeenCalled()
 
-    await user.click(screen.getByRole('button', { name: /Retake Quiz/i }))
-    expect(await screen.findByText(/0 answered/i)).toBeDefined()
+    await user.click(screen.getByRole('button', { name: /تکرار کوییز/ }))
+    expect(await screen.findByText(/0 پاسخ‌داده/)).toBeDefined()
   })
 
   it('shows error toast when submitQuizApi fails', async () => {
@@ -344,10 +344,10 @@ describe('Quiz node — answering questions', () => {
     renderRoadmap()
     await startQuiz(user)
     await answerAll(user)
-    await user.click(screen.getByRole('button', { name: /Submit Quiz/i }))
+    await user.click(screen.getByRole('button', { name: /ثبت کوییز/i }))
 
     await waitFor(() => {
-      expect(showToast).toHaveBeenCalledWith('Failed to submit quiz.', 'error')
+      expect(showToast).toHaveBeenCalledWith('ثبت کوییز ناموفق بود.', 'error')
     })
   })
 })
@@ -362,7 +362,7 @@ describe('Task node — submission form', () => {
     const nodeBtn = await screen.findByTestId('node-btn')
     fireEvent.click(nodeBtn)
 
-    expect(await screen.findByText(/Submission link/i)).toBeDefined()
+    expect(await screen.findByText(/لینک ارسال/)).toBeDefined()
     expect(screen.getByPlaceholderText(/https:\/\/github.com\/\.\.\. or a Drive link/i)).toBeDefined()
   })
 
@@ -373,7 +373,7 @@ describe('Task node — submission form', () => {
     const nodeBtn = await screen.findByTestId('node-btn')
     fireEvent.click(nodeBtn)
 
-    expect(await screen.findByLabelText(/^Code$/)).toBeDefined()
+    expect(await screen.findByLabelText(/^کد$/)).toBeDefined()
     expect(screen.getByPlaceholderText(/Paste your code here/i)).toBeDefined()
   })
 
@@ -384,7 +384,7 @@ describe('Task node — submission form', () => {
     const nodeBtn = await screen.findByTestId('node-btn')
     fireEvent.click(nodeBtn)
 
-    expect(await screen.findByText(/Click to upload/i)).toBeDefined()
+    expect(await screen.findByText(/برای بارگذاری کلیک کنید/i)).toBeDefined()
     expect(screen.getByText(/PDF · up to 10 MB/i)).toBeDefined()
     expect(document.querySelector('input[type="file"][accept=".pdf"]')).not.toBeNull()
   })
@@ -396,8 +396,8 @@ describe('Task node — submission form', () => {
     const nodeBtn = await screen.findByTestId('node-btn')
     fireEvent.click(nodeBtn)
 
-    await screen.findByText(/Submission link/i)
-    const submitBtn = screen.getByRole('button', { name: /Submit for Review/i })
+    await screen.findByText(/لینک ارسال/)
+    const submitBtn = screen.getByRole('button', { name: /ارسال برای بازبینی/i })
     expect((submitBtn as HTMLButtonElement).disabled).toBe(true)
   })
 
@@ -409,10 +409,10 @@ describe('Task node — submission form', () => {
     const nodeBtn = await screen.findByTestId('node-btn')
     fireEvent.click(nodeBtn)
 
-    const input = await screen.findByLabelText(/Submission link/i)
+    const input = await screen.findByLabelText(/لینک ارسال/)
     await user.type(input, 'https://github.com/repo')
 
-    const submitBtn = screen.getByRole('button', { name: /Submit for Review/i })
+    const submitBtn = screen.getByRole('button', { name: /ارسال برای بازبینی/i })
     expect((submitBtn as HTMLButtonElement).disabled).toBe(false)
   })
 
@@ -437,11 +437,11 @@ describe('Task node — submission form', () => {
     const nodeBtn = await screen.findByTestId('node-btn')
     fireEvent.click(nodeBtn)
 
-    const input = await screen.findByLabelText(/Submission link/i)
+    const input = await screen.findByLabelText(/لینک ارسال/)
     await user.type(input, 'https://github.com/my-repo')
 
     vi.mocked(orgApi.getTaskSubmissionsApi).mockResolvedValue([submission])
-    const submitBtn = screen.getByRole('button', { name: /Submit for Review/i })
+    const submitBtn = screen.getByRole('button', { name: /ارسال برای بازبینی/i })
     await user.click(submitBtn)
 
     await waitFor(() => {
@@ -450,7 +450,7 @@ describe('Task node — submission form', () => {
         submission_file: null,
       })
     })
-    expect(await screen.findByText(/Under Review/i)).toBeDefined()
+    expect((await screen.findAllByText(/در حال بازبینی/i)).length).toBeGreaterThan(0)
   })
 
   it('shows task title in form header', async () => {
@@ -532,8 +532,8 @@ describe('Mark as Completed button hidden for quiz nodes', () => {
     const nodeBtn = await screen.findByTestId('node-btn')
     fireEvent.click(nodeBtn)
 
-    await screen.findByText(/Quiz Ready/i)
-    expect(screen.queryByText(/MARK AS COMPLETED/i)).toBeNull()
+    await screen.findByText(/کوییز آماده/i)
+    expect(screen.queryByText(/علامت‌گذاری به‌عنوان کامل/i)).toBeNull()
   })
 
   it('shows Mark as Completed button for video nodes', async () => {
@@ -549,7 +549,7 @@ describe('Mark as Completed button hidden for quiz nodes', () => {
     const nodeBtn = await screen.findByTestId('node-btn')
     fireEvent.click(nodeBtn)
 
-    expect(await screen.findByText(/MARK AS COMPLETED/i)).toBeDefined()
+    expect(await screen.findByText(/علامت‌گذاری به‌عنوان کامل/i)).toBeDefined()
   })
 })
 
@@ -575,10 +575,10 @@ describe('Quiz node — quiz_score from roadmap progress', () => {
     const nodeBtn = await screen.findByTestId('node-btn')
     fireEvent.click(nodeBtn)
 
-    await screen.findByText(/Quiz Completed/i)
+    await screen.findByText(/کوییز کامل شد/i)
     expect(screen.getByText('75%')).toBeDefined()
-    expect(screen.getByText(/Score:/i)).toBeDefined()
-    expect(screen.queryByRole('button', { name: /^Start$/i })).toBeNull()
+    expect(screen.getByText(/نمره:/)).toBeDefined()
+    expect(screen.queryByRole('button', { name: /^شروع$/ })).toBeNull()
   })
 
   it('shows question count (not score) when quiz_score is null', async () => {
@@ -600,7 +600,7 @@ describe('Quiz node — quiz_score from roadmap progress', () => {
     const nodeBtn = await screen.findByTestId('node-btn')
     fireEvent.click(nodeBtn)
 
-    await screen.findByText(/Quiz Completed/i)
+    await screen.findByText(/کوییز کامل شد/i)
     expect(screen.getByText(/2 questions/i)).toBeDefined()
     expect(screen.queryByText(/Your score/i)).toBeNull()
   })
@@ -624,10 +624,10 @@ describe('Quiz node — quiz_score from roadmap progress', () => {
     const nodeBtn = await screen.findByTestId('node-btn')
     fireEvent.click(nodeBtn)
 
-    await screen.findByText(/Quiz Completed/i)
+    await screen.findByText(/کوییز کامل شد/i)
     expect(screen.getByText('0%')).toBeDefined()
     // score label shows "Score: 0%"
-    expect(screen.getByText(/Score:/i)).toBeDefined()
+    expect(screen.getByText(/نمره:/)).toBeDefined()
   })
 
   it('lets a passed student review revealed answers', async () => {
@@ -659,12 +659,12 @@ describe('Quiz node — quiz_score from roadmap progress', () => {
     renderRoadmap()
     fireEvent.click(await screen.findByTestId('node-btn'))
 
-    await user.click(await screen.findByRole('button', { name: /^Review$/i }))
-    expect(await screen.findByText(/Answer Review/i)).toBeDefined()
+    await user.click(await screen.findByRole('button', { name: /^مرور$/i }))
+    expect(await screen.findByText(/مرور پاسخ‌ها/i)).toBeDefined()
     expect(orgApi.getNodeQuizReviewApi).toHaveBeenCalledWith('1', '1', '101', 301)
 
-    await user.click(screen.getByRole('button', { name: /^Back$/i }))
-    expect(await screen.findByText(/Quiz Completed/i)).toBeDefined()
+    await user.click(screen.getByRole('button', { name: /^بازگشت$/i }))
+    expect(await screen.findByText(/کوییز کامل شد/i)).toBeDefined()
   })
 
   it('compact layout — Start button appears inline for unstarted quiz', async () => {
@@ -674,7 +674,7 @@ describe('Quiz node — quiz_score from roadmap progress', () => {
     const nodeBtn = await screen.findByTestId('node-btn')
     fireEvent.click(nodeBtn)
 
-    await screen.findByText(/Quiz Ready/i)
-    expect(screen.getByRole('button', { name: /^Start$/i })).toBeDefined()
+    await screen.findByText(/کوییز آماده/i)
+    expect(screen.getByRole('button', { name: /^شروع$/i })).toBeDefined()
   })
 })

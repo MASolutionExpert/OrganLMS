@@ -41,18 +41,18 @@ export type LevelEditModalState = {
 };
 
 function programModalTitle(s: ProgramModalState): string {
-  if (s.chapterId) return "Edit Chapter";
-  if (s.flatProgramId) return "Edit Chapter";
-  return "Add Chapter";
+  if (s.chapterId) return "ویرایش فصل";
+  if (s.flatProgramId) return "ویرایش فصل";
+  return "افزودن فصل";
 }
 
 function programSaveLabel(s: ProgramModalState): string {
-  return s.flatProgramId || s.chapterId ? "Save" : "Add";
+  return s.flatProgramId || s.chapterId ? "ذخیره" : "افزودن";
 }
 
 function attachmentButtonLabel(newFile: File | null, currentUrl?: string | null): string {
-  if (newFile) return "Change file";
-  return currentUrl ? "Replace file" : "Choose file";
+  if (newFile) return "تغییر فایل";
+  return currentUrl ? "جایگزینی فایل" : "انتخاب فایل";
 }
 
 /** The picked file's name, else a link to the task's current attachment. */
@@ -102,7 +102,7 @@ export function ProgramModal({
       <form onSubmit={onSubmit} className="space-y-4">
         <Input
           id="phase-title"
-          label="Chapter Title"
+          label="عنوان فصل"
           value={form.title}
           onChange={(e) => onChange((p) => ({ ...p, title: e.target.value }))}
           required
@@ -112,7 +112,7 @@ export function ProgramModal({
             htmlFor="phase-description"
             className="block text-sm font-medium text-slate-700 mb-1"
           >
-            Description
+            توضیحات
           </label>
           <textarea
             id="phase-description"
@@ -125,7 +125,7 @@ export function ProgramModal({
         </div>
         <div className="flex gap-3 pt-2">
           <Button variant="secondary" className="flex-1" onClick={onClose}>
-            Cancel
+            انصراف
           </Button>
           <Button type="submit" className="flex-1">
             {programSaveLabel(state)}
@@ -150,11 +150,11 @@ export function LevelEditModal({
 }>) {
   return (
     <Modal open onClose={onClose} maxWidth="max-w-md">
-      <h2 className="text-base font-bold text-slate-800 mb-4">Edit level</h2>
+      <h2 className="text-base font-bold text-slate-800 mb-4">ویرایش سطح</h2>
       <form onSubmit={onSubmit} className="space-y-4">
         <Input
           id="level-name"
-          label="Level name"
+          label="نام سطح"
           value={state.title}
           onChange={(e) =>
             setState((p) => (p ? { ...p, title: e.target.value } : p))
@@ -162,10 +162,10 @@ export function LevelEditModal({
         />
         <div className="flex gap-3 pt-2">
           <Button variant="secondary" className="flex-1" onClick={onClose}>
-            Cancel
+            انصراف
           </Button>
           <Button type="submit" className="flex-1">
-            Update level
+            به‌روزرسانی سطح
           </Button>
         </div>
       </form>
@@ -187,11 +187,11 @@ export function NodeEditContentModal({
 }>) {
   return (
     <Modal open onClose={onClose} maxWidth="max-w-md">
-      <h2 className="text-base font-bold text-slate-800 mb-4">Edit item</h2>
+      <h2 className="text-base font-bold text-slate-800 mb-4">ویرایش آیتم</h2>
       <form onSubmit={onSubmit} className="space-y-4">
         <Input
           id="node-title"
-          label="Title"
+          label="عنوان"
           value={state.title}
           onChange={(e) =>
             setState((p) => (p ? { ...p, title: e.target.value } : p))
@@ -202,7 +202,7 @@ export function NodeEditContentModal({
             htmlFor="node-description"
             className="block text-sm font-medium text-slate-700 mb-1"
           >
-            Description
+            توضیحات
           </label>
           <textarea
             id="node-description"
@@ -229,7 +229,7 @@ export function NodeEditContentModal({
             htmlFor="node-focus-areas"
             className="block text-sm font-medium text-slate-700 mb-1"
           >
-            What should learners focus on?
+            فراگیران روی چه مواردی تمرکز کنند؟
           </label>
           <textarea
             id="node-focus-areas"
@@ -242,19 +242,19 @@ export function NodeEditContentModal({
         </div>
         <Input
           id="node-outline"
-          label="Quick outline (optional)"
+          label="طرح درس سریع (اختیاری)"
           value={state.quickOutline}
           onChange={(e) =>
             setState((p) => (p ? { ...p, quickOutline: e.target.value } : p))
           }
-          placeholder="Example: What is Python? · Overview · Troubleshooting"
+          placeholder="مثال: پایتون چیست؟ · مرور کلی · عیب‌یابی"
         />
         <div className="flex gap-3 pt-2">
           <Button variant="secondary" className="flex-1" onClick={onClose}>
-            Cancel
+            انصراف
           </Button>
           <Button type="submit" className="flex-1">
-            Save
+            ذخیره
           </Button>
         </div>
       </form>
@@ -282,11 +282,11 @@ export function NodeEditTaskModal({
 }>) {
   return (
     <Modal open onClose={onClose} maxWidth="max-w-md">
-      <h2 className="text-base font-bold text-slate-800 mb-4">Edit Task</h2>
+      <h2 className="text-base font-bold text-slate-800 mb-4">ویرایش تکلیف</h2>
       <form onSubmit={onSubmit} className="space-y-4">
         <Input
           id="task-edit-title"
-          label="Title"
+          label="عنوان"
           value={state.taskTitle}
           onChange={(e) =>
             setState((p) => (p ? { ...p, taskTitle: e.target.value } : p))
@@ -309,7 +309,7 @@ export function NodeEditTaskModal({
                 p ? { ...p, taskDescription: e.target.value } : p,
               )
             }
-            placeholder="Instructions or details for students…"
+            placeholder="دستورالعمل یا جزئیات برای فراگیران…"
             className={`${TEXTAREA_CLASS} resize-none`}
           />
         </div>
@@ -336,7 +336,7 @@ export function NodeEditTaskModal({
         </div>
         <div>
           <p className="block text-sm font-medium text-slate-700 mb-2">
-            Submission formats
+            قالب‌های ارسال
           </p>
           <div className="grid grid-cols-2 gap-2">
             {SUBMISSION_FORMATS.map((f) => {
@@ -363,10 +363,10 @@ export function NodeEditTaskModal({
         </div>
         <div className="flex gap-3 pt-2">
           <Button variant="secondary" className="flex-1" onClick={onClose}>
-            Cancel
+            انصراف
           </Button>
           <Button type="submit" className="flex-1">
-            Save
+            ذخیره
           </Button>
         </div>
       </form>
@@ -393,7 +393,7 @@ export function ConfirmModal({
   return (
     <Modal open={open} onClose={onCancel} maxWidth="max-w-sm">
       <h2 className="text-base font-bold text-slate-800 mb-3">
-        Confirm action
+        تأیید عملیات
       </h2>
       <p className="text-sm text-slate-600 mb-4">{message}</p>
       <div className="flex justify-end gap-3">

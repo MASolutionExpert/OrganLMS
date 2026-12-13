@@ -26,7 +26,7 @@ export default function AssignedCourses() {
     if (!orgId) return
     getPublishedCoursesApi(orgId)
       .then((data) => setCourses(Array.isArray(data) ? data : []))
-      .catch((err) => showToast(err instanceof Error ? err.message : 'Failed to load courses.', 'error'))
+      .catch((err) => showToast(err instanceof Error ? err.message : 'بارگذاری دوره‌ها ناموفق بود.', 'error'))
       .finally(() => setLoadedFor(orgId))
   }, [orgId])
 
@@ -37,19 +37,19 @@ export default function AssignedCourses() {
   return (
     <div className="w-full max-w-6xl mx-auto animate-fade-in space-y-6">
       <div className="mb-6">
-        <h1 className="text-xl font-bold text-slate-800 tracking-tight">Assigned Courses</h1>
-        <p className="text-slate-600 mt-1">View courses assigned to you. Use Manage to configure levels, programs, and content.</p>
+        <h1 className="text-xl font-bold text-slate-800 tracking-tight">دوره‌های تخصیص‌یافته</h1>
+        <p className="text-slate-600 mt-1">دوره‌های تخصیص‌یافته به شما را ببینید. برای پیکربندی سطوح، برنامه‌ها و محتوا از «مدیریت» استفاده کنید.</p>
       </div>
 
-      <PageCard title="Courses">
+      <PageCard title="دوره‌های تخصیص‌یافته">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
           <p className="text-sm text-slate-600">
-            These are the main courses. Click Manage to configure levels and programs.
+            این‌ها دوره‌های اصلی هستند. برای پیکربندی سطوح و برنامه‌ها روی «مدیریت» کلیک کنید.
           </p>
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search course..."
+            placeholder="جستجوی دوره…"
             className="w-full sm:w-64 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none"
           />
         </div>
@@ -58,25 +58,25 @@ export default function AssignedCourses() {
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50/80">
-                <th className="text-left py-3 px-4 font-semibold text-slate-700">Course Name</th>
-                <th className="text-left py-3 px-4 font-semibold text-slate-700">Description</th>
-                <th className="text-left py-3 px-4 font-semibold text-slate-700">Status</th>
-                <th className="text-left py-3 px-4 font-semibold text-slate-700">Created</th>
-                <th className="text-left py-3 px-4 font-semibold text-slate-700">Actions</th>
+                <th className="text-start py-3 px-4 font-semibold text-slate-700">نام دوره</th>
+                <th className="text-start py-3 px-4 font-semibold text-slate-700">توضیحات</th>
+                <th className="text-start py-3 px-4 font-semibold text-slate-700">وضعیت</th>
+                <th className="text-start py-3 px-4 font-semibold text-slate-700">تاریخ ایجاد</th>
+                <th className="text-start py-3 px-4 font-semibold text-slate-700">عملیات</th>
               </tr>
             </thead>
             <tbody>
               {loading && (
                 <tr>
                   <td colSpan={5} className="py-8 px-4 text-center text-slate-500">
-                    Loading courses…
+                    در حال بارگذاری دوره‌ها…
                   </td>
                 </tr>
               )}
               {!loading && filtered.length === 0 && (
                 <tr>
                   <td colSpan={5} className="py-8 px-4 text-center text-slate-500">
-                    No courses found.
+                    دوره‌ای یافت نشد.
                   </td>
                 </tr>
               )}
@@ -103,7 +103,7 @@ export default function AssignedCourses() {
                       </span>
                     </td>
                     <td className="py-3 px-4 text-slate-500">
-                      {c.created_at ? new Date(c.created_at).toLocaleDateString() : '—'}
+                      {c.created_at ? new Date(c.created_at).toLocaleDateString('fa-IR-u-nu-latn') : '—'}
                     </td>
                     <td className="py-3 px-4">
                       <button
@@ -111,7 +111,7 @@ export default function AssignedCourses() {
                         onClick={() => navigate(`/trainer/courses/${c.id}`)}
                         className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-brand-teal/30 bg-brand-teal/10 text-brand-teal hover:bg-brand-teal/20 transition-all cursor-pointer"
                       >
-                        Manage
+                        مدیریت
                       </button>
                     </td>
                   </tr>

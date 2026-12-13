@@ -107,30 +107,30 @@ describe('ResetPassword', () => {
 
   it('renders form', () => {
     const { container } = renderReset()
-    expect(container.textContent).toContain('Set new password')
-    expect(screen.getByRole('button', { name: /reset password/i })).toBeTruthy()
+    expect(container.textContent).toContain('تنظیم رمز عبور جدید')
+    expect(screen.getByRole('button', { name: /بازنشانی رمز عبور/ })).toBeTruthy()
   })
 
   it('shows too-short warning when fields are empty', () => {
     renderReset()
-    fireEvent.click(screen.getByRole('button', { name: /reset password/i }))
-    expect(toastApi.showToast).toHaveBeenCalledWith('Password must be at least 8 characters.', 'warning')
+    fireEvent.click(screen.getByRole('button', { name: /بازنشانی رمز عبور/ }))
+    expect(toastApi.showToast).toHaveBeenCalledWith('رمز عبور باید حداقل 8 کاراکتر باشد.', 'warning')
   })
 
   it('shows error when passwords do not match', () => {
     renderReset()
     fireEvent.change(document.getElementById('password')!, { target: { value: 'Password1!' } })
     fireEvent.change(document.getElementById('confirm')!, { target: { value: 'Different1!' } })
-    fireEvent.click(screen.getByRole('button', { name: /reset password/i }))
-    expect(toastApi.showToast).toHaveBeenCalledWith('Passwords do not match.', 'warning')
+    fireEvent.click(screen.getByRole('button', { name: /بازنشانی رمز عبور/ }))
+    expect(toastApi.showToast).toHaveBeenCalledWith('رمزهای عبور یکسان نیستند.', 'warning')
   })
 
   it('shows error when password too short', () => {
     renderReset()
     fireEvent.change(document.getElementById('password')!, { target: { value: 'short' } })
     fireEvent.change(document.getElementById('confirm')!, { target: { value: 'short' } })
-    fireEvent.click(screen.getByRole('button', { name: /reset password/i }))
-    expect(toastApi.showToast).toHaveBeenCalledWith('Password must be at least 8 characters.', 'warning')
+    fireEvent.click(screen.getByRole('button', { name: /بازنشانی رمز عبور/ }))
+    expect(toastApi.showToast).toHaveBeenCalledWith('رمز عبور باید حداقل 8 کاراکتر باشد.', 'warning')
   })
 
   it('navigates to login when form is valid', async () => {
@@ -138,7 +138,7 @@ describe('ResetPassword', () => {
     renderReset()
     fireEvent.change(document.getElementById('password')!, { target: { value: 'ValidPass1!' } })
     fireEvent.change(document.getElementById('confirm')!, { target: { value: 'ValidPass1!' } })
-    fireEvent.click(screen.getByRole('button', { name: /reset password/i }))
+    fireEvent.click(screen.getByRole('button', { name: /بازنشانی رمز عبور/ }))
     await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/login'))
     expect(authApi.resetPasswordApi).toHaveBeenCalledWith('reset-token', 'ValidPass1!')
   })
@@ -154,7 +154,7 @@ describe('SetPassword', () => {
         </Routes>
       </MemoryRouter>
     )
-    expect(container.textContent.toLowerCase()).toContain('invalid')
+    expect(container.textContent.toLowerCase()).toContain('نامعتبر')
   })
 
   it('renders form when token is present', async () => {
@@ -166,8 +166,8 @@ describe('SetPassword', () => {
         </Routes>
       </MemoryRouter>
     )
-    expect(container.textContent).toContain('password')
-    expect(screen.getByRole('button', { name: /set password/i })).toBeTruthy()
+    expect(container.textContent).toContain('رمز عبور')
+    expect(screen.getByRole('button', { name: /^تنظیم رمز عبور$/ })).toBeTruthy()
   })
 
   it('shows error when fields are empty', async () => {
@@ -179,8 +179,8 @@ describe('SetPassword', () => {
         </Routes>
       </MemoryRouter>
     )
-    fireEvent.click(screen.getByRole('button', { name: /set password/i }))
-    expect(screen.getByText('Please fill both fields.')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /^تنظیم رمز عبور$/ }))
+    expect(screen.getByText('لطفاً هر دو فیلد را پر کنید.')).toBeTruthy()
   })
 
   it('shows error when passwords do not match', async () => {
@@ -195,8 +195,8 @@ describe('SetPassword', () => {
     const inputs = document.querySelectorAll('input[type="password"]')
     fireEvent.change(inputs[0], { target: { value: 'Password1!' } })
     fireEvent.change(inputs[1], { target: { value: 'Different!' } })
-    fireEvent.click(screen.getByRole('button', { name: /set password/i }))
-    expect(screen.getByText('Passwords do not match.')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /^تنظیم رمز عبور$/ }))
+    expect(screen.getByText('رمزهای عبور یکسان نیستند.')).toBeTruthy()
   })
 
   it('shows too short error', async () => {
@@ -211,8 +211,8 @@ describe('SetPassword', () => {
     const inputs = document.querySelectorAll('input[type="password"]')
     fireEvent.change(inputs[0], { target: { value: 'short' } })
     fireEvent.change(inputs[1], { target: { value: 'short' } })
-    fireEvent.click(screen.getByRole('button', { name: /set password/i }))
-    expect(screen.getByText('Password must be at least 8 characters.')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /^تنظیم رمز عبور$/ }))
+    expect(screen.getByText('رمز عبور باید حداقل 8 کاراکتر باشد.')).toBeTruthy()
   })
 
   it('calls acceptInviteApi on valid submission', async () => {
@@ -231,7 +231,7 @@ describe('SetPassword', () => {
     const inputs = document.querySelectorAll('input[type="password"]')
     fireEvent.change(inputs[0], { target: { value: 'ValidPass1!' } })
     fireEvent.change(inputs[1], { target: { value: 'ValidPass1!' } })
-    fireEvent.click(screen.getByRole('button', { name: /set password/i }))
+    fireEvent.click(screen.getByRole('button', { name: /^تنظیم رمز عبور$/ }))
     await waitFor(() => {
       expect(authApi.acceptInviteApi).toHaveBeenCalledWith({ token: 'valid-token', password: 'ValidPass1!' })
     })
@@ -250,7 +250,7 @@ describe('SetPassword', () => {
     const inputs = document.querySelectorAll('input[type="password"]')
     fireEvent.change(inputs[0], { target: { value: 'ValidPass1!' } })
     fireEvent.change(inputs[1], { target: { value: 'ValidPass1!' } })
-    fireEvent.click(screen.getByRole('button', { name: /set password/i }))
+    fireEvent.click(screen.getByRole('button', { name: /^تنظیم رمز عبور$/ }))
     await waitFor(() => {
       expect(screen.getByText('Token expired')).toBeTruthy()
     })
@@ -279,7 +279,7 @@ describe('Login', () => {
 
   it('renders login form', async () => {
     const { container } = await renderLogin()
-    expect(container.textContent).toContain('Sign in')
+    expect(container.textContent).toContain('ورود')
   })
 
   it('has email and password inputs', async () => {
@@ -291,10 +291,10 @@ describe('Login', () => {
 
   it('shows warning when fields empty', async () => {
     const { container } = await renderLogin()
-    const signInBtn = within(container).getByRole('button', { name: 'Sign in' })
+    const signInBtn = within(container).getByRole('button', { name: 'ورود' })
     fireEvent.click(signInBtn)
     await waitFor(() => {
-      expect(toastApi.showToast).toHaveBeenCalledWith('Please enter email and password.', 'warning')
+      expect(toastApi.showToast).toHaveBeenCalledWith('لطفاً ایمیل و رمز عبور را وارد کنید.', 'warning')
     })
   })
 
@@ -302,10 +302,10 @@ describe('Login', () => {
     const { container } = await renderLogin()
     const inputs = container.querySelectorAll('input')
     fireEvent.change(inputs[0], { target: { value: 'test@test.com' } })
-    const signInBtn = within(container).getByRole('button', { name: 'Sign in' })
+    const signInBtn = within(container).getByRole('button', { name: 'ورود' })
     fireEvent.click(signInBtn)
     await waitFor(() => {
-      expect(toastApi.showToast).toHaveBeenCalledWith('Please enter email and password.', 'warning')
+      expect(toastApi.showToast).toHaveBeenCalledWith('لطفاً ایمیل و رمز عبور را وارد کنید.', 'warning')
     })
   })
 
@@ -318,7 +318,7 @@ describe('Login', () => {
     const inputs = container.querySelectorAll('input')
     fireEvent.change(inputs[0], { target: { value: '  admin@test.com  ' } })
     fireEvent.change(inputs[1], { target: { value: 'password123' } })
-    fireEvent.click(within(container).getByRole('button', { name: 'Sign in' }))
+    fireEvent.click(within(container).getByRole('button', { name: 'ورود' }))
     await waitFor(() => {
       expect(authApi.loginApi).toHaveBeenCalledWith({ email: 'admin@test.com', password: 'password123' })
     })
@@ -333,7 +333,7 @@ describe('Login', () => {
     const inputs = container.querySelectorAll('input')
     fireEvent.change(inputs[0], { target: { value: 'student@test.com' } })
     fireEvent.change(inputs[1], { target: { value: 'password123' } })
-    fireEvent.click(within(container).getByRole('button', { name: 'Sign in' }))
+    fireEvent.click(within(container).getByRole('button', { name: 'ورود' }))
     await waitFor(() => {
       expect(replaceMock).toHaveBeenCalledWith('/student/home')
     })
@@ -345,7 +345,7 @@ describe('Login', () => {
     const inputs = container.querySelectorAll('input')
     fireEvent.change(inputs[0], { target: { value: 'bad@test.com' } })
     fireEvent.change(inputs[1], { target: { value: 'wrongpass' } })
-    fireEvent.click(within(container).getByRole('button', { name: 'Sign in' }))
+    fireEvent.click(within(container).getByRole('button', { name: 'ورود' }))
     await waitFor(() => {
       expect(toastApi.showToast).toHaveBeenCalledWith(expect.stringContaining('Invalid'), 'error')
     })
@@ -360,7 +360,7 @@ describe('Login', () => {
     const inputs = container.querySelectorAll('input')
     fireEvent.change(inputs[0], { target: { value: 'instructor@test.com' } })
     fireEvent.change(inputs[1], { target: { value: 'password123' } })
-    fireEvent.click(within(container).getByRole('button', { name: 'Sign in' }))
+    fireEvent.click(within(container).getByRole('button', { name: 'ورود' }))
     await waitFor(() => {
       expect(replaceMock).toHaveBeenCalledWith('/trainer/home')
     })
@@ -375,7 +375,7 @@ describe('Login', () => {
     const inputs = container.querySelectorAll('input')
     fireEvent.change(inputs[0], { target: { value: 'orgadmin@test.com' } })
     fireEvent.change(inputs[1], { target: { value: 'password123' } })
-    fireEvent.click(within(container).getByRole('button', { name: 'Sign in' }))
+    fireEvent.click(within(container).getByRole('button', { name: 'ورود' }))
     await waitFor(() => {
       expect(replaceMock).toHaveBeenCalledWith('/org-admin/home')
     })

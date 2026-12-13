@@ -77,7 +77,7 @@ function renderHome() {
 
 async function renderLoaded() {
   const result = renderHome()
-  await screen.findByText('At a Glance')
+  await screen.findByText('یک‌نگاهی')
   return result
 }
 
@@ -89,7 +89,7 @@ describe('StudentHome', () => {
 
   it('shows My Learning Dashboard heading', () => {
     const { container } = renderHome()
-    expect(container.textContent).toContain('My Learning Dashboard')
+    expect(container.textContent).toContain('داشبورد یادگیری من')
   })
 
   it('fetches dashboard and progress for the active org', async () => {
@@ -101,25 +101,25 @@ describe('StudentHome', () => {
   it('shows metric labels and values', async () => {
     const { container } = await renderLoaded()
     const text = container.textContent ?? ''
-    expect(text).toContain('Enrolled Courses')
-    expect(text).toContain('Pending Assessments')
-    expect(text).toContain('Certificates')
-    expect(text).toContain('Learning Hours (Mo.)')
-    expect(text).toContain('Upcoming Due')
-    expect(text).toContain('Points')
+    expect(text).toContain('دوره‌های ثبت‌نام‌شده')
+    expect(text).toContain('ارزیابی‌های در انتظار')
+    expect(text).toContain('گواهی‌نامه‌ها')
+    expect(text).toContain('ساعت یادگیری (ماهانه)')
+    expect(text).toContain('موعد نزدیک')
+    expect(text).toContain('امتیازها')
     expect(text).toContain((1500).toLocaleString())
   })
 
   it('prefers the dashboard overall completion over the progress payload', async () => {
     await renderLoaded()
-    expect(screen.getByRole('img', { name: /45% Complete/ })).toBeTruthy()
-    expect(screen.getByText('12/40 lessons')).toBeTruthy()
+    expect(screen.getByRole('img', { name: /45% تکمیل/ })).toBeTruthy()
+    expect(screen.getByText('12/40 درس')).toBeTruthy()
   })
 
   it('falls back to progress overall completion when dashboard fails', async () => {
     vi.mocked(getStudentDashboardApi).mockRejectedValue(new Error('down'))
     await renderLoaded()
-    expect(screen.getByRole('img', { name: /40% Complete/ })).toBeTruthy()
+    expect(screen.getByRole('img', { name: /40% تکمیل/ })).toBeTruthy()
   })
 
   it('renders course progress rows with rounded percentages', async () => {
@@ -132,27 +132,27 @@ describe('StudentHome', () => {
   it('shows empty states when progress is unavailable', async () => {
     vi.mocked(getMyProgressApi).mockRejectedValue(new Error('down'))
     const { container } = await renderLoaded()
-    expect(container.textContent).toContain("You're not enrolled in any courses yet.")
-    expect(container.textContent).toContain('No course data available.')
+    expect(container.textContent).toContain("هنوز در هیچ دوره‌ای ثبت‌نام نکرده‌اید.")
+    expect(container.textContent).toContain('داده‌ای از دوره در دسترس نیست.')
   })
 
   it('navigates to my-courses when enrolled courses metric clicked', async () => {
     await renderLoaded()
-    fireEvent.click(screen.getByRole('button', { name: /Enrolled Courses/ }))
+    fireEvent.click(screen.getByRole('button', { name: /دوره‌های ثبت‌نام‌شده/ }))
     expect(mockNavigate).toHaveBeenCalledWith('/student/my-courses')
   })
 
   it('navigates to assessments and progress from their metrics', async () => {
     await renderLoaded()
-    fireEvent.click(screen.getByRole('button', { name: /Pending Assessments/ }))
+    fireEvent.click(screen.getByRole('button', { name: /ارزیابی‌های در انتظار/ }))
     expect(mockNavigate).toHaveBeenCalledWith('/student/assessments')
-    fireEvent.click(screen.getByRole('button', { name: /Certificates/ }))
+    fireEvent.click(screen.getByRole('button', { name: /گواهی‌نامه‌ها/ }))
     expect(mockNavigate).toHaveBeenCalledWith('/student/progress')
   })
 
   it('disables metrics without a destination', async () => {
     await renderLoaded()
-    const hours = screen.getByRole('button', { name: /Learning Hours/ })
+    const hours = screen.getByRole('button', { name: /ساعت یادگیری/ })
     expect(hours).toBeDisabled()
     fireEvent.click(hours)
     expect(mockNavigate).not.toHaveBeenCalled()
@@ -162,6 +162,6 @@ describe('StudentHome', () => {
     vi.mocked(getStoredOrganizations).mockReturnValue([])
     const { container } = renderHome()
     expect(getStudentDashboardApi).not.toHaveBeenCalled()
-    expect(container.textContent).toContain('At a Glance')
+    expect(container.textContent).toContain('یک‌نگاهی')
   })
 })

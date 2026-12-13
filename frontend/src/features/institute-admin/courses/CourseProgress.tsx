@@ -3,14 +3,14 @@
 
 import { useState, useEffect, useCallback } from "react";
 import {
-  ChevronRight,
+  ChevronLeft,
   Clock,
   AlertTriangle,
   BookOpen,
   Users,
   CheckCircle2,
   GraduationCap,
-  ArrowLeft,
+  ArrowRight,
   ChevronDown,
   Play,
   CheckSquare,
@@ -53,8 +53,8 @@ function parseReviewStatus(s: string): ReviewStatus {
   if (!l) return "none";
   if (l.includes("overdue")) return "overdue";
   if (l.includes("pending") || l.includes("awaiting")) return "pending";
-  // "No Submissions" / "Not Started" — nothing has been submitted, so nothing to review.
-  if (l.includes("no submission") || l.includes("not started")) return "none";
+  // "بدون ارسال" / "شروع نشده" — nothing has been submitted, so nothing to review.
+  if (l.includes("بدون ارسال") || l.includes("شروع نشده")) return "none";
   return "reviewed";
 }
 
@@ -73,14 +73,14 @@ function StatusBadge({ label }: { label: string }) {
     return (
       <span className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold rounded-full bg-amber-50 text-amber-600 ring-1 ring-amber-200">
         <Clock className="h-3 w-3" />
-        {label || "Awaiting Review"}
+        {label || "در انتظار بررسی"}
       </span>
     );
   if (status === "none")
     return (
       <span className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold rounded-full bg-slate-100 text-slate-500 ring-1 ring-slate-200">
         <FileText className="h-3 w-3" />
-        {label || "No Submissions"}
+        {label || "بدون ارسال"}
       </span>
     );
   return (
@@ -184,26 +184,26 @@ function NodeStatusChip({ status }: { status: string }) {
     return (
       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200">
         <CheckCircle2 className="h-3 w-3" />
-        Completed
+        تکمیل‌شده
       </span>
     );
   if (s === "submitted")
     return (
       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-amber-50 text-amber-600 ring-1 ring-amber-200">
         <Clock className="h-3 w-3" />
-        Submitted
+        ارسال‌شده
       </span>
     );
-  if (s === "pending" || s === "pending review")
+  if (s === "pending" || s === "در انتظار بررسی")
     return (
       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-amber-50 text-amber-600 ring-1 ring-amber-200">
         <Clock className="h-3 w-3" />
-        Pending Review
+        در انتظار بازبینی
       </span>
     );
   return (
     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-slate-100 text-slate-400 ring-1 ring-slate-200">
-      Not Started
+      شروع‌نشده
     </span>
   );
 }
@@ -211,7 +211,7 @@ function NodeStatusChip({ status }: { status: string }) {
 function RoadmapNode({ node }: { node: ApiBatchRoadmapNode }) {
   return (
     <div className="relative flex items-center justify-between gap-3 bg-white rounded-xl px-4 py-3 border border-slate-100 shadow-[0_1px_3px_rgba(0,0,0,.04)]">
-      <div className="absolute -left-5 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-slate-200" />
+      <div className="absolute -start-5 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-slate-200" />
       <div className="flex items-center gap-3 min-w-0">
         <div className="h-8 w-8 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0">
           <NodeTypeIcon type={node.node_type} />
@@ -230,8 +230,8 @@ function RoadmapNode({ node }: { node: ApiBatchRoadmapNode }) {
         {(node.submitted_at || node.completed_at) && (
           <span className="text-[10px] text-slate-400">
             {node.submitted_at
-              ? `Submitted ${new Date(node.submitted_at).toLocaleDateString()}`
-              : `Completed ${new Date(node.completed_at!).toLocaleDateString()}`}
+              ? `ارسال‌شده ${new Date(node.submitted_at).toLocaleDateString('fa-IR-u-nu-latn')}`
+              : `تکمیل‌شده ${new Date(node.completed_at!).toLocaleDateString('fa-IR-u-nu-latn')}`}
           </span>
         )}
       </div>
@@ -271,7 +271,7 @@ function RoadmapPanel({
         setModules(res.modules ?? []);
         if (res.modules?.[0]) setExpandedModule(res.modules[0].id);
       })
-      .catch(() => showToast("Failed to load roadmap.", "error"))
+      .catch(() => showToast("بارگذاری نقشه راه ناموفق بود.", "error"))
       .finally(() => setLoadedKey(requestKey));
   }, [orgId, batchId, courseId, student.student_id, requestKey]);
 
@@ -285,7 +285,7 @@ function RoadmapPanel({
           onClick={onClose}
           className="flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-brand-teal transition-colors"
         >
-          <ArrowLeft className="h-4 w-4" /> Back to Progress
+          <ArrowRight className="h-4 w-4" /> Back to Progress
         </button>
         <span className="text-xs text-slate-400 font-medium">
           Read-only · Org Admin view
@@ -310,13 +310,13 @@ function RoadmapPanel({
           <div className="grid grid-cols-2 gap-3 text-sm">
             <div>
               <p className="text-xs text-slate-400 uppercase tracking-wide font-medium mb-0.5">
-                Course
+                دوره
               </p>
               <p className="font-semibold text-slate-700">{courseTitle}</p>
             </div>
             <div>
               <p className="text-xs text-slate-400 uppercase tracking-wide font-medium mb-0.5">
-                Trainer
+                مربی
               </p>
               <p className="font-semibold text-slate-700">{trainerName}</p>
             </div>
@@ -342,7 +342,7 @@ function RoadmapPanel({
           <div className="space-y-4">
             {modules.length === 0 && (
               <p className="text-center text-slate-400 py-12">
-                No curriculum modules found.
+                ماژول سرفصلی یافت نشد.
               </p>
             )}
             {modules.map((mod, idx) => {
@@ -365,7 +365,7 @@ function RoadmapPanel({
                   >
                     <button
                       onClick={() => setExpandedModule(isOpen ? null : mod.id)}
-                      className="w-full flex items-center justify-between p-5 text-left"
+                      className="w-full flex items-center justify-between p-5 text-start"
                     >
                       <div className="flex items-center gap-4">
                         <div
@@ -375,7 +375,7 @@ function RoadmapPanel({
                         </div>
                         <div>
                           <span className="text-xs font-semibold text-brand-teal uppercase tracking-widest mb-0.5 block">
-                            Module Objective
+                            هدف ماژول
                           </span>
                           <h4 className="text-sm font-semibold text-slate-800">
                             {mod.title}
@@ -395,8 +395,8 @@ function RoadmapPanel({
                     </button>
                     {isOpen && (
                       <div className="px-5 pb-5 pt-0 bg-slate-50/20">
-                        <div className="space-y-2 relative pl-8">
-                          <div className="absolute left-3.25 top-2 bottom-2 w-px bg-slate-100" />
+                        <div className="space-y-2 relative ps-8">
+                          <div className="absolute start-3.25 top-2 bottom-2 w-px bg-slate-100" />
                           {mod.nodes.map((node) => (
                             <RoadmapNode key={node.id} node={node} />
                           ))}
@@ -463,7 +463,7 @@ export default function CourseProgress() {
     setBatchesLoading(true);
     getBatchesOverviewApi(orgId)
       .then(setBatches)
-      .catch(() => showToast("Failed to load batches.", "error"))
+      .catch(() => showToast("بارگذاری گروه‌ها ناموفق بود.", "error"))
       .finally(() => setBatchesLoading(false));
   }, [orgId]);
 
@@ -478,7 +478,7 @@ export default function CourseProgress() {
         setCourses(res.courses ?? []);
         setBatchName(res.batch_name);
       } catch {
-        showToast("Failed to load courses.", "error");
+        showToast("بارگذاری دوره‌ها ناموفق بود.", "error");
       } finally {
         setCoursesLoading(false);
       }
@@ -502,7 +502,7 @@ export default function CourseProgress() {
         setStudents(res.students ?? []);
         setTeachers(res.teachers ?? []);
       } catch {
-        showToast("Failed to load students.", "error");
+        showToast("بارگذاری فراگیران ناموفق بود.", "error");
       } finally {
         setStudentsLoading(false);
       }
@@ -568,7 +568,7 @@ export default function CourseProgress() {
             />
           )}
           <h1 className="text-xl font-bold text-slate-800 tracking-tight">
-            {view === "batches" && "Course Progress & Review"}
+            {view === "batches" && "پیشرفت و بررسی دوره"}
             {view === "courses" && (batchName || selectedBatch?.name)}
             {view === "students" && selectedCourse?.title}
           </h1>
@@ -577,13 +577,13 @@ export default function CourseProgress() {
         {/* Search — batches level only */}
         {view === "batches" && (
           <div className="relative w-64">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+            <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
             <input
               type="text"
               value={batchSearch}
               onChange={(e) => setBatchSearch(e.target.value)}
-              placeholder="Search batches…"
-              className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none bg-white"
+              placeholder="جستجوی گروه‌ها…"
+              className="w-full ps-9 pe-4 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none bg-white"
             />
           </div>
         )}
@@ -594,9 +594,8 @@ export default function CourseProgress() {
         <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-700">
           <AlertTriangle className="h-5 w-5 shrink-0 text-red-500" />
           <p className="text-sm font-semibold">
-            {totalOverdue} {view === "courses" ? "course" : "student"}{" "}
-            submission{totalOverdue > 1 ? "s" : ""} pending review for more than
-            2 days — trainer action required.
+            {totalOverdue} {"در انتظار بازبینی"}{" "}
+            بیش از 2 روز گذشته — اقدام مربی لازم است.
           </p>
         </div>
       )}
@@ -616,7 +615,7 @@ export default function CourseProgress() {
           if (batches.length === 0)
             return (
               <p className="text-center text-slate-400 py-16">
-                No batches found.
+                گروهی یافت نشد.
               </p>
             );
           if (filteredBatches.length === 0)
@@ -631,7 +630,7 @@ export default function CourseProgress() {
             );
           const fmtDate = (d?: string | null) => {
             if (!d) return null;
-            return new Date(d).toLocaleDateString("en-GB", {
+            return new Date(d).toLocaleDateString('fa-IR-u-nu-latn', {
               day: "numeric",
               month: "short",
               year: "numeric",
@@ -671,18 +670,18 @@ export default function CourseProgress() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-slate-100 bg-slate-50/40">
-                      <th className="text-left py-2.5 px-5 text-[11px] font-semibold uppercase tracking-wider">
+                      <th className="text-start py-2.5 px-5 text-[11px] font-semibold uppercase tracking-wider">
                         <SortableHeader
-                          label="Batch"
+                          label="گروه"
                           field="batch"
                           activeField={batchSortField}
                           dir={batchSortDir}
                           onSort={toggleBatchSort}
                         />
                       </th>
-                      <th className="text-left py-2.5 px-4 text-[11px] font-semibold uppercase tracking-wider">
+                      <th className="text-start py-2.5 px-4 text-[11px] font-semibold uppercase tracking-wider">
                         <SortableHeader
-                          label="Period"
+                          label="بازه"
                           field="period"
                           activeField={batchSortField}
                           dir={batchSortDir}
@@ -690,16 +689,16 @@ export default function CourseProgress() {
                         />
                       </th>
                       <th className="text-center py-2.5 px-4 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-                        Courses
+                        دوره‌ها
                       </th>
                       <th className="text-center py-2.5 px-4 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-                        Students
+                        فراگیران
                       </th>
                       <th className="text-center py-2.5 px-4 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-                        Status
+                        وضعیت
                       </th>
                       <th className="text-center py-2.5 px-4 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-                        Overdue Reviews
+                        بازبینی‌های معوق
                       </th>
                       <th className="py-2.5 px-4 w-8" />
                     </tr>
@@ -786,13 +785,13 @@ export default function CourseProgress() {
                             ) : (
                               <span className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium rounded-lg bg-slate-50 text-slate-400">
                                 <CheckCircle2 className="h-3 w-3 text-emerald-400" />
-                                All clear
+                                مشکلی نیست
                               </span>
                             )}
                           </td>
                           {/* Arrow */}
-                          <td className="py-3 px-4 text-right">
-                            <ChevronRight className="h-4 w-4 text-slate-300 group-hover:text-brand-teal group-hover:translate-x-0.5 transition-all ml-auto" />
+                          <td className="py-3 px-4 text-end">
+                            <ChevronLeft className="h-4 w-4 text-slate-300 group-hover:text-brand-teal group-hover:-translate-x-0.5 transition-all ms-auto" />
                           </td>
                         </tr>
                       );
@@ -812,7 +811,7 @@ export default function CourseProgress() {
           </div>
         ) : courses.length === 0 ? (
           <p className="text-center text-slate-400 py-16">
-            No courses in this batch.
+            دوره‌ای در این گروه نیست.
           </p>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2">
@@ -820,7 +819,7 @@ export default function CourseProgress() {
               <button
                 key={course.id}
                 onClick={() => handleCourseClick(course)}
-                className="text-left p-5 rounded-2xl border border-slate-200 bg-white hover:border-brand-teal hover:shadow-md transition-all group"
+                className="text-start p-5 rounded-2xl border border-slate-200 bg-white hover:border-brand-teal hover:shadow-md transition-all group"
               >
                 <div className="flex items-start justify-between mb-4">
                   <div className="h-10 w-10 rounded-xl bg-indigo-50 flex items-center justify-center">
@@ -834,7 +833,7 @@ export default function CourseProgress() {
                   ) : (
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200">
                       <CheckCircle2 className="h-3 w-3" />
-                      All reviewed
+                      همه بازبینی شد
                     </span>
                   )}
                 </div>
@@ -853,8 +852,8 @@ export default function CourseProgress() {
                     {course.students_enrolled_count} enrolled
                   </span>
                   <div className="flex items-center gap-1 text-slate-400 group-hover:text-brand-teal transition-colors">
-                    <span>View students</span>
-                    <ChevronRight className="h-4 w-4" />
+                    <span>مشاهده فراگیران</span>
+                    <ChevronLeft className="h-4 w-4" />
                   </div>
                 </div>
               </button>
@@ -890,7 +889,7 @@ export default function CourseProgress() {
 
             {students.length === 0 ? (
               <p className="text-center text-slate-400 py-16">
-                No students enrolled in this course.
+                فراگیری در این دوره ثبت‌نام نکرده است.
               </p>
             ) : (
               <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
@@ -898,20 +897,20 @@ export default function CourseProgress() {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b border-slate-200 bg-slate-50/80">
-                        <th className="text-left py-3 px-4 text-xs font-semibold text-slate-600 uppercase tracking-wide">
-                          Student
+                        <th className="text-start py-3 px-4 text-xs font-semibold text-slate-600 uppercase tracking-wide">
+                          فراگیر
                         </th>
-                        <th className="text-left py-3 px-4 text-xs font-semibold text-slate-600 uppercase tracking-wide">
-                          Course
+                        <th className="text-start py-3 px-4 text-xs font-semibold text-slate-600 uppercase tracking-wide">
+                          دوره
                         </th>
-                        <th className="text-left py-3 px-4 text-xs font-semibold text-slate-600 uppercase tracking-wide">
-                          Trainer
+                        <th className="text-start py-3 px-4 text-xs font-semibold text-slate-600 uppercase tracking-wide">
+                          مربی
                         </th>
-                        <th className="text-left py-3 px-4 text-xs font-semibold text-slate-600 uppercase tracking-wide">
-                          Progress
+                        <th className="text-start py-3 px-4 text-xs font-semibold text-slate-600 uppercase tracking-wide">
+                          پیشرفت
                         </th>
-                        <th className="text-left py-3 px-4 text-xs font-semibold text-slate-600 uppercase tracking-wide">
-                          Review Status
+                        <th className="text-start py-3 px-4 text-xs font-semibold text-slate-600 uppercase tracking-wide">
+                          وضعیت بازبینی
                         </th>
                       </tr>
                     </thead>

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 OrganLMS
 // SPDX-License-Identifier: Apache-2.0
 
-import { ChevronRight } from 'lucide-react'
+import { ChevronLeft } from 'lucide-react'
 
 export interface ChoiceCardProps {
   icon: React.ReactNode
@@ -20,7 +20,7 @@ export interface ChoiceCardProps {
 
 /**
  * A single selectable option rendered as a card with an icon, title and
- * description. Used by the login "Continue as" flow for both role and
+ * description. Used by the login "ادامه به‌عنوان" flow for both role and
  * organization selection, and available for any other pick-one-of-many UI.
  */
 export default function ChoiceCard({
@@ -44,11 +44,11 @@ export default function ChoiceCard({
       <div className={`shrink-0 h-10 w-10 rounded-xl flex items-center justify-center overflow-hidden ${bg} ${color} ${selected ? '' : 'group-hover:scale-105 transition-transform'}`}>
         {icon}
       </div>
-      <div className="flex-1 text-left">
+      <div className="flex-1 text-start">
         <p className={`font-semibold text-[14px] ${selected ? color : 'text-slate-800'}`}>{title}</p>
         {description && <p className="text-xs text-slate-400 mt-0.5 leading-snug">{description}</p>}
       </div>
-      <ChevronRight className={`h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 ${selected ? color : 'text-slate-300'}`} />
+      <ChevronLeft className={`h-4 w-4 shrink-0 transition-transform group-hover:-translate-x-0.5 ${selected ? color : 'text-slate-300'}`} />
     </button>
   )
 }

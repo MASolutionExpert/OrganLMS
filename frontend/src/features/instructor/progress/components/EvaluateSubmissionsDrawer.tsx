@@ -81,7 +81,7 @@ export default function EvaluateSubmissionsDrawer({
         ...completed.results.map((item) => ({ ...item, _status: 'completed' as const })),
       ])
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to load submissions.', 'error')
+      showToast(err instanceof Error ? err.message : 'بارگذاری ارسال‌ها ناموفق بود.', 'error')
       setAllItems([])
     } finally {
       setLoading(false)
@@ -115,24 +115,24 @@ export default function EvaluateSubmissionsDrawer({
   ): Promise<boolean> => {
     try {
       await reviewTaskSubmissionApi(orgId, submissionId, { decision, ...values })
-      showToast(`Submission ${decision.toLowerCase()} successfully.`, 'success')
+      showToast(decision === 'Approved' ? 'ارسال تأیید شد.' : 'ارسال رد شد.', 'success')
       setExpandedId(null)
       await fetchEvaluations()
       return true
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to submit review.', 'error')
+      showToast(err instanceof Error ? err.message : 'ثبت بازبینی ناموفق بود.', 'error')
       return false
     }
   }
 
-  const itemNoun = type === 'quiz' ? 'quiz attempts' : 'submissions'
-  let emptyLabel = `No ${itemNoun} for this student.`
+  const itemNoun = type === 'quiz' ? 'تلاش کوییز' : 'ثبت'
+  let emptyLabel = `هیچ ${itemNoun} برای این فراگیر وجود ندارد.`
   if (search.trim()) {
-    emptyLabel = `No ${itemNoun} match "${search.trim()}".`
+    emptyLabel = `${itemNoun} منطبق با «${search.trim()}» یافت نشد.`
   } else if (statusFilter === 'pending') {
-    emptyLabel = `No pending ${itemNoun} for this student.`
+    emptyLabel = `هیچ ${itemNoun} در انتظار برای این فراگیر وجود ندارد.`
   } else if (statusFilter === 'completed') {
-    emptyLabel = `No completed ${itemNoun} yet.`
+    emptyLabel = `هنوز هیچ ${itemNoun} تکمیل‌شده‌ای وجود ندارد.`
   }
 
   return (
@@ -145,7 +145,7 @@ export default function EvaluateSubmissionsDrawer({
       toolbar={
         <div className="flex flex-col gap-2">
           <SegmentedControl
-            label="Submission type"
+            label="نوع ارسال"
             value={type}
             options={TYPE_OPTIONS}
             onChange={setType}
@@ -159,13 +159,13 @@ export default function EvaluateSubmissionsDrawer({
               className="sm:w-36"
             />
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+              <Search className="absolute start-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder={`Search ${itemNoun}…`}
-                className="w-full rounded-xl border border-slate-200 py-2 pl-9 pr-3 text-xs outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20"
+                placeholder={`جستجوی ${itemNoun}…`}
+                className="w-full rounded-xl border border-slate-200 py-2 ps-9 pe-3 text-xs outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20"
               />
             </div>
           </div>
@@ -175,7 +175,7 @@ export default function EvaluateSubmissionsDrawer({
       {loading && (
         <div className="flex flex-col items-center justify-center gap-2 py-16 text-slate-400">
           <Loader2 className="h-6 w-6 animate-spin text-brand-teal" />
-          <p className="text-xs font-medium">Loading submissions…</p>
+          <p className="text-xs font-medium">در حال بارگذاری ارسال‌ها…</p>
         </div>
       )}
 

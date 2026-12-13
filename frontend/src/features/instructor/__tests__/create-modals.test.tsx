@@ -31,9 +31,9 @@ describe('Instructor create modals', () => {
     fireEvent.submit(document.querySelector('form') as HTMLFormElement)
     expect(mockAddCourse).not.toHaveBeenCalled()
 
-    fireEvent.change(screen.getByLabelText(/Project name/i), { target: { value: '  My Project  ' } })
-    fireEvent.change(screen.getByLabelText(/Project code/i), { target: { value: '  API-01 ' } })
-    fireEvent.change(screen.getByLabelText(/Summary/i), { target: { value: '  Summary ' } })
+    fireEvent.change(screen.getByLabelText(/نام پروژه/i), { target: { value: '  My Project  ' } })
+    fireEvent.change(screen.getByLabelText(/کد پروژه/i), { target: { value: '  API-01 ' } })
+    fireEvent.change(screen.getByLabelText(/خلاصه/i), { target: { value: '  Summary ' } })
     fireEvent.submit(document.querySelector('form') as HTMLFormElement)
 
     expect(mockAddCourse).toHaveBeenCalledWith({ name: 'My Project', code: 'API-01', summary: 'Summary' })
@@ -50,8 +50,8 @@ describe('Instructor create modals', () => {
     fireEvent.submit(document.querySelector('form') as HTMLFormElement)
     expect(mockAddProgram).not.toHaveBeenCalled()
 
-    fireEvent.change(screen.getByLabelText(/Program name/i), { target: { value: '  Advanced JS  ' } })
-    fireEvent.change(screen.getByLabelText(/Summary/i), { target: { value: '  Desc  ' } })
+    fireEvent.change(screen.getByLabelText(/نام برنامه/), { target: { value: '  Advanced JS  ' } })
+    fireEvent.change(screen.getByLabelText(/خلاصه/i), { target: { value: '  Desc  ' } })
     fireEvent.submit(document.querySelector('form') as HTMLFormElement)
 
     expect(mockAddProgram).toHaveBeenCalledWith({ name: 'Advanced JS', summary: 'Desc' })
@@ -68,10 +68,10 @@ describe('Instructor create modals', () => {
     fireEvent.submit(document.querySelector('form') as HTMLFormElement)
     expect(mockAddStudent).not.toHaveBeenCalled()
 
-    fireEvent.change(screen.getByLabelText(/First name/i), { target: { value: '  John ' } })
-    fireEvent.change(screen.getByLabelText(/Last name/i), { target: { value: '  Doe ' } })
-    fireEvent.change(screen.getByLabelText(/^Email$/i), { target: { value: '  john@example.com  ' } })
-    fireEvent.change(screen.getByLabelText(/Employee ID/i), { target: { value: '  EMP001  ' } })
+    fireEvent.change(screen.getByLabelText(/^نام$/), { target: { value: '  John ' } })
+    fireEvent.change(screen.getByLabelText(/نام خانوادگی/i), { target: { value: '  Doe ' } })
+    fireEvent.change(screen.getByLabelText(/^ایمیل$/i), { target: { value: '  john@example.com  ' } })
+    fireEvent.change(screen.getByLabelText(/شناسه کارمند/), { target: { value: '  EMP001  ' } })
     fireEvent.submit(document.querySelector('form') as HTMLFormElement)
 
     expect(mockAddStudent).toHaveBeenCalledWith({

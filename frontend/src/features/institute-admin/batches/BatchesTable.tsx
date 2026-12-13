@@ -35,16 +35,16 @@ export default function BatchesTable({
   const columns: DataTableColumn<ApiBatch>[] = [
     {
       key: 'name',
-      label: 'Name',
+      label: 'نام',
       sortKey: 'name',
       className: 'font-medium text-slate-800',
       render: (b) => b.name,
     },
-    { key: 'start_date', label: 'Start Date', className: 'text-slate-600', render: (b) => b.start_date ?? '—' },
-    { key: 'end_date', label: 'End Date', className: 'text-slate-600', render: (b) => b.end_date ?? '—' },
+    { key: 'start_date', label: 'تاریخ شروع', className: 'text-slate-600', render: (b) => b.start_date ?? '—' },
+    { key: 'end_date', label: 'تاریخ پایان', className: 'text-slate-600', render: (b) => b.end_date ?? '—' },
     {
       key: 'is_active',
-      label: 'Status',
+      label: 'وضعیت',
       sortKey: 'is_active',
       render: (batch) => {
         const active = batch.is_active !== false
@@ -54,10 +54,10 @@ export default function BatchesTable({
             checked={active}
             disabled={toggling}
             onChange={() => onToggleActive(batch)}
-            aria-label={active ? 'Deactivate batch' : 'Activate batch'}
+            aria-label={active ? 'غیرفعال کردن گروه' : 'فعال کردن گروه'}
             label={
               <span className={`text-[11px] font-bold uppercase tracking-wider ${active ? 'text-emerald-600' : 'text-slate-400'}`}>
-                {toggling ? '…' : active ? 'Active' : 'Inactive'}
+                {toggling ? '…' : active ? 'فعال' : 'غیرفعال'}
               </span>
             }
           />
@@ -71,8 +71,8 @@ export default function BatchesTable({
       rows={batches}
       columns={columns}
       loading={loading}
-      loadingMessage="Loading batches…"
-      emptyMessage="No batches found. Click Create Batch to add one."
+      loadingMessage="در حال بارگذاری گروه‌ها…"
+      emptyMessage="گروهی یافت نشد. برای افزودن، روی «ایجاد گروه» کلیک کنید."
       getRowId={(b) => String(b.id)}
       onRowClick={onRowClick}
       sort={{
@@ -87,7 +87,7 @@ export default function BatchesTable({
               e.stopPropagation()
               onEdit(batch)
             }}
-            title="Edit"
+            title="ویرایش"
             className="p-2 rounded-lg border border-brand-teal/30 bg-brand-teal/10 text-brand-teal hover:bg-brand-teal/20 transition-colors"
           >
             <Pencil className="h-4 w-4" />
@@ -97,7 +97,7 @@ export default function BatchesTable({
               e.stopPropagation()
               onDelete(batch)
             }}
-            title="Delete"
+            title="حذف"
             className="p-2 rounded-lg border border-red-200 bg-red-50 text-red-600 hover:bg-red-100 hover:border-red-300 transition-colors"
           >
             <Trash2 className="h-4 w-4" />

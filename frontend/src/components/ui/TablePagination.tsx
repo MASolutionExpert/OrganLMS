@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 OrganLMS
 // SPDX-License-Identifier: Apache-2.0
 
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronRight, ChevronLeft } from 'lucide-react'
 
 interface TablePaginationProps {
   total: number
@@ -29,9 +29,9 @@ export default function TablePagination({ total, page, pageSize, onPageChange }:
           onClick={() => onPageChange(page - 1)}
           disabled={page <= 1}
           className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-          aria-label="Previous page"
+          aria-label="صفحه قبل"
         >
-          <ChevronLeft className="h-4 w-4" />
+          <ChevronRight className="h-4 w-4" />
         </button>
         {Array.from({ length: totalPages }, (_, i) => i + 1)
           .filter((p) => p === 1 || p === totalPages || Math.abs(p - page) <= 1)
@@ -63,9 +63,9 @@ export default function TablePagination({ total, page, pageSize, onPageChange }:
           onClick={() => onPageChange(page + 1)}
           disabled={page >= totalPages}
           className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-          aria-label="Next page"
+          aria-label="صفحه بعد"
         >
-          <ChevronRight className="h-4 w-4" />
+          <ChevronLeft className="h-4 w-4" />
         </button>
       </div>
     </div>

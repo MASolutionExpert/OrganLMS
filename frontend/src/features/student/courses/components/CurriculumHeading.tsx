@@ -10,7 +10,7 @@ export default function CurriculumHeading({
   readonly description?: string;
 }) {
   return (
-    <div className="pt-3 pb-2 first:pt-0 ml-1">
+    <div className="pt-3 pb-2 first:pt-0 ms-1">
       <h5 className="text-xl font-bold text-slate-900 tracking-tight leading-none mb-1">
         {title}
       </h5>

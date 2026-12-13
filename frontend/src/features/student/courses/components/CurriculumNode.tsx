@@ -156,7 +156,7 @@ function CurriculumTaskNode({
           setDetailError(
             err instanceof Error
               ? err.message
-              : "This content is locked. Complete the previous step to unlock it.",
+              : "این محتوا قفل است. مرحله قبلی را کامل کنید تا باز شود.",
           );
       });
     return () => {
@@ -186,7 +186,7 @@ function CurriculumTaskNode({
   return (
     <div className="relative animate-in fade-in duration-500">
       <div
-        className={`absolute -left-[27px] top-5 h-2.5 w-2.5 rounded-full z-10 shadow-sm transition-all duration-500 ${isDone ? "bg-brand-teal scale-125" : "bg-white shadow-inner shadow-slate-200"}`}
+        className={`absolute -start-[27px] top-5 h-2.5 w-2.5 rounded-full z-10 shadow-sm transition-all duration-500 ${isDone ? "bg-brand-teal scale-125" : "bg-white shadow-inner shadow-slate-200"}`}
       />
 
       <div
@@ -195,7 +195,7 @@ function CurriculumTaskNode({
         <button
           onClick={onToggle}
           data-testid="node-btn"
-          className={`w-full p-3.5 flex items-start gap-4 text-left group ${isLocked ? "cursor-not-allowed opacity-70" : "cursor-pointer"}`}
+          className={`w-full p-3.5 flex items-start gap-4 text-start group ${isLocked ? "cursor-not-allowed opacity-70" : "cursor-pointer"}`}
         >
           {isLocked ? (
             <div className="h-12 w-20 rounded-lg bg-slate-100 flex items-center justify-center shrink-0 shadow-inner">
@@ -218,13 +218,13 @@ function CurriculumTaskNode({
                 >
                   {sub.status}
                   {sub.status === "Rejected" && sub.can_resubmit
-                    ? " · Resubmit"
+                    ? " · ارسال مجدد"
                     : ""}
                 </span>
               )}
               {isOpen && (
                 <span className="text-[10px] font-semibold text-brand-teal uppercase tracking-widest animate-pulse">
-                  Now Viewing
+                  در حال مشاهده
                 </span>
               )}
             </div>
@@ -236,7 +236,7 @@ function CurriculumTaskNode({
             {!isOpen && meta.isTask && formatChips.length > 0 && (
               <div className="flex flex-wrap gap-1 mt-1.5">
                 <span className="text-[9px] font-semibold text-slate-400 uppercase tracking-widest self-center">
-                  Submit via:
+                  ارسال از طریق:
                 </span>
                 {formatChips.map((f) => (
                   <span
@@ -261,7 +261,7 @@ function CurriculumTaskNode({
             {!isOpen && !meta.isQuiz && (
               <p className="text-xs text-slate-600 line-clamp-2 italic font-medium leading-relaxed mt-0.5">
                 {isLocked
-                  ? "Complete the previous item to unlock this step."
+                  ? "برای باز شدن این مرحله، آیتم قبلی را کامل کنید."
                   : (meta.isTask ? node.task?.description : node.description) ||
                     node.description}
               </p>
@@ -278,7 +278,7 @@ function CurriculumTaskNode({
           <div className="p-8 flex flex-col items-center justify-center gap-3 text-slate-400 animate-in fade-in duration-300">
             <Loader2 className="h-6 w-6 animate-spin text-brand-teal" />
             <span className="text-xs font-semibold uppercase tracking-widest">
-              Loading content…
+              در حال بارگذاری محتوا…
             </span>
           </div>
         )}
@@ -288,11 +288,11 @@ function CurriculumTaskNode({
             <AlertCircle className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
             <div className="space-y-0.5">
               <p className="text-sm font-semibold text-amber-700">
-                This step is locked
+                این مرحله قفل است
               </p>
               <p className="text-xs text-amber-600 font-medium leading-relaxed">
                 {detailError ||
-                  "Complete the previous item to unlock this content."}
+                  "برای باز شدن این محتوا، آیتم قبلی را کامل کنید."}
               </p>
             </div>
           </div>

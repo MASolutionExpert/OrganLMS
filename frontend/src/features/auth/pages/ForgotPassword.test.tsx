@@ -55,29 +55,29 @@ describe('ForgotPassword', () => {
 
   it('shows Forgot Password heading', () => {
     const { container } = renderPage()
-    expect(container.textContent?.toLowerCase()).toContain('forgot')
+    expect(container.textContent?.toLowerCase()).toContain('فراموشی')
   })
 
   it('shows error when submitted with empty email', () => {
     const { container } = renderPage()
     fireEvent.submit(container.querySelector('form')!)
-    expect(container.textContent).toContain('Please enter your email.')
+    expect(container.textContent).toContain('لطفاً ایمیل خود را وارد کنید.')
     expect(mockForgotPasswordApi).not.toHaveBeenCalled()
   })
 
   it('shows a warning toast for an invalid email', () => {
     const { container } = renderPage()
     submitEmail(container, 'not-an-email')
-    expect(mockShowToast).toHaveBeenCalledWith('Enter a valid email address.', 'warning')
+    expect(mockShowToast).toHaveBeenCalledWith('نشانی ایمیل معتبر وارد کنید.', 'warning')
     expect(mockForgotPasswordApi).not.toHaveBeenCalled()
   })
 
   it('shows Check your email after valid email submitted', async () => {
     const { container } = renderPage()
     submitEmail(container, '  Test@Example.com ')
-    await waitFor(() => expect(container.textContent).toContain('Check your email'))
+    await waitFor(() => expect(container.textContent).toContain('ایمیل خود را بررسی کنید'))
     expect(mockForgotPasswordApi).toHaveBeenCalledWith('test@example.com')
-    expect(container.textContent).toContain('Back to sign in')
+    expect(container.textContent).toContain('بازگشت به ورود')
   })
 
   it('shows error toast when the API call fails', async () => {
@@ -85,7 +85,7 @@ describe('ForgotPassword', () => {
     const { container } = renderPage()
     submitEmail(container, 'user@test.com')
     await waitFor(() => expect(mockShowToast).toHaveBeenCalledWith('Server down', 'error'))
-    expect(container.textContent).not.toContain('Check your email')
+    expect(container.textContent).not.toContain('ایمیل خود را بررسی کنید')
   })
 
   it('shows fallback error toast for non-Error rejections', async () => {
@@ -93,7 +93,7 @@ describe('ForgotPassword', () => {
     const { container } = renderPage()
     submitEmail(container, 'user@test.com')
     await waitFor(() =>
-      expect(mockShowToast).toHaveBeenCalledWith('Failed to send reset link. Please try again.', 'error'),
+      expect(mockShowToast).toHaveBeenCalledWith('ارسال لینک بازنشانی ناموفق بود. لطفاً دوباره تلاش کنید.', 'error'),
     )
   })
 })

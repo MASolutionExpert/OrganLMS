@@ -39,8 +39,8 @@ function renderPage(url = '/reset-password?token=abc123') {
 }
 
 function fill(password: string, confirm: string) {
-  fireEvent.change(screen.getByLabelText(/New password/i), { target: { value: password } })
-  fireEvent.change(screen.getByLabelText(/Confirm password/i), { target: { value: confirm } })
+  fireEvent.change(screen.getByLabelText(/رمز عبور جدید/i), { target: { value: password } })
+  fireEvent.change(screen.getByLabelText(/تکرار رمز عبور/), { target: { value: confirm } })
 }
 
 describe('ResetPassword', () => {
@@ -48,15 +48,15 @@ describe('ResetPassword', () => {
     const form = renderPage()
 
     fireEvent.submit(form)
-    expect(mockShowToast).toHaveBeenLastCalledWith('Password must be at least 8 characters.', 'warning')
+    expect(mockShowToast).toHaveBeenLastCalledWith('رمز عبور باید حداقل 8 کاراکتر باشد.', 'warning')
 
     fill('12345678', '87654321')
     fireEvent.submit(form)
-    expect(mockShowToast).toHaveBeenLastCalledWith('Passwords do not match.', 'warning')
+    expect(mockShowToast).toHaveBeenLastCalledWith('رمزهای عبور یکسان نیستند.', 'warning')
 
     fill('123', '123')
     fireEvent.submit(form)
-    expect(mockShowToast).toHaveBeenLastCalledWith('Password must be at least 8 characters.', 'warning')
+    expect(mockShowToast).toHaveBeenLastCalledWith('رمز عبور باید حداقل 8 کاراکتر باشد.', 'warning')
 
     expect(mockResetPasswordApi).not.toHaveBeenCalled()
   })
@@ -65,7 +65,7 @@ describe('ResetPassword', () => {
     const form = renderPage('/reset-password')
     fill('12345678', '12345678')
     fireEvent.submit(form)
-    expect(mockShowToast).toHaveBeenCalledWith('Invalid or missing reset token.', 'error')
+    expect(mockShowToast).toHaveBeenCalledWith('توکن بازنشانی نامعتبر یا ناموجود است.', 'error')
     expect(mockResetPasswordApi).not.toHaveBeenCalled()
   })
 
@@ -77,7 +77,7 @@ describe('ResetPassword', () => {
 
     await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/login'))
     expect(mockResetPasswordApi).toHaveBeenCalledWith('abc123', '12345678')
-    expect(mockShowToast).toHaveBeenCalledWith('Password reset successfully. Please sign in.', 'success')
+    expect(mockShowToast).toHaveBeenCalledWith('رمز عبور با موفقیت بازنشانی شد. لطفاً وارد شوید.', 'success')
   })
 
   it('shows error toast when the API call fails', async () => {
@@ -92,12 +92,12 @@ describe('ResetPassword', () => {
 
   it('toggles password visibility', () => {
     renderPage()
-    const input = screen.getByLabelText(/New password/i) as HTMLInputElement
+    const input = screen.getByLabelText(/رمز عبور جدید/i) as HTMLInputElement
     expect(input.type).toBe('password')
     const toggles = document.querySelectorAll('button[type="button"]')
     fireEvent.click(toggles[0])
     expect(input.type).toBe('text')
-    const confirm = screen.getByLabelText(/Confirm password/i) as HTMLInputElement
+    const confirm = screen.getByLabelText(/تکرار رمز عبور/) as HTMLInputElement
     fireEvent.click(toggles[1])
     expect(confirm.type).toBe('text')
   })

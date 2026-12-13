@@ -69,7 +69,7 @@ export default function Organizations() {
       setOrgs(data.results)
       setCount(data.count)
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Could not load organizations.')
+      showToast(err instanceof Error ? err.message : 'بارگذاری سازمان‌ها ناموفق بود.')
     } finally {
       setLoading(false)
     }
@@ -111,11 +111,11 @@ export default function Organizations() {
 
   const handleSubmit = async () => {
     if (!form.name.trim() || !form.contact_email.trim()) {
-      showToast('Name and contact email are required.')
+      showToast('نام و ایمیل تماس الزامی است.')
       return
     }
     if (!editing && !form.org_admin_email.trim()) {
-      showToast('An organization admin email is required to create an organization.')
+      showToast('برای ایجاد سازمان، ایمیل مدیر سازمان الزامی است.')
       return
     }
     setSaving(true)
@@ -131,18 +131,18 @@ export default function Organizations() {
       }
       if (editing) {
         await updateOrganizationApi(editing.id, payload)
-        showToast('Organization updated.', 'success')
+        showToast('سازمان به‌روزرسانی شد.', 'success')
       } else {
         await createOrganizationApi({
           ...payload,
           org_admin_email: form.org_admin_email.trim(),
         })
-        showToast('Organization created.', 'success')
+        showToast('سازمان ایجاد شد.', 'success')
       }
       setFormOpen(false)
       fetchOrgs()
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Could not save organization.')
+      showToast(err instanceof Error ? err.message : 'ذخیره سازمان ناموفق بود.')
     } finally {
       setSaving(false)
     }
@@ -172,12 +172,12 @@ export default function Organizations() {
     setDeleting(true)
     try {
       await deleteOrganizationApi(deleteTarget.id)
-      showToast('Organization deleted.', 'success')
+      showToast('سازمان حذف شد.', 'success')
       setDeleteTarget(null)
       if (orgs.length === 1 && page > 1) setPage(page - 1)
       else fetchOrgs()
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Could not delete organization.')
+      showToast(err instanceof Error ? err.message : 'حذف سازمان ناموفق بود.')
     } finally {
       setDeleting(false)
     }
@@ -190,39 +190,39 @@ export default function Organizations() {
           <Input
             value={search}
             onChange={(e) => handleSearchChange(e.target.value)}
-            placeholder="Search organizations…"
+            placeholder="جستجوی سازمان‌ها…"
             leftIcon={<Search className="h-4 w-4" />}
             containerClassName="w-full sm:w-72"
           />
-          <Button className="sm:ml-auto" leftIcon={<Plus className="h-4 w-4" />} onClick={openCreate}>
-            New Organization
+          <Button className="sm:ms-auto" leftIcon={<Plus className="h-4 w-4" />} onClick={openCreate}>
+            سازمان جدید
           </Button>
         </div>
 
         <div className="mt-6 overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-slate-200 text-left text-slate-500">
-                <th className="py-3 pr-4 font-medium">Organization</th>
-                <th className="py-3 pr-4 font-medium">Contact</th>
-                <th className="py-3 pr-4 font-medium">Code</th>
-                <th className="py-3 pr-4 font-medium">Status</th>
-                <th className="py-3 font-medium text-right">Actions</th>
+              <tr className="border-b border-slate-200 text-start text-slate-500">
+                <th className="py-3 pe-4 font-medium">سازمان</th>
+                <th className="py-3 pe-4 font-medium">تماس</th>
+                <th className="py-3 pe-4 font-medium">کد</th>
+                <th className="py-3 pe-4 font-medium">وضعیت</th>
+                <th className="py-3 font-medium text-end">عملیات</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-slate-500">Loading organizations…</td>
+                  <td colSpan={5} className="py-8 text-center text-slate-500">در حال بارگذاری سازمان‌ها…</td>
                 </tr>
               ) : orgs.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-slate-500">No organizations found.</td>
+                  <td colSpan={5} className="py-8 text-center text-slate-500">سازمانی یافت نشد.</td>
                 </tr>
               ) : (
                 orgs.map((org) => (
                   <tr key={org.id} className="border-b border-slate-100 last:border-0">
-                    <td className="py-3 pr-4">
+                    <td className="py-3 pe-4">
                       <div className="flex items-center gap-3">
                         <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-100 text-amber-700">
                           <Building2 className="h-4 w-4" />
@@ -233,12 +233,12 @@ export default function Organizations() {
                         </div>
                       </div>
                     </td>
-                    <td className="py-3 pr-4 text-slate-600">
+                    <td className="py-3 pe-4 text-slate-600">
                       <p>{org.contact_email || '—'}</p>
                       <p className="text-xs text-slate-400">{org.contact_phone || '—'}</p>
                     </td>
-                    <td className="py-3 pr-4 text-slate-600">{org.code || '—'}</td>
-                    <td className="py-3 pr-4">
+                    <td className="py-3 pe-4 text-slate-600">{org.code || '—'}</td>
+                    <td className="py-3 pe-4">
                       <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${
                         org.is_active ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'
                       }`}>
@@ -249,7 +249,7 @@ export default function Organizations() {
                       <div className="flex items-center justify-end gap-2">
                         <button
                           type="button"
-                          title="Open admin panel"
+                          title="باز کردن پنل مدیریت"
                           onClick={() => openAdminPanel(org)}
                           className="rounded-lg border border-slate-200 bg-slate-50 p-2 text-slate-600 hover:bg-slate-100"
                         >
@@ -257,7 +257,7 @@ export default function Organizations() {
                         </button>
                         <button
                           type="button"
-                          title="Edit"
+                          title="ویرایش"
                           onClick={() => openEdit(org)}
                           className="rounded-lg border border-amber-200 bg-amber-50 p-2 text-amber-700 hover:bg-amber-100"
                         >
@@ -265,7 +265,7 @@ export default function Organizations() {
                         </button>
                         <button
                           type="button"
-                          title="Delete"
+                          title="حذف"
                           onClick={() => setDeleteTarget(org)}
                           className="rounded-lg border border-red-200 bg-red-50 p-2 text-red-600 hover:bg-red-100"
                         >
@@ -286,45 +286,45 @@ export default function Organizations() {
       <Modal open={formOpen} onClose={() => setFormOpen(false)} maxWidth="max-w-2xl">
         <div className="space-y-4">
           <h2 className="text-lg font-bold text-slate-800">
-            {editing ? 'Edit organization' : 'New organization'}
+            {editing ? 'ویرایش سازمان' : 'سازمان جدید'}
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <Input
-              label="Name"
+              label="نام"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
             />
             <Input
-              label="Contact email"
+              label="ایمیل تماس"
               type="email"
               value={form.contact_email}
               onChange={(e) => setForm({ ...form, contact_email: e.target.value })}
             />
             <Input
-              label="Contact phone"
+              label="تلفن تماس"
               value={form.contact_phone}
               onChange={(e) => setForm({ ...form, contact_phone: e.target.value })}
             />
             <Input
-              label="Organization admin email"
+              label="ایمیل مدیر سازمان"
               type="email"
               disabled={Boolean(editing)}
-              hint={editing ? 'The admin email cannot be changed here.' : 'This user is invited as the organization admin.'}
+              hint={editing ? 'ایمیل مدیر اینجا قابل تغییر نیست.' : 'این کاربر به‌عنوان مدیر سازمان دعوت شده است.'}
               value={form.org_admin_email}
               onChange={(e) => setForm({ ...form, org_admin_email: e.target.value })}
             />
             <Input
-              label="Code"
+              label="کد"
               value={form.code}
               onChange={(e) => setForm({ ...form, code: e.target.value })}
             />
             <Input
-              label="Industry"
+              label="صنعت"
               value={form.industry}
               onChange={(e) => setForm({ ...form, industry: e.target.value })}
             />
             <Input
-              label="Location"
+              label="موقعیت"
               value={form.location}
               onChange={(e) => setForm({ ...form, location: e.target.value })}
             />
@@ -332,15 +332,15 @@ export default function Organizations() {
               <ToggleSwitch
                 checked={form.is_active}
                 onChange={(checked) => setForm({ ...form, is_active: checked })}
-                label={<span className="text-sm text-slate-600">Active</span>}
-                aria-label="Organization active"
+                label={<span className="text-sm text-slate-600">فعال</span>}
+                aria-label="سازمان فعال"
               />
             </div>
           </div>
           <div className="flex justify-end gap-2 pt-2">
-            <Button variant="secondary" onClick={() => setFormOpen(false)}>Cancel</Button>
+            <Button variant="secondary" onClick={() => setFormOpen(false)}>انصراف</Button>
             <Button loading={saving} onClick={handleSubmit}>
-              {editing ? 'Save changes' : 'Create organization'}
+              {editing ? 'ذخیره تغییرات' : 'ایجاد سازمان'}
             </Button>
           </div>
         </div>
@@ -348,9 +348,9 @@ export default function Organizations() {
 
       <ConfirmationModal
         isOpen={Boolean(deleteTarget)}
-        title="Delete organization"
+        title="حذف سازمان"
         message={`Delete "${deleteTarget?.name ?? ''}"? This action cannot be undone.`}
-        confirmText="Delete"
+        confirmText="حذف"
         type="danger"
         isLoading={deleting}
         onConfirm={handleDelete}

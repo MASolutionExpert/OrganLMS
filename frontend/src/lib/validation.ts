@@ -35,10 +35,10 @@ const BLOCKED_EXTS_RE = /\.(exe|dll|bat|sh|cmd|msi|apk|dmg|vbs|ps1|jar)$/i
 /** Returns an error string or null if valid */
 export function validateImageFile(file: File): string | null {
   if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
-    return 'Only JPEG, PNG, or WebP images are allowed.'
+    return 'فقط تصاویر JPEG، PNG یا WebP مجاز است.'
   }
   if (file.size > IMAGE_MAX_BYTES) {
-    return 'Image must be under 2 MB.'
+    return 'حجم عکس باید کمتر از 2 مگابایت باشد.'
   }
   return null
 }
@@ -46,20 +46,20 @@ export function validateImageFile(file: File): string | null {
 export function validateCsvXlsxFile(file: File): string | null {
   const typeOk = ALLOWED_CSV_XLSX_TYPES.includes(file.type) || CSV_XLSX_EXT_RE.test(file.name)
   if (!typeOk) {
-    return 'Only CSV, XLS, or XLSX files are allowed.'
+    return 'فقط فایل‌های CSV، XLS یا XLSX مجاز هستند.'
   }
   if (file.size > CSV_MAX_BYTES) {
-    return 'File must be under 2 MB.'
+    return 'حجم فایل باید کمتر از 2 مگابایت باشد.'
   }
   return null
 }
 
 export function validateTaskAttachment(file: File): string | null {
   if (BLOCKED_EXTS_RE.test(file.name)) {
-    return 'This file type is not allowed as a task attachment.'
+    return 'این نوع فایل به‌عنوان پیوست تکلیف مجاز نیست.'
   }
   if (file.size > TASK_MAX_BYTES) {
-    return 'Attachment must be under 20 MB.'
+    return 'حجم پیوست باید کمتر از 20 مگابایت باشد.'
   }
   return null
 }
@@ -67,10 +67,10 @@ export function validateTaskAttachment(file: File): string | null {
 /** Learning-material content file (PDF/document/video) attached to a course node. */
 export function validateResourceContentFile(file: File): string | null {
   if (BLOCKED_EXTS_RE.test(file.name)) {
-    return 'This file type is not allowed as content.'
+    return 'این نوع فایل به‌عنوان محتوا مجاز نیست.'
   }
   if (file.size > RESOURCE_MAX_BYTES) {
-    return 'Content file must be under 100 MB.'
+    return 'حجم فایل محتوا باید کمتر از 100 مگابایت باشد.'
   }
   return null
 }

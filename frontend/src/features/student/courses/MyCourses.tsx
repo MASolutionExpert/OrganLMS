@@ -20,7 +20,7 @@ function CourseUnavailable({ onBack }: { readonly onBack: () => void }) {
         <Lock className="w-7 h-7 text-slate-400" />
       </div>
       <h2 className="text-lg font-bold text-slate-800 mb-2">
-        Course Unavailable
+        دوره در دسترس نیست
       </h2>
       <p className="text-sm text-slate-500 mb-6">
         This course is no longer available. It may have been archived by your
@@ -31,7 +31,7 @@ function CourseUnavailable({ onBack }: { readonly onBack: () => void }) {
         onClick={onBack}
         className="px-5 py-2 rounded-xl bg-brand-teal text-white text-sm font-semibold hover:bg-brand-teal/90 transition-colors"
       >
-        Back to My Courses
+        بازگشت به دوره‌های من
       </button>
     </div>
   );
@@ -53,10 +53,10 @@ function CourseListView({
           <Sparkles className="h-3 w-3" /> STUDENT CENTER
         </div>
         <h1 className="text-xl font-semibold text-slate-800 tracking-tight leading-none uppercase">
-          My Courses
+          دوره‌های من
         </h1>
         <p className="text-slate-500 font-medium text-sm">
-          Welcome back. Your continuous learning journey starts here.
+          خوش آمدید. مسیر یادگیری پیوسته شما از اینجا شروع می‌شود.
         </p>
       </header>
 

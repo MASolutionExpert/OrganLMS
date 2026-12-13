@@ -330,7 +330,7 @@ export type TaskSubmissionStatus =
   | "Approved"
   | "Rejected"
   | "Graded"
-  | "Needs Manual Review";
+  | "نیاز به بازبینی دستی";
 
 export interface ApiTaskSubmission {
   id: number;

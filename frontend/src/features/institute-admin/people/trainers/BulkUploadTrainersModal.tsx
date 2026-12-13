@@ -46,11 +46,11 @@ export default function BulkUploadTrainersModal({
     setUploading(true)
     try {
       await bulkUploadStaffApi(orgId, file, 'teacher', batchId ? Number(batchId) : undefined)
-      showToast('Trainers uploaded successfully.', 'success')
+      showToast('مربیان با موفقیت بارگذاری شدند.', 'success')
       handleClose()
       onUploaded()
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Bulk upload failed.', 'error')
+      showToast(err instanceof Error ? err.message : 'بارگذاری گروهی ناموفق بود.', 'error')
     } finally {
       setUploading(false)
     }
@@ -58,12 +58,12 @@ export default function BulkUploadTrainersModal({
 
   return (
     <Modal open={open} onClose={handleClose} maxWidth="max-w-md">
-      <h2 className="text-base font-bold text-slate-800 mb-1">Bulk Upload Trainers</h2>
+      <h2 className="text-base font-bold text-slate-800 mb-1">بارگذاری گروهی مربیان</h2>
       <p className="text-xs text-slate-500 mb-1">
         Accepted columns: <span className="font-mono">email, first_name, last_name, phone_number</span>
       </p>
       <a href={SAMPLE_CSV} download="trainers_template.csv" className="text-xs text-brand-teal hover:underline font-medium mb-4 inline-block">
-        Download sample CSV
+        دانلود نمونه CSV
       </a>
 
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -71,7 +71,7 @@ export default function BulkUploadTrainersModal({
 
         <div className="grid grid-cols-2 gap-3">
           <Dropdown
-            label="Default Batch"
+            label="گروه پیش‌فرض"
             value={batchId}
             options={[{ value: '', label: 'None' }, ...batches.map((b) => ({ value: b.id, label: b.name }))]}
             onChange={setBatchId}
@@ -80,10 +80,10 @@ export default function BulkUploadTrainersModal({
 
         <div className="flex gap-3 pt-1">
           <Button variant="secondary" fullWidth onClick={handleClose}>
-            Cancel
+            انصراف
           </Button>
           <Button type="submit" fullWidth disabled={!file} loading={uploading} loadingText="Uploading…">
-            Upload
+            بارگذاری
           </Button>
         </div>
       </form>

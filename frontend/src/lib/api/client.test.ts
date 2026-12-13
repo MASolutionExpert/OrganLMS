@@ -123,7 +123,7 @@ describe('apiRequest', () => {
       text: () => Promise.resolve('<html>Not Found</html>'),
     })
 
-    await expect(apiRequest('/missing')).rejects.toThrow('API endpoint not found')
+    await expect(apiRequest('/missing')).rejects.toThrow('آدرس API یافت نشد. تنظیمات سرور را بررسی کنید.')
   })
 
   it('throws server error for non-404 HTML', async () => {
@@ -189,7 +189,7 @@ describe('apiRequest', () => {
       status: 401,
     })
 
-    await expect(apiRequest('/protected')).rejects.toThrow('Session expired')
+    await expect(apiRequest('/protected')).rejects.toThrow('نشست منقضی شد. دوباره وارد شوید.')
     expect(clearStoredUser).toHaveBeenCalled()
     expect(mockLocation.href).toBe('/login')
   })

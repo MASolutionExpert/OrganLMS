@@ -37,7 +37,7 @@ export default function Dropdown<T extends string>({
   value,
   options,
   onChange,
-  placeholder = 'Select…',
+  placeholder = 'انتخاب کنید…',
   disabled = false,
   compact = false,
   className = '',
@@ -61,11 +61,15 @@ export default function Dropdown<T extends string>({
     const spaceAbove = rect.top
     const goUp = spaceBelow < MENU_MAX_HEIGHT && spaceAbove > spaceBelow
 
+    const isRtl = document.documentElement.dir === 'rtl'
+    // RTL menus anchor to the button's right edge; LTR to its left edge.
+    const hAnchor = isRtl ? { right: window.innerWidth - rect.right } : { left: rect.left }
+
     if (goUp) {
       return {
         position: 'fixed',
         bottom: window.innerHeight - rect.top + 4,
-        left: rect.left,
+        ...hAnchor,
         width: rect.width,
         zIndex: 99999,
       }
@@ -73,7 +77,7 @@ export default function Dropdown<T extends string>({
     return {
       position: 'fixed',
       top: rect.bottom + 4,
-      left: rect.left,
+      ...hAnchor,
       minWidth: rect.width,
       width: 'max-content',
       zIndex: 99999,
@@ -146,7 +150,7 @@ export default function Dropdown<T extends string>({
                   }}
                   style={opt.style}
                   className={[
-                    'w-full text-left font-medium transition-colors flex items-center justify-between gap-2',
+                    'w-full text-start font-medium transition-colors flex items-center justify-between gap-2',
                     compact ? 'px-3 py-2 text-[12px]' : 'px-4 py-2.5 text-[13px]',
                     isSelected
                       ? 'bg-brand-teal/10 text-brand-teal'
@@ -188,7 +192,7 @@ export default function Dropdown<T extends string>({
         disabled={disabled}
         onClick={handleToggle}
         className={[
-          'w-full bg-white border rounded-xl flex items-center justify-between gap-2 text-left transition-all shadow-sm',
+          'w-full bg-white border rounded-xl flex items-center justify-between gap-2 text-start transition-all shadow-sm',
           compact ? 'px-3 py-2 text-[13px]' : 'px-4 py-2.5 text-[14px]',
           isOpen
             ? 'border-brand-teal ring-2 ring-brand-teal/20'

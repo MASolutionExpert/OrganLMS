@@ -14,6 +14,6 @@ export interface TenantBranding {
 
 export async function getTenantBrandingApi(slug: string): Promise<TenantBranding> {
   const res = await fetch(`${BASE_URL}/tenant/${slug}/`)
-  if (!res.ok) throw new Error('Tenant not found')
+  if (!res.ok) throw new Error('مستأجر یافت نشد')
   return res.json()
 }

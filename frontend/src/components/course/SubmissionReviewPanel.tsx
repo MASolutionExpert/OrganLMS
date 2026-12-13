@@ -58,11 +58,11 @@ export default function SubmissionReviewPanel({
     <div className={`bg-white border border-slate-200 rounded-xl p-4 space-y-3 ${className}`}>
       <h4 className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
         <MessageSquare className="h-3.5 w-3.5 text-brand-teal" />
-        Review Submission
+        بازبینی ارسال
       </h4>
       <div>
         <label className="block text-xs font-medium text-slate-500 mb-1" htmlFor={`${fieldId}-score`}>
-          Score <span className="text-slate-400 font-normal">(optional, out of {maxScore})</span>
+          امتیاز <span className="text-slate-400 font-normal">(اختیاری، از {maxScore})</span>
         </label>
         <input
           id={`${fieldId}-score`}
@@ -71,20 +71,20 @@ export default function SubmissionReviewPanel({
           max={maxScore}
           value={awardedScore}
           onChange={e => setAwardedScore(e.target.value === '' ? '' : Number(e.target.value))}
-          placeholder="e.g. 85"
+          placeholder="مثلاً 85"
           className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20"
         />
       </div>
       <div>
         <label className="block text-xs font-medium text-slate-500 mb-1" htmlFor={`${fieldId}-feedback`}>
-          Feedback <span className="text-slate-400 font-normal">(optional)</span>
+          بازخورد <span className="text-slate-400 font-normal">(اختیاری)</span>
         </label>
         <textarea
           id={`${fieldId}-feedback`}
           value={feedback}
           onChange={e => setFeedback(e.target.value)}
           rows={3}
-          placeholder="Write feedback for the learner…"
+          placeholder="بازخورد برای فراگیر بنویسید…"
           className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20 resize-none"
         />
       </div>
@@ -96,7 +96,7 @@ export default function SubmissionReviewPanel({
           className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-500 text-white text-xs font-semibold hover:bg-emerald-600 transition-colors disabled:opacity-60"
         >
           {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ThumbsUp className="h-3.5 w-3.5" />}
-          Approve
+          تأیید
         </button>
         <button
           type="button"
@@ -105,7 +105,7 @@ export default function SubmissionReviewPanel({
           className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-red-500 text-white text-xs font-semibold hover:bg-red-600 transition-colors disabled:opacity-60"
         >
           {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ThumbsDown className="h-3.5 w-3.5" />}
-          Reject
+          رد
         </button>
       </div>
     </div>

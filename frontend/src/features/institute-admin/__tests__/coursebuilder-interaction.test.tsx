@@ -106,10 +106,10 @@ describe('InstituteAdminCourseBuilder – initial render', () => {
   })
 
   it.each([
-    ['"Back to Courses" button', ['Back to Courses']],
-    ['Course Details card heading', ['Course Details']],
-    ['Course Name and Status labels', ['Course Name', 'Status']],
-    ['Course Structure card', ['Course Structure', 'Add levels for this course']],
+    ['"بازگشت به دوره‌ها" button', ['بازگشت به دوره‌ها']],
+    ['Course Details card heading', ['جزئیات دوره']],
+    ['Course Name and Status labels', ['نام دوره', 'وضعیت']],
+    ['Course Structure card', ['ساختار دوره', 'افزودن سطح برای این دوره']],
   ])('renders %s', async (_label, texts) => {
     const { container } = renderBuilder()
     await waitFor(() => {
@@ -117,10 +117,10 @@ describe('InstituteAdminCourseBuilder – initial render', () => {
     })
   })
 
-  it('renders "Update Course Meta" submit button when courseId is present', async () => {
+  it('renders "به‌روزرسانی اطلاعات دوره" submit button when courseId is present', async () => {
     const { container } = renderBuilder()
     await waitFor(() => {
-      expect(within(container).getByText('Update Course Meta')).toBeTruthy()
+      expect(within(container).getByText('به‌روزرسانی اطلاعات دوره')).toBeTruthy()
     })
   })
 
@@ -134,7 +134,7 @@ describe('InstituteAdminCourseBuilder – initial render', () => {
   it('renders level name input placeholder text', async () => {
     const { container } = renderBuilder()
     await waitFor(() => {
-      expect(within(container).getByPlaceholderText('e.g. Beginner')).toBeTruthy()
+      expect(within(container).getByPlaceholderText('مثلاً مبتدی')).toBeTruthy()
     })
   })
 })
@@ -147,10 +147,10 @@ describe('InstituteAdminCourseBuilder – navigation', () => {
     mockNavigate.mockClear()
   })
 
-  it('navigates back when "Back to Courses" is clicked', async () => {
+  it('navigates back when "بازگشت به دوره‌ها" is clicked', async () => {
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getByText('Back to Courses'))
-    fireEvent.click(within(container).getByText('Back to Courses'))
+    await waitFor(() => within(container).getByText('بازگشت به دوره‌ها'))
+    fireEvent.click(within(container).getByText('بازگشت به دوره‌ها'))
     expect(mockNavigate).toHaveBeenCalledWith('/org-admin/content')
   })
 })
@@ -165,7 +165,7 @@ describe('InstituteAdminCourseBuilder – course details form', () => {
 
   it('allows typing into the Course Name input', async () => {
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getByText('Course Name'))
+    await waitFor(() => within(container).getByText('نام دوره'))
     const inputs = within(container).getAllByRole('textbox') as HTMLInputElement[]
     const nameInput = inputs[0]
     fireEvent.change(nameInput, { target: { value: 'My New Course' } })
@@ -174,7 +174,7 @@ describe('InstituteAdminCourseBuilder – course details form', () => {
 
   it('allows typing into the Description textarea', async () => {
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getByText('Description'))
+    await waitFor(() => within(container).getByText('توضیحات'))
     const textareas = container.querySelectorAll('textarea')
     const descTextarea = Array.from(textareas).find((el) =>
       el.closest('.space-y-4')
@@ -188,20 +188,20 @@ describe('InstituteAdminCourseBuilder – course details form', () => {
     }
   })
 
-  it('allows changing status dropdown to "Published"', async () => {
+  it('allows changing status dropdown to "منتشرشده"', async () => {
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getByText('Status'))
+    await waitFor(() => within(container).getByText('وضعیت'))
     // Status is a custom Dropdown (button + portal menu), not a native <select>
-    const statusBtn = within(container).getByRole('button', { name: /select…/i })
-    expect(statusBtn.textContent).toContain('Draft')
+    const statusBtn = within(container).getByRole('button', { name: /انتخاب کنید…/i })
+    expect(statusBtn.textContent).toContain('پیش‌نویس')
     fireEvent.click(statusBtn)
-    fireEvent.click(screen.getByRole('button', { name: /^published$/i }))
-    expect(within(container).getByRole('button', { name: /select…/i }).textContent).toContain('Published')
+    fireEvent.click(screen.getByRole('button', { name: /^منتشرشده$/i }))
+    expect(within(container).getByRole('button', { name: /انتخاب کنید…/i }).textContent).toContain('منتشرشده')
   })
 
   it('shows warning toast when form is submitted with empty course name', async () => {
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getByText('Update Course Meta'))
+    await waitFor(() => within(container).getByText('به‌روزرسانی اطلاعات دوره'))
     // Clear the name input
     const inputs = within(container).getAllByRole('textbox') as HTMLInputElement[]
     fireEvent.change(inputs[0], { target: { value: '' } })
@@ -209,7 +209,7 @@ describe('InstituteAdminCourseBuilder – course details form', () => {
     const form = container.querySelector('form') as HTMLFormElement
     fireEvent.submit(form)
     await waitFor(() => {
-      expect(vi.mocked(showToast)).toHaveBeenCalledWith('Course name is required.', 'warning')
+      expect(vi.mocked(showToast)).toHaveBeenCalledWith('نام دوره الزامی است.', 'warning')
     })
   })
 
@@ -218,7 +218,7 @@ describe('InstituteAdminCourseBuilder – course details form', () => {
       { id: '1', name: 'Test Course', description: '', status: 'draft' } as CourseTrack,
     ])
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getByText('Update Course Meta'))
+    await waitFor(() => within(container).getByText('به‌روزرسانی اطلاعات دوره'))
     // Leave the input with a value
     const inputs = within(container).getAllByRole('textbox') as HTMLInputElement[]
     fireEvent.change(inputs[0], { target: { value: 'Test Course Updated' } })
@@ -247,42 +247,42 @@ describe('InstituteAdminCourseBuilder – level drafts', () => {
 
   it('renders the level name placeholder', async () => {
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getByPlaceholderText('e.g. Beginner'))
-    expect(within(container).getByPlaceholderText('e.g. Beginner')).toBeTruthy()
+    await waitFor(() => within(container).getByPlaceholderText('مثلاً مبتدی'))
+    expect(within(container).getByPlaceholderText('مثلاً مبتدی')).toBeTruthy()
   })
 
   it('adds a second level field when "Add level" is clicked', async () => {
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getByText('Add levels for this course'))
-    const addLevelBtns = within(container).getAllByText('Add level')
+    await waitFor(() => within(container).getByText('افزودن سطح برای این دوره'))
+    const addLevelBtns = within(container).getAllByText('افزودن سطح')
     fireEvent.click(addLevelBtns[0])
     await waitFor(() => {
-      const inputs = within(container).getAllByPlaceholderText('e.g. Beginner')
+      const inputs = within(container).getAllByPlaceholderText('مثلاً مبتدی')
       expect(inputs.length).toBeGreaterThanOrEqual(2)
     })
   })
 
   it('removes a level field when × is clicked (2+ fields)', async () => {
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getByText('Add levels for this course'))
+    await waitFor(() => within(container).getByText('افزودن سطح برای این دوره'))
     // Add second field
-    fireEvent.click(within(container).getAllByText('Add level')[0])
+    fireEvent.click(within(container).getAllByText('افزودن سطح')[0])
     await waitFor(() => {
-      expect(within(container).getAllByPlaceholderText('e.g. Beginner').length).toBeGreaterThanOrEqual(2)
+      expect(within(container).getAllByPlaceholderText('مثلاً مبتدی').length).toBeGreaterThanOrEqual(2)
     })
-    const removeBtns = within(container).getAllByLabelText('Remove level field')
+    const removeBtns = within(container).getAllByLabelText('حذف فیلد سطح')
     fireEvent.click(removeBtns[0])
     await waitFor(() => {
-      expect(within(container).getAllByPlaceholderText('e.g. Beginner')).toHaveLength(1)
+      expect(within(container).getAllByPlaceholderText('مثلاً مبتدی')).toHaveLength(1)
     })
   })
 
   it('calls createCourseModuleApi when "Create level" is clicked with a level name', async () => {
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getByPlaceholderText('e.g. Beginner'))
-    const input = within(container).getByPlaceholderText('e.g. Beginner') as HTMLInputElement
+    await waitFor(() => within(container).getByPlaceholderText('مثلاً مبتدی'))
+    const input = within(container).getByPlaceholderText('مثلاً مبتدی') as HTMLInputElement
     fireEvent.change(input, { target: { value: 'Beginner' } })
-    fireEvent.click(within(container).getByText('Create level'))
+    fireEvent.click(within(container).getByText('ایجاد سطح'))
     await waitFor(() => {
       expect(vi.mocked(createCourseModuleApi)).toHaveBeenCalledWith(
         expect.any(String),
@@ -294,12 +294,12 @@ describe('InstituteAdminCourseBuilder – level drafts', () => {
 
   it('shows success toast after successful level creation', async () => {
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getByPlaceholderText('e.g. Beginner'))
-    const input = within(container).getByPlaceholderText('e.g. Beginner') as HTMLInputElement
+    await waitFor(() => within(container).getByPlaceholderText('مثلاً مبتدی'))
+    const input = within(container).getByPlaceholderText('مثلاً مبتدی') as HTMLInputElement
     fireEvent.change(input, { target: { value: 'Intermediate' } })
-    fireEvent.click(within(container).getByText('Create level'))
+    fireEvent.click(within(container).getByText('ایجاد سطح'))
     await waitFor(() => {
-      expect(vi.mocked(showToast)).toHaveBeenCalledWith('Level(s) created.', 'success')
+      expect(vi.mocked(showToast)).toHaveBeenCalledWith('سطح(ها) ایجاد شد.', 'success')
     })
   })
 })
@@ -314,7 +314,7 @@ describe('InstituteAdminCourseBuilder – levels panel (with API modules)', () =
 
   beforeEach(() => {
     vi.mocked(storeModule.getCourseTracks).mockReturnValue([
-      { id: 'track-1', name: 'Course', status: 'draft' } as CourseTrack,
+      { id: 'track-1', name: 'دوره', status: 'draft' } as CourseTrack,
     ])
     vi.mocked(storeModule.getCourseLevels).mockReturnValue([
       { id: 'l1', trackId: 'track-1', name: 'Beginner', order: 1 } as CourseLevel,
@@ -333,10 +333,10 @@ describe('InstituteAdminCourseBuilder – levels panel (with API modules)', () =
     } as ApiCourseModule)
   })
 
-  it('renders "Created levels" heading', async () => {
+  it('renders "سطوح ساخته‌شده" heading', async () => {
     const { container } = renderBuilder()
     await waitFor(() => {
-      expect(within(container).getByText('Created levels')).toBeTruthy()
+      expect(within(container).getByText('سطوح ساخته‌شده')).toBeTruthy()
     })
   })
 
@@ -353,32 +353,32 @@ describe('InstituteAdminCourseBuilder – levels panel (with API modules)', () =
     await waitFor(() => {
       expect(screen.getAllByText('Beginner').length).toBeGreaterThan(0)
     })
-    const editBtns = screen.getAllByText('Edit')
+    const editBtns = screen.getAllByText('ویرایش')
     fireEvent.click(editBtns[0])
     await waitFor(() => {
-      expect(screen.getByText('Edit level')).toBeTruthy()
+      expect(screen.getByText('ویرایش سطح')).toBeTruthy()
     })
   })
 
   it('level edit modal closes on Cancel', async () => {
     renderBuilder()
-    await waitFor(() => screen.getAllByText('Edit'))
-    fireEvent.click(screen.getAllByText('Edit')[0])
-    await waitFor(() => screen.getByText('Edit level'))
-    fireEvent.click(screen.getByText('Cancel'))
+    await waitFor(() => screen.getAllByText('ویرایش'))
+    fireEvent.click(screen.getAllByText('ویرایش')[0])
+    await waitFor(() => screen.getByText('ویرایش سطح'))
+    fireEvent.click(screen.getByText('انصراف'))
     await waitFor(() => {
-      expect(screen.queryByText('Edit level')).toBeNull()
+      expect(screen.queryByText('ویرایش سطح')).toBeNull()
     })
   })
 
   it('calls updateCourseModuleApi on level edit save', async () => {
     renderBuilder()
-    await waitFor(() => screen.getAllByText('Edit'))
-    fireEvent.click(screen.getAllByText('Edit')[0])
-    await waitFor(() => screen.getByText('Edit level'))
+    await waitFor(() => screen.getAllByText('ویرایش'))
+    fireEvent.click(screen.getAllByText('ویرایش')[0])
+    await waitFor(() => screen.getByText('ویرایش سطح'))
     const levelInput = screen.getByDisplayValue('Beginner') as HTMLInputElement
     fireEvent.change(levelInput, { target: { value: 'Beginner Updated' } })
-    fireEvent.click(screen.getByText('Update level'))
+    fireEvent.click(screen.getByText('به‌روزرسانی سطح'))
     await waitFor(() => {
       expect(vi.mocked(updateCourseModuleApi)).toHaveBeenCalled()
     })
@@ -386,21 +386,21 @@ describe('InstituteAdminCourseBuilder – levels panel (with API modules)', () =
 
   it('shows confirm modal when Delete button is clicked for a level', async () => {
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getAllByText('Delete'))
-    const deleteBtns = within(container).getAllByText('Delete')
+    await waitFor(() => within(container).getAllByText('حذف'))
+    const deleteBtns = within(container).getAllByText('حذف')
     fireEvent.click(deleteBtns[0])
     await waitFor(() => {
-      expect(screen.getByText('Confirm action')).toBeTruthy()
-      expect(screen.getByText(/Delete this level/)).toBeTruthy()
+      expect(screen.getByText('تأیید عملیات')).toBeTruthy()
+      expect(screen.getByText(/این سطح حذف شود/)).toBeTruthy()
     })
   })
 
   it('cancels level delete when Cancel is clicked in confirm modal', async () => {
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getAllByText('Delete'))
-    fireEvent.click(within(container).getAllByText('Delete')[0])
-    await waitFor(() => screen.getByText('Confirm action'))
-    fireEvent.click(screen.getByText('Cancel'))
+    await waitFor(() => within(container).getAllByText('حذف'))
+    fireEvent.click(within(container).getAllByText('حذف')[0])
+    await waitFor(() => screen.getByText('تأیید عملیات'))
+    fireEvent.click(screen.getByText('انصراف'))
     await waitFor(() => {
       expect(screen.queryByText('Confirm action')).toBeNull()
       expect(vi.mocked(deleteCourseModuleApi)).not.toHaveBeenCalled()
@@ -409,20 +409,20 @@ describe('InstituteAdminCourseBuilder – levels panel (with API modules)', () =
 
   it('calls deleteCourseModuleApi and shows toast after confirming level delete', async () => {
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getAllByText('Delete'))
-    fireEvent.click(within(container).getAllByText('Delete')[0])
-    await waitFor(() => screen.getByText('Confirm action'))
-    fireEvent.click(screen.getByText('OK'))
+    await waitFor(() => within(container).getAllByText('حذف'))
+    fireEvent.click(within(container).getAllByText('حذف')[0])
+    await waitFor(() => screen.getByText('تأیید عملیات'))
+    fireEvent.click(screen.getByText('تأیید'))
     await waitFor(() => {
       expect(vi.mocked(deleteCourseModuleApi)).toHaveBeenCalled()
-      expect(vi.mocked(showToast)).toHaveBeenCalledWith('Level deleted.', 'success')
+      expect(vi.mocked(showToast)).toHaveBeenCalledWith('سطح حذف شد.', 'success')
     })
   })
 
   it('shows the "Add level" toggle button when modules exist', async () => {
     const { container } = renderBuilder()
     await waitFor(() => {
-      const addLevelBtns = within(container).getAllByText('Add level')
+      const addLevelBtns = within(container).getAllByText('افزودن سطح')
       expect(addLevelBtns.length).toBeGreaterThan(0)
     })
   })
@@ -437,7 +437,7 @@ describe('InstituteAdminCourseBuilder – Levels & Programs card', () => {
 
   beforeEach(() => {
     vi.mocked(storeModule.getCourseTracks).mockReturnValue([
-      { id: 'track-1', name: 'Course', status: 'draft' } as CourseTrack,
+      { id: 'track-1', name: 'دوره', status: 'draft' } as CourseTrack,
     ])
     vi.mocked(storeModule.getCourseLevels).mockReturnValue([
       { id: 'l1', trackId: 'track-1', name: 'Phase One', order: 1 } as CourseLevel,
@@ -450,34 +450,34 @@ describe('InstituteAdminCourseBuilder – Levels & Programs card', () => {
   it('renders the Levels & Programs section', async () => {
     const { container } = renderBuilder()
     await waitFor(() => {
-      expect(within(container).getByText('Levels & Programs')).toBeTruthy()
+      expect(within(container).getByText('سطح‌ها و برنامه‌ها')).toBeTruthy()
     })
   })
 
-  it('renders "Add Chapter" button', async () => {
+  it('renders "افزودن فصل" button', async () => {
     const { container } = renderBuilder()
     await waitFor(() => {
-      expect(within(container).getByText('Add Chapter')).toBeTruthy()
+      expect(within(container).getByText('افزودن فصل')).toBeTruthy()
     })
   })
 
-  it('opens Add Chapter modal when "Add Chapter" is clicked', async () => {
+  it('opens Add Chapter modal when "افزودن فصل" is clicked', async () => {
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getByText('Add Chapter'))
-    fireEvent.click(within(container).getByText('Add Chapter'))
+    await waitFor(() => within(container).getByText('افزودن فصل'))
+    fireEvent.click(within(container).getByText('افزودن فصل'))
     await waitFor(() => {
-      expect(screen.getByText('Chapter Title')).toBeTruthy()
-      // Modal heading "Add Chapter" appears in the document
-      const addPhaseNodes = screen.getAllByText('Add Chapter')
+      expect(screen.getByText('عنوان فصل')).toBeTruthy()
+      // Modal heading "افزودن فصل" appears in the document
+      const addPhaseNodes = screen.getAllByText('افزودن فصل')
       expect(addPhaseNodes.length).toBeGreaterThan(0)
     })
   })
 
   it('shows warning toast when Add Chapter modal is submitted with empty title', async () => {
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getByText('Add Chapter'))
-    fireEvent.click(within(container).getByText('Add Chapter'))
-    await waitFor(() => screen.getByText('Chapter Title'))
+    await waitFor(() => within(container).getByText('افزودن فصل'))
+    fireEvent.click(within(container).getByText('افزودن فصل'))
+    await waitFor(() => screen.getByText('عنوان فصل'))
     // Submit the modal form directly
     const form = document.querySelector('dialog form') as HTMLFormElement | null
     if (form) {
@@ -492,27 +492,27 @@ describe('InstituteAdminCourseBuilder – Levels & Programs card', () => {
       }
     }
     await waitFor(() => {
-      expect(vi.mocked(showToast)).toHaveBeenCalledWith('Phase title is required.', 'warning')
+      expect(vi.mocked(showToast)).toHaveBeenCalledWith('عنوان فاز الزامی است.', 'warning')
     })
   })
 
   it('closes Add Chapter modal when Cancel is clicked', async () => {
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getByText('Add Chapter'))
-    fireEvent.click(within(container).getByText('Add Chapter'))
-    await waitFor(() => screen.getByText('Chapter Title'))
-    const cancelBtns = screen.getAllByRole('button', { name: 'Cancel' })
+    await waitFor(() => within(container).getByText('افزودن فصل'))
+    fireEvent.click(within(container).getByText('افزودن فصل'))
+    await waitFor(() => screen.getByText('عنوان فصل'))
+    const cancelBtns = screen.getAllByRole('button', { name: 'انصراف' })
     fireEvent.click(cancelBtns[0])
     await waitFor(() => {
-      expect(screen.queryByText('Chapter Title')).toBeNull()
+      expect(screen.queryByText('عنوان فصل')).toBeNull()
     })
   })
 
   it('saves a new chapter to the server when a valid title is entered', async () => {
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getByText('Add Chapter'))
-    fireEvent.click(within(container).getByText('Add Chapter'))
-    await waitFor(() => screen.getByText('Chapter Title'))
+    await waitFor(() => within(container).getByText('افزودن فصل'))
+    fireEvent.click(within(container).getByText('افزودن فصل'))
+    await waitFor(() => screen.getByText('عنوان فصل'))
 
     const phaseInputs = document.querySelectorAll('dialog input[type="text"], dialog input:not([type])') as NodeListOf<HTMLInputElement>
     // Prefer the actual <dialog> element (Modal uses native dialog).
@@ -523,10 +523,10 @@ describe('InstituteAdminCourseBuilder – Levels & Programs card', () => {
 
     if (titleInput) {
       fireEvent.change(titleInput, { target: { value: 'New Chapter' } })
-      const addBtns = screen.getAllByRole('button', { name: 'Add' })
+      const addBtns = screen.getAllByRole('button', { name: 'افزودن' })
       fireEvent.click(addBtns[0])
       await waitFor(() => {
-        expect(vi.mocked(showToast)).toHaveBeenCalledWith('Chapter added.', 'success')
+        expect(vi.mocked(showToast)).toHaveBeenCalledWith('فصل اضافه شد.', 'success')
       })
       expect(vi.mocked(createChapterApi)).toHaveBeenCalledWith(
         '1',
@@ -536,7 +536,7 @@ describe('InstituteAdminCourseBuilder – Levels & Programs card', () => {
       )
     } else {
       // If input not found, just verify the modal was opened
-      expect(screen.getByText('Chapter Title')).toBeTruthy()
+      expect(screen.getByText('عنوان فصل')).toBeTruthy()
     }
   })
 })
@@ -550,7 +550,7 @@ describe('InstituteAdminCourseBuilder – confirm modal', () => {
 
   beforeEach(() => {
     vi.mocked(storeModule.getCourseTracks).mockReturnValue([
-      { id: 'track-1', name: 'Course', status: 'draft' } as CourseTrack,
+      { id: 'track-1', name: 'دوره', status: 'draft' } as CourseTrack,
     ])
     vi.mocked(storeModule.getCourseLevels).mockReturnValue([
       { id: 'l1', trackId: 'track-1', name: 'Level A', order: 1 } as CourseLevel,
@@ -563,12 +563,12 @@ describe('InstituteAdminCourseBuilder – confirm modal', () => {
 
   it('renders confirm modal with OK and Cancel buttons', async () => {
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getAllByText('Delete'))
-    fireEvent.click(within(container).getAllByText('Delete')[0])
+    await waitFor(() => within(container).getAllByText('حذف'))
+    fireEvent.click(within(container).getAllByText('حذف')[0])
     await waitFor(() => {
-      expect(screen.getByText('Confirm action')).toBeTruthy()
-      expect(screen.getByText('OK')).toBeTruthy()
-      expect(screen.getByText('Cancel')).toBeTruthy()
+      expect(screen.getByText('تأیید عملیات')).toBeTruthy()
+      expect(screen.getByText('تأیید')).toBeTruthy()
+      expect(screen.getByText('انصراف')).toBeTruthy()
     })
   })
 })
@@ -582,7 +582,7 @@ describe('InstituteAdminCourseBuilder – level edit form validation', () => {
 
   beforeEach(() => {
     vi.mocked(storeModule.getCourseTracks).mockReturnValue([
-      { id: 'track-1', name: 'Course', status: 'draft' } as CourseTrack,
+      { id: 'track-1', name: 'دوره', status: 'draft' } as CourseTrack,
     ])
     vi.mocked(storeModule.getCourseLevels).mockReturnValue([
       { id: 'l1', trackId: 'track-1', name: 'Advanced', order: 1 } as CourseLevel,
@@ -594,16 +594,16 @@ describe('InstituteAdminCourseBuilder – level edit form validation', () => {
 
   it('shows warning when updating level with empty name', async () => {
     renderBuilder()
-    await waitFor(() => screen.getAllByText('Edit'))
-    fireEvent.click(screen.getAllByText('Edit')[0])
-    await waitFor(() => screen.getByText('Edit level'))
+    await waitFor(() => screen.getAllByText('ویرایش'))
+    fireEvent.click(screen.getAllByText('ویرایش')[0])
+    await waitFor(() => screen.getByText('ویرایش سطح'))
 
     const levelInput = screen.getByDisplayValue('Advanced') as HTMLInputElement
     fireEvent.change(levelInput, { target: { value: '' } })
-    fireEvent.click(screen.getByText('Update level'))
+    fireEvent.click(screen.getByText('به‌روزرسانی سطح'))
 
     await waitFor(() => {
-      expect(vi.mocked(showToast)).toHaveBeenCalledWith('Level name is required.', 'warning')
+      expect(vi.mocked(showToast)).toHaveBeenCalledWith('نام سطح الزامی است.', 'warning')
     })
   })
 })
@@ -628,25 +628,25 @@ describe('InstituteAdminCourseBuilder – add level form toggle', () => {
 
   it('reveals level input form when "Add level" toggle button is clicked', async () => {
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getByText('Created levels'))
-    const addLevelBtns = within(container).getAllByText('Add level')
+    await waitFor(() => within(container).getByText('سطوح ساخته‌شده'))
+    const addLevelBtns = within(container).getAllByText('افزودن سطح')
     // The toggle button is the last one (inside the Created levels section footer)
     fireEvent.click(addLevelBtns[addLevelBtns.length - 1])
     await waitFor(() => {
-      expect(within(container).getByText('Create level')).toBeTruthy()
+      expect(within(container).getByText('ایجاد سطح')).toBeTruthy()
     })
   })
 
   it('hides add level form when Cancel is clicked', async () => {
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getByText('Created levels'))
-    const addLevelBtns = within(container).getAllByText('Add level')
+    await waitFor(() => within(container).getByText('سطوح ساخته‌شده'))
+    const addLevelBtns = within(container).getAllByText('افزودن سطح')
     fireEvent.click(addLevelBtns[addLevelBtns.length - 1])
-    await waitFor(() => within(container).getByText('Create level'))
+    await waitFor(() => within(container).getByText('ایجاد سطح'))
     // Cancel button is in the container (not in modal)
-    fireEvent.click(within(container).getByText('Cancel'))
+    fireEvent.click(within(container).getByText('انصراف'))
     await waitFor(() => {
-      expect(within(container).queryByText('Create level')).toBeNull()
+      expect(within(container).queryByText('ایجاد سطح')).toBeNull()
     })
   })
 })
@@ -679,13 +679,13 @@ describe('InstituteAdminCourseBuilder – course form update path', () => {
     // getCourseTracks returns empty → existing is null → courseId is set → calls updateCourseApi
     vi.mocked(storeModule.getCourseTracks).mockReturnValue([])
     const { container } = renderBuilder()
-    await waitFor(() => within(container).getByText('Update Course Meta'))
+    await waitFor(() => within(container).getByText('به‌روزرسانی اطلاعات دوره'))
     const inputs = within(container).getAllByRole('textbox') as HTMLInputElement[]
     fireEvent.change(inputs[0], { target: { value: 'Locally Edited Course' } })
     const form = container.querySelector('form') as HTMLFormElement
     fireEvent.submit(form)
     await waitFor(() => {
-      expect(vi.mocked(showToast)).toHaveBeenCalledWith('Course updated.', 'success')
+      expect(vi.mocked(showToast)).toHaveBeenCalledWith('دوره به‌روزرسانی شد.', 'success')
     })
   })
 })

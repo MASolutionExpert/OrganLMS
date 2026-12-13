@@ -21,7 +21,7 @@ interface SideDrawerProps {
 }
 
 /**
- * Right-hand slide-over panel rendered to `document.body`.
+ * Slide-over panel rendered to `document.body` (inline-end side in RTL).
  *
  * Use it instead of a centered `Modal` when the content is a list the user
  * scans and drills into while the page behind stays visible for context.
@@ -39,7 +39,7 @@ export default function SideDrawer({
   if (!open) return null
 
   return createPortal(
-    <div className="fixed inset-0 z-9999 flex justify-end">
+    <div className="fixed inset-0 z-9999 flex justify-start">
       <button
         type="button"
         aria-hidden="true"
@@ -59,7 +59,7 @@ export default function SideDrawer({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label="بستن"
             className="shrink-0 rounded-lg p-1.5 text-slate-500 hover:bg-slate-200"
           >
             <X className="h-5 w-5" />

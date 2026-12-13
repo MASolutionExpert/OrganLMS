@@ -94,21 +94,21 @@ function renderLogin() {
 }
 
 function submit(email: string, password: string) {
-  fireEvent.change(screen.getByLabelText(/email/i), { target: { value: email } })
-  fireEvent.change(screen.getByLabelText(/password/i), { target: { value: password } })
-  fireEvent.click(screen.getByRole('button', { name: /^sign in$/i }))
+  fireEvent.change(screen.getByLabelText(/ایمیل/i), { target: { value: email } })
+  fireEvent.change(screen.getByLabelText(/رمز عبور/), { target: { value: password } })
+  fireEvent.click(screen.getByRole('button', { name: /^ورود$/i }))
 }
 
 describe('Login', () => {
   it('validates missing email/password', () => {
     renderLogin()
-    fireEvent.click(screen.getByRole('button', { name: /^sign in$/i }))
-    expect(vi.mocked(showToast)).toHaveBeenCalledWith('Please enter email and password.', 'warning')
+    fireEvent.click(screen.getByRole('button', { name: /^ورود$/i }))
+    expect(vi.mocked(showToast)).toHaveBeenCalledWith('لطفاً ایمیل و رمز عبور را وارد کنید.', 'warning')
   })
 
   it('toggles password visibility', () => {
     renderLogin()
-    const pwdEl = screen.getByLabelText(/password/i)
+    const pwdEl = screen.getByLabelText(/رمز عبور/)
     expect(pwdEl instanceof HTMLInputElement).toBe(true)
     if (!(pwdEl instanceof HTMLInputElement)) return
     const pwd = pwdEl
@@ -119,7 +119,7 @@ describe('Login', () => {
     const toggle = toggleEl instanceof HTMLButtonElement ? toggleEl : null
     expect(toggle).toBeTruthy()
     if (toggle) fireEvent.click(toggle)
-    const pwdEl2 = screen.getByLabelText(/password/i)
+    const pwdEl2 = screen.getByLabelText(/رمز عبور/)
     expect(pwdEl2 instanceof HTMLInputElement).toBe(true)
     if (pwdEl2 instanceof HTMLInputElement) expect(pwdEl2.type).toBe('text')
   })
@@ -155,8 +155,8 @@ describe('Login', () => {
     renderLogin()
     submit('m@test.com', 'p')
 
-    await waitFor(() => expect(screen.getByText(/continue as/i)).toBeTruthy())
-    fireEvent.click(screen.getByRole('button', { name: /organization admin/i }))
+    await waitFor(() => expect(screen.getByText(/ادامه به‌عنوان/i)).toBeTruthy())
+    fireEvent.click(screen.getByRole('button', { name: /مدیر سازمان/i }))
     expect(replaceMock).toHaveBeenCalledWith('/org-admin/home')
   })
 })

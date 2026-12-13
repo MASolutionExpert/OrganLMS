@@ -50,7 +50,7 @@ describe('InstructorHome', () => {
 
     renderHome()
 
-    expect(screen.getByText(/Trainer Dashboard/i)).toBeTruthy()
+    expect(screen.getByText(/داشبورد مربی/i)).toBeTruthy()
 
     // Wait for API data to load
     await waitFor(() => {
@@ -58,22 +58,22 @@ describe('InstructorHome', () => {
     })
     expect(mockGetTeacherDashboardApi).toHaveBeenCalledWith('1', 'u1')
 
-    expect(screen.getByText('Student Count')).toBeTruthy()
-    expect(screen.getByText('Batch Count')).toBeTruthy()
-    expect(screen.getByText('Course Count')).toBeTruthy()
-    expect(screen.getByText('Pending Evaluations Count')).toBeTruthy()
-    expect(screen.getByText('Average Completion Percentage')).toBeTruthy()
+    expect(screen.getByText('تعداد فراگیران')).toBeTruthy()
+    expect(screen.getByText('تعداد گروه‌ها')).toBeTruthy()
+    expect(screen.getByText('تعداد دوره‌ها')).toBeTruthy()
+    expect(screen.getByText('تعداد ارزیابی‌های در انتظار')).toBeTruthy()
+    expect(screen.getByText('میانگین درصد تکمیل')).toBeTruthy()
     expect(screen.getByText('75%')).toBeTruthy()
-    expect(screen.getByText('1 pending review')).toBeTruthy()
+    expect(screen.getByText('1 در انتظار بازبینی')).toBeTruthy()
 
     // Primary task buttons
-    fireEvent.click(screen.getByRole('button', { name: /Prepare \/ Update Content/i }))
+    fireEvent.click(screen.getByRole('button', { name: /آماده‌سازی \/ به‌روزرسانی محتوا/i }))
     expect(mockNavigate).toHaveBeenCalledWith('/trainer/courses')
 
-    fireEvent.click(screen.getByRole('button', { name: /Student Interaction/i }))
+    fireEvent.click(screen.getByRole('button', { name: /تعامل با فراگیران/i }))
     expect(mockNavigate).toHaveBeenCalledWith('/trainer/learners')
 
-    fireEvent.click(screen.getByRole('button', { name: /My Profile/i }))
+    fireEvent.click(screen.getByRole('button', { name: /پروفایل من/i }))
     expect(mockNavigate).toHaveBeenCalledWith('/trainer/profile')
   })
 
@@ -92,7 +92,7 @@ describe('InstructorHome', () => {
     await waitFor(() => {
       expect(screen.getByText('0%')).toBeTruthy()
     })
-    expect(screen.getByText('0 pending review')).toBeTruthy()
+    expect(screen.getByText('0 در انتظار بازبینی')).toBeTruthy()
   })
 
   it('falls back to zeros when the dashboard request fails', async () => {

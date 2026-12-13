@@ -56,7 +56,7 @@ export function subscribeToasts(listener: Listener): () => void {
 }
 
 /**
- * Runs an upload/save action behind a sticky "uploading…" toast, then
+ * Runs an upload/save action behind a sticky "در حال بارگذاری…" toast, then
  * flips that same toast to success or failure once the request settles —
  * instead of a separate loading indicator plus a follow-up toast.
  */

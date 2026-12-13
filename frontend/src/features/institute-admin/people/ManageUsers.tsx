@@ -11,12 +11,12 @@ import StudentsTab from './students/StudentsTab'
 type TabKey = 'trainers' | 'students'
 
 const TABS: { key: TabKey; label: string; icon: ElementType }[] = [
-  { key: 'trainers', label: 'Trainers', icon: UserCog },
-  { key: 'students', label: 'Students', icon: GraduationCap },
+  { key: 'trainers', label: 'مربیان', icon: UserCog },
+  { key: 'students', label: 'فراگیران', icon: GraduationCap },
 ]
 
 /**
- * Unified "Manage Users" screen for the org admin: a tabbed shell over the
+ * Unified "مدیریت کاربران" screen for the org admin: a tabbed shell over the
  * Trainers and Students management surfaces. The active tab is
  * reflected in the `?tab=` query param so it can be linked to and survives reloads.
  */
@@ -36,8 +36,8 @@ export default function ManageUsers() {
           <Users className="h-6 w-6 text-brand-teal" />
         </div>
         <div>
-          <h1 className="text-xl font-bold text-slate-800 tracking-tight">Manage Users</h1>
-          <p className="text-sm text-slate-500">Trainers &amp; students in your organization</p>
+          <h1 className="text-xl font-bold text-slate-800 tracking-tight">مدیریت کاربران</h1>
+          <p className="text-sm text-slate-500">مربیان و فراگیران سازمان شما</p>
         </div>
       </div>
 

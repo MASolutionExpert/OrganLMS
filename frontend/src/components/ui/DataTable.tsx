@@ -80,9 +80,9 @@ const VARIANTS: Record<
 }
 
 const ALIGN_CLASS: Record<DataTableAlign, string> = {
-  left: 'text-left',
+  left: 'text-start',
   center: 'text-center',
-  right: 'text-right',
+  right: 'text-end',
 }
 
 /**
@@ -99,7 +99,7 @@ export default function DataTable<T extends object>({
   columns,
   variant = 'standard',
   loading = false,
-  loadingMessage = 'Loading…',
+  loadingMessage = 'در حال بارگذاری…',
   skeletonRows = 5,
   emptyMessage,
   renderActions,

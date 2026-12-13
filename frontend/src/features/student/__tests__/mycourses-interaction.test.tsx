@@ -58,7 +58,7 @@ describe('StudentMyCourses – Course List Interaction', () => {
       </MemoryRouter>
     )
 
-    expect(await screen.findByText(/MY COURSES/i)).toBeInTheDocument()
+    expect(await screen.findByText(/دوره‌های من/i)).toBeInTheDocument()
     expect(screen.getByText(/DATA SCIENCE FUNDAMENTALS/i)).toBeInTheDocument()
     expect(screen.getByText(/40% DONE/i)).toBeInTheDocument()
   })

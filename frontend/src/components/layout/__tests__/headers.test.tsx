@@ -51,13 +51,13 @@ describe('Header', () => {
     const { container } = renderInRouter(<Header title="Test" />)
     expect(container.querySelector('header')).toBeInTheDocument()
     expect(screen.getByText('J')).toBeInTheDocument()
-    expect(screen.getByText('Organization Admin')).toBeInTheDocument()
+    expect(screen.getByText('مدیر سازمان')).toBeInTheDocument()
   })
 
   it('renders toggle sidebar button when handler provided', () => {
     const onToggle = vi.fn()
     renderInRouter(<Header title="Test" onToggleSidebar={onToggle} />)
-    fireEvent.click(screen.getByRole('button', { name: /toggle menu/i }))
+    fireEvent.click(screen.getByRole('button', { name: /باز و بسته کردن منو/i }))
     expect(onToggle).toHaveBeenCalledTimes(1)
   })
 })

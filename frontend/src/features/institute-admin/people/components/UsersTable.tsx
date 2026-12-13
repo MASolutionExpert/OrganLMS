@@ -17,7 +17,7 @@ export default function UsersTable<T extends { id: string }>({
   rows,
   columns,
   loading = false,
-  loadingMessage = 'Loading…',
+  loadingMessage = 'در حال بارگذاری…',
   emptyMessage,
   renderActions,
   sort,

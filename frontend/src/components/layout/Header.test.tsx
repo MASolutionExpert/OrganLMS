@@ -44,7 +44,7 @@ describe('layout Header', () => {
     render(<Header title="Dashboard" />)
 
     fireEvent.click(screen.getByRole('button', { name: /Alice/i }))
-    await waitFor(() => expect(screen.getByText('Switch role')).toBeTruthy())
+    await waitFor(() => expect(screen.getByText('تغییر نقش')).toBeTruthy())
 
     fireEvent.click(screen.getByRole('button', { name: 'Student' }))
     expect(vi.mocked(setStoredUser)).toHaveBeenCalled()
@@ -54,7 +54,7 @@ describe('layout Header', () => {
   it('signs out and navigates to login', async () => {
     render(<Header title="Dashboard" />)
     fireEvent.click(screen.getByRole('button', { name: /Alice/i }))
-    fireEvent.click(await screen.findByRole('button', { name: 'Sign out' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'خروج' }))
     await waitFor(() => {
       expect(vi.mocked(logoutApi)).toHaveBeenCalledWith('refresh-token')
       expect(vi.mocked(clearStoredUser)).toHaveBeenCalled()
@@ -65,9 +65,9 @@ describe('layout Header', () => {
   it('closes dropdown on outside click', async () => {
     render(<Header title="Dashboard" />)
     fireEvent.click(screen.getByRole('button', { name: /Alice/i }))
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Sign out' })).toBeTruthy())
+    await waitFor(() => expect(screen.getByRole('button', { name: 'خروج' })).toBeTruthy())
     fireEvent.mouseDown(document.body)
-    await waitFor(() => expect(screen.queryByRole('button', { name: 'Sign out' })).toBeNull())
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'خروج' })).toBeNull())
   })
 })
 

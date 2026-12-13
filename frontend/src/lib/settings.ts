@@ -57,13 +57,13 @@ export function validatePasswordAgainstPolicy(password: string): string[] {
     errors.push(`At least ${policy.minLength} characters`)
   }
   if (policy.requireUppercase && !/[A-Z]/.test(password)) {
-    errors.push('One uppercase letter')
+    errors.push('یک حرف بزرگ')
   }
   if (policy.requireNumber && !/\d/.test(password)) {
-    errors.push('One number')
+    errors.push('یک عدد')
   }
   if (policy.requireSpecialChar && !/[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(password)) {
-    errors.push('One special character')
+    errors.push('یک نویسه ویژه')
   }
   return errors
 }

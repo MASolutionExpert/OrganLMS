@@ -7,9 +7,9 @@ import Dropdown from '@/components/ui/Dropdown'
 export type ResourceContentType = 'link' | 'pdf' | 'video'
 
 const RESOURCE_TYPE_OPTIONS: ReadonlyArray<{ value: ResourceContentType; label: string }> = [
-  { value: 'link', label: 'Link' },
+  { value: 'link', label: 'لینک' },
   { value: 'pdf', label: 'PDF' },
-  { value: 'video', label: 'Video' },
+  { value: 'video', label: 'ویدیو' },
 ]
 
 const URL_INPUT_CLASS =
@@ -28,7 +28,7 @@ type ResourceContentFieldProps = Readonly<{
 }>
 
 /**
- * Reusable "resource content" field: a type dropdown plus a URL input. Shared by
+ * Reusable "محتوای منبع" field: a type dropdown plus a URL input. Shared by
  * the add and edit resource flows.
  */
 export default function ResourceContentField({
@@ -45,7 +45,7 @@ export default function ResourceContentField({
   return (
     <div className={`grid grid-cols-1 sm:grid-cols-3 gap-3 ${className}`}>
       <div className="sm:col-span-1">
-        <p className="block text-sm font-medium text-slate-700 mb-1">Type</p>
+        <p className="block text-sm font-medium text-slate-700 mb-1">نوع</p>
         <Dropdown<ResourceContentType>
           label=""
           value={type}
@@ -55,7 +55,7 @@ export default function ResourceContentField({
       </div>
       <div className="sm:col-span-2">
         <label htmlFor={urlFieldId} className="block text-sm font-medium text-slate-700 mb-1">
-          URL
+          نشانی اینترنتی
         </label>
         <input
           id={urlFieldId}

@@ -32,9 +32,9 @@ import { EMPTY_TRAINER_FORM, isOrgAdmin, type TrainerDetails, type TrainerForm, 
 const PAGE_SIZE = 10
 
 const ROLE_OPTIONS = [
-  { value: 'all', label: 'All Colleagues' },
-  { value: 'teacher', label: 'Trainers' },
-  { value: 'org_admin', label: 'Organization Admin' },
+  { value: 'all', label: 'همه همکاران' },
+  { value: 'teacher', label: 'مربیان' },
+  { value: 'org_admin', label: 'مدیر سازمان' },
 ] as const
 
 export default function TrainersTab() {
@@ -101,7 +101,7 @@ export default function TrainersTab() {
         })),
       )
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to load trainers.', 'error')
+      showToast(err instanceof Error ? err.message : 'بارگذاری مربیان ناموفق بود.', 'error')
     } finally {
       setStaffLoading(false)
     }
@@ -127,7 +127,7 @@ export default function TrainersTab() {
           })),
         )
       })
-      .catch(() => showToast('Failed to load batches.', 'error'))
+      .catch(() => showToast('بارگذاری گروه‌ها ناموفق بود.', 'error'))
       .finally(() => setMetaLoading(false))
   }, [showFormModal, showBulkModal, orgId])
 
@@ -148,7 +148,7 @@ export default function TrainersTab() {
 
   const openEdit = (t: TrainerRow) => {
     if (isOrgAdmin(t.role)) {
-      showToast('Organization Admin can only view details.', 'info')
+      showToast('مدیر سازمان فقط می‌تواند جزئیات را ببیند.', 'info')
       return
     }
     if (!orgId) return
@@ -167,7 +167,7 @@ export default function TrainersTab() {
           courses: (s.assigned_courses ?? []).map(String),
         })
       })
-      .catch((err) => showToast(err instanceof Error ? err.message : 'Failed to load trainer.', 'error'))
+      .catch((err) => showToast(err instanceof Error ? err.message : 'بارگذاری مربی ناموفق بود.', 'error'))
       .finally(() => setFormLoading(false))
   }
 
@@ -179,7 +179,7 @@ export default function TrainersTab() {
   const handleFormSubmit = async (e: SyntheticEvent) => {
     e.preventDefault()
     if (!orgId) {
-      showToast('No organization found for this user.', 'error')
+      showToast('سازمانی برای این کاربر یافت نشد.', 'error')
       return
     }
     const batchNums = form.batches.map(Number).filter((n) => !Number.isNaN(n))
@@ -195,7 +195,7 @@ export default function TrainersTab() {
           batches: batchNums,
           assigned_courses: assignedCourseNums.length > 0 ? assignedCourseNums : null,
         })
-        showToast('Trainer updated.', 'success')
+        showToast('مربی به‌روزرسانی شد.', 'success')
       } else {
         await createStaffApi(orgId, {
           user_email: form.email.trim().toLowerCase(),
@@ -207,11 +207,11 @@ export default function TrainersTab() {
           assigned_courses: assignedCourseNums.length > 0 ? assignedCourseNums : undefined,
           is_active: true,
         })
-        showToast('Trainer created.', 'success')
+        showToast('مربی ایجاد شد.', 'success')
       }
       await fetchStaff()
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to save trainer.', 'error')
+      showToast(err instanceof Error ? err.message : 'ذخیره مربی ناموفق بود.', 'error')
       return
     }
     setForm(EMPTY_TRAINER_FORM)
@@ -239,10 +239,10 @@ export default function TrainersTab() {
         assignedCourses: (s.assigned_courses_detail ?? []).map((c) => c.title),
         isActive: !!s.is_active,
         userStatus: s.user_detail?.status ?? '',
-        joinedAt: s.joined_at ? new Date(s.joined_at).toLocaleString() : '—',
+        joinedAt: s.joined_at ? new Date(s.joined_at).toLocaleString('fa-IR-u-nu-latn') : '—',
       })
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to load trainer details.', 'error')
+      showToast(err instanceof Error ? err.message : 'بارگذاری جزئیات مربی ناموفق بود.', 'error')
       setDetailsOpen(false)
     } finally {
       setDetailsLoading(false)
@@ -254,10 +254,10 @@ export default function TrainersTab() {
     setReinviting(true)
     try {
       await reinviteUserApi(details.userUuid || details.email)
-      showToast('Invitation resent successfully.', 'success')
+      showToast('دعوت دوباره ارسال شد.', 'success')
       setDetails((d) => (d ? { ...d, userStatus: 'reinvited' } : d))
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to resend invitation.', 'error')
+      showToast(err instanceof Error ? err.message : 'ارسال دوباره دعوت ناموفق بود.', 'error')
     } finally {
       setReinviting(false)
     }
@@ -270,10 +270,10 @@ export default function TrainersTab() {
       const newIsActive = !details.isActive
       await updateStaffApi(orgId, details.id, { is_active: newIsActive })
       setDetails((d) => (d ? { ...d, isActive: newIsActive } : d))
-      showToast(newIsActive ? 'Trainer activated.' : 'Trainer deactivated.', 'success')
+      showToast(newIsActive ? 'مربی فعال شد.' : 'مربی غیرفعال شد.', 'success')
       await fetchStaff()
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to update status.', 'error')
+      showToast(err instanceof Error ? err.message : 'به‌روزرسانی وضعیت ناموفق بود.', 'error')
     } finally {
       setTogglingActive(false)
     }
@@ -281,7 +281,7 @@ export default function TrainersTab() {
 
   const handleDelete = (t: TrainerRow) => {
     if (isOrgAdmin(t.role)) {
-      showToast('Organization Admin cannot be deleted from this page.', 'warning')
+      showToast('مدیر سازمان از این صفحه حذف نمی‌شود.', 'warning')
       return
     }
     setDeleteTarget(t)
@@ -292,11 +292,11 @@ export default function TrainersTab() {
     setIsDeleting(true)
     try {
       await deleteStaffApi(orgId, deleteTarget.id)
-      showToast('Trainer deleted.', 'success')
+      showToast('مربی حذف شد.', 'success')
       setDeleteTarget(null)
       await fetchStaff()
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to delete trainer.', 'error')
+      showToast(err instanceof Error ? err.message : 'حذف مربی ناموفق بود.', 'error')
     } finally {
       setIsDeleting(false)
     }
@@ -327,10 +327,10 @@ export default function TrainersTab() {
       <ListToolbar
         search={search}
         onSearchChange={handleSearchChange}
-        searchPlaceholder="Search trainers…"
+        searchPlaceholder="جستجوی مربیان…"
         onBulkUpload={canManageStaff ? () => setShowBulkModal(true) : undefined}
         onCreate={canManageStaff ? openCreate : undefined}
-        createLabel="Create Trainer"
+        createLabel="ایجاد مربی"
         filters={
           <div className="w-full sm:w-48">
             <Dropdown
@@ -338,7 +338,7 @@ export default function TrainersTab() {
               value={roleFilter}
               options={ROLE_OPTIONS.map((o) => ({ value: o.value, label: o.label }))}
               onChange={(v) => { setRoleFilter(v as typeof roleFilter); setPage(1) }}
-              placeholder="Select role…"
+              placeholder="انتخاب نقش…"
               compact
             />
           </div>
@@ -349,8 +349,8 @@ export default function TrainersTab() {
         rows={pagedStaff}
         columns={columns}
         loading={staffLoading}
-        loadingMessage="Loading trainers…"
-        emptyMessage={debouncedSearch ? 'No trainers match your search.' : 'No trainers found.'}
+        loadingMessage="در حال بارگذاری مربیان…"
+        emptyMessage={debouncedSearch ? 'مربی‌ای با جستجوی شما مطابقت ندارد.' : 'مربی‌ای یافت نشد.'}
         sort={{ sortKey: sortKey as string | null, sortDir, onSort: (k) => handleSort(k as keyof TrainerRow) }}
         renderActions={(t) => (
           <UserRowActions
@@ -399,9 +399,9 @@ export default function TrainersTab() {
 
       <ConfirmationModal
         isOpen={Boolean(deleteTarget)}
-        title="Delete Trainer"
-        message={`Are you sure you want to delete "${deleteTarget?.firstName ?? ''} ${deleteTarget?.lastName ?? ''}"? This action cannot be undone.`}
-        confirmText="Delete"
+        title="حذف مربی"
+        message={`آیا از حذف "${deleteTarget?.firstName ?? ''} ${deleteTarget?.lastName ?? ''}" مطمئن هستید؟ این عمل قابل بازگشت نیست.`}
+        confirmText="حذف"
         type="danger"
         onConfirm={confirmDelete}
         onClose={() => setDeleteTarget(null)}

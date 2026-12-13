@@ -28,9 +28,9 @@ export default function SearchableMultiSelect({
   options,
   selectedIds,
   onChange,
-  placeholder = 'Select…',
-  searchPlaceholder = 'Search…',
-  emptyText = 'No options found.',
+  placeholder = 'انتخاب کنید…',
+  searchPlaceholder = 'جستجو…',
+  emptyText = 'گزینه‌ای یافت نشد.',
 }: SearchableMultiSelectProps) {
   const [open, setOpen] = useState(false)
   const [search, setSearch] = useState('')
@@ -77,7 +77,7 @@ export default function SearchableMultiSelect({
               <button
                 type="button"
                 onClick={() => removeOption(id)}
-                className="ml-0.5 hover:text-red-500 transition-colors"
+                className="ms-0.5 hover:text-red-500 transition-colors"
                 aria-label={`Remove ${labelFor(id)}`}
               >
                 <X className="h-3 w-3" />
@@ -97,7 +97,7 @@ export default function SearchableMultiSelect({
         <span className={selectedIds.length === 0 ? 'text-slate-400' : ''}>
           {selectedIds.length === 0
             ? placeholder
-            : `${selectedIds.length} selected`}
+            : `${selectedIds.length} انتخاب‌شده`}
         </span>
         <ChevronDown className={`h-4 w-4 text-slate-400 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
@@ -106,7 +106,15 @@ export default function SearchableMultiSelect({
       {open && rect && createPortal(
         <div
           ref={listRef}
-          style={{ position: 'fixed', top: rect.bottom + 4, left: rect.left, width: rect.width, zIndex: 9999 }}
+          style={{
+            position: 'fixed',
+            top: rect.bottom + 4,
+            ...(document.documentElement.dir === 'rtl'
+              ? { right: window.innerWidth - rect.right }
+              : { left: rect.left }),
+            width: rect.width,
+            zIndex: 9999,
+          }}
           className="bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden"
         >
           <div className="p-2 border-b border-slate-100">
@@ -130,7 +138,7 @@ export default function SearchableMultiSelect({
                     key={opt.id}
                     type="button"
                     onClick={() => toggleOption(opt.id)}
-                    className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm text-left transition-colors ${
+                    className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm text-start transition-colors ${
                       selected ? 'bg-brand-teal/8 text-brand-teal font-medium' : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
@@ -152,7 +160,7 @@ export default function SearchableMultiSelect({
                 onClick={() => onChange([])}
                 className="w-full py-1.5 text-xs text-slate-500 hover:text-red-500 transition-colors"
               >
-                Clear all
+                پاک کردن همه
               </button>
             </div>
           )}

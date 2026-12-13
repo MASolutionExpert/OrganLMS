@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 OrganLMS
 // SPDX-License-Identifier: Apache-2.0
 
-import { BookOpen, BookMarked, ChevronRight } from "lucide-react";
+import { BookOpen, BookMarked, ChevronLeft } from "lucide-react";
 import type { ApiEnrolledCourse } from "@/lib/api/organizations";
 
 function CourseCard({
@@ -17,7 +17,7 @@ function CourseCard({
     <button
       onClick={onOpen}
       data-testid="course-card-btn"
-      className="group relative bg-white rounded-3xl p-6 shadow-[0_4px_12px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] hover:-translate-y-2 transition-all duration-500 cursor-pointer overflow-hidden flex flex-col focus:outline-none focus:ring-2 focus:ring-brand-teal focus:ring-offset-4 text-left"
+      className="group relative bg-white rounded-3xl p-6 shadow-[0_4px_12px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] hover:-translate-y-2 transition-all duration-500 cursor-pointer overflow-hidden flex flex-col focus:outline-none focus:ring-2 focus:ring-brand-teal focus:ring-offset-4 text-start"
     >
       <div className="w-full aspect-[16/10] bg-slate-50 rounded-2xl mb-6 overflow-hidden relative shadow-inner">
         {course.thumbnail ? (
@@ -31,7 +31,7 @@ function CourseCard({
             <BookOpen className="h-12 w-12" />
           </div>
         )}
-        <div className="absolute top-4 right-4">
+        <div className="absolute top-4 end-4">
           <span className="px-3 py-1.5 rounded-full bg-white/90 backdrop-blur shadow-xl text-xs font-semibold text-brand-teal tracking-tight uppercase">
             {pctDone}% DONE
           </span>
@@ -49,10 +49,10 @@ function CourseCard({
             AS
           </div>
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-widest">
-            Active enrollment
+            ثبت‌نام فعال
           </span>
         </div>
-        <ChevronRight className="h-5 w-5 text-brand-teal group-hover:translate-x-1 transition-transform" />
+        <ChevronLeft className="h-5 w-5 text-brand-teal group-hover:-translate-x-1 transition-transform" />
       </div>
     </button>
   );
@@ -65,10 +65,10 @@ function EmptyState() {
         <BookMarked className="h-6 w-6" />
       </div>
       <h3 className="text-sm font-semibold text-slate-800 uppercase tracking-tight mb-2">
-        No Courses Found
+        دوره‌ای یافت نشد
       </h3>
       <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-relaxed max-w-[200px] mx-auto">
-        Enrolled courses appear here.
+        دوره‌های ثبت‌نام‌شده اینجا نمایش داده می‌شوند.
       </p>
     </div>
   );

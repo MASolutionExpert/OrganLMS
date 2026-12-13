@@ -62,21 +62,21 @@ describe('LearnerProgress', () => {
     const { default: LearnerProgress } = await import('../progress/LearnerProgress')
     render(<LearnerProgress />)
 
-    await waitFor(() => expect(screen.getByText(/Student Progress Tracking/i)).toBeTruthy())
+    await waitFor(() => expect(screen.getByText(/پیگیری پیشرفت فراگیران/)).toBeTruthy())
     expect(screen.getByText('Alice')).toBeTruthy()
     expect(screen.getByText('Bob')).toBeTruthy()
 
-    fireEvent.change(screen.getByPlaceholderText(/Search by student name/i), { target: { value: 'ali' } })
+    fireEvent.change(screen.getByPlaceholderText(/جستجو با نام یا شناسه فراگیر/), { target: { value: 'ali' } })
     expect(screen.getByText('Alice')).toBeTruthy()
     expect(screen.queryByText('Bob')).toBeNull()
 
-    fireEvent.change(screen.getByPlaceholderText(/Search by student name/i), { target: { value: 'l2' } })
+    fireEvent.change(screen.getByPlaceholderText(/جستجو با نام یا شناسه فراگیر/), { target: { value: 'l2' } })
     expect(screen.getByText('Bob')).toBeTruthy()
     expect(screen.queryByText('Alice')).toBeNull()
 
-    fireEvent.change(screen.getByPlaceholderText(/Search by student name/i), { target: { value: '' } })
+    fireEvent.change(screen.getByPlaceholderText(/جستجو با نام یا شناسه فراگیر/), { target: { value: '' } })
     // The course filter is a custom Dropdown: open it, then pick "Course 1".
-    fireEvent.click(screen.getByText('All courses'))
+    fireEvent.click(screen.getByText('همه دوره‌ها'))
     fireEvent.click(screen.getByRole('button', { name: 'Course 1' }))
     expect(screen.getByText('Alice')).toBeTruthy()
     expect(screen.queryByText('Bob')).toBeNull()
@@ -95,14 +95,14 @@ describe('LearnerProgress', () => {
 
     await waitFor(() => expect(screen.getByText('Alice')).toBeTruthy())
 
-    fireEvent.click(screen.getByRole('button', { name: /Export CSV/i }))
+    fireEvent.click(screen.getByRole('button', { name: /خروجی CSV/i }))
 
     await waitFor(() => expect(mockExportAllLearnerProgressApi).toHaveBeenCalled())
     expect(mockExportAllLearnerProgressApi).toHaveBeenCalledWith('1', expect.objectContaining({ teacherId: '1' }))
     await waitFor(() => expect(mockSaveBlob).toHaveBeenCalled())
     expect(mockSaveBlob.mock.calls[0][0]).toBe(blob)
     expect(mockSaveBlob.mock.calls[0][1]).toMatch(/\.xlsx$/)
-    expect(showToast).toHaveBeenCalledWith('Export started.', 'success')
+    expect(showToast).toHaveBeenCalledWith('خروجی آغاز شد.', 'success')
   })
 
   it('shows an error toast when the export fails', async () => {
@@ -116,7 +116,7 @@ describe('LearnerProgress', () => {
     render(<LearnerProgress />)
 
     await waitFor(() => expect(screen.getByText('Alice')).toBeTruthy())
-    fireEvent.click(screen.getByRole('button', { name: /Export CSV/i }))
+    fireEvent.click(screen.getByRole('button', { name: /خروجی CSV/i }))
 
     await waitFor(() => expect(showToast).toHaveBeenCalledWith('export fail', 'error'))
     expect(mockSaveBlob).not.toHaveBeenCalled()
@@ -129,8 +129,8 @@ describe('LearnerProgress', () => {
     const { default: LearnerProgress } = await import('../progress/LearnerProgress')
     render(<LearnerProgress />)
 
-    await waitFor(() => expect(screen.getByText(/No student progress data/i)).toBeTruthy())
-    expect(screen.getByRole('button', { name: /Export CSV/i })).toBeDisabled()
+    await waitFor(() => expect(screen.getByText(/داده پیشرفت فراگیری وجود ندارد/)).toBeTruthy())
+    expect(screen.getByRole('button', { name: /خروجی CSV/i })).toBeDisabled()
   })
 
   it('shows No activity when last_activity is null', async () => {
@@ -142,7 +142,7 @@ describe('LearnerProgress', () => {
     const { default: LearnerProgress } = await import('../progress/LearnerProgress')
     render(<LearnerProgress />)
 
-    await waitFor(() => expect(screen.getByText(/No activity/i)).toBeTruthy())
+    await waitFor(() => expect(screen.getByText(/بدون فعالیت/i)).toBeTruthy())
   })
 
   it('Evaluate opens the drawer and fetches that student/course submissions', async () => {
@@ -163,7 +163,7 @@ describe('LearnerProgress', () => {
     render(<LearnerProgress />)
 
     await waitFor(() => expect(screen.getByText('Alice')).toBeTruthy())
-    fireEvent.click(screen.getByRole('button', { name: /Evaluate/i }))
+    fireEvent.click(screen.getByRole('button', { name: /ارزیابی/ }))
 
     await waitFor(() => expect(mockGetPendingEvaluationsApi).toHaveBeenCalledWith('1', {
       type: 'assessment',
@@ -198,23 +198,23 @@ describe('LearnerProgress', () => {
     render(<LearnerProgress />)
 
     await waitFor(() => expect(screen.getByText('Alice')).toBeTruthy())
-    fireEvent.click(screen.getByRole('button', { name: /Evaluate/i }))
+    fireEvent.click(screen.getByRole('button', { name: /ارزیابی/ }))
     await waitFor(() => expect(screen.getByText('Build a REST API')).toBeTruthy())
 
     // Expand the submission to reveal the review form.
     fireEvent.click(screen.getByText('Build a REST API'))
-    await waitFor(() => expect(screen.getByPlaceholderText(/e\.g\. 85/i)).toBeTruthy())
+    await waitFor(() => expect(screen.getByPlaceholderText(/مثلاً 85/i)).toBeTruthy())
 
-    fireEvent.change(screen.getByPlaceholderText(/e\.g\. 85/i), { target: { value: '85' } })
-    fireEvent.change(screen.getByPlaceholderText(/Write feedback/i), { target: { value: 'Great work!' } })
-    fireEvent.click(screen.getByRole('button', { name: /Approve/i }))
+    fireEvent.change(screen.getByPlaceholderText(/مثلاً 85/i), { target: { value: '85' } })
+    fireEvent.change(screen.getByPlaceholderText(/بازخورد برای فراگیر/i), { target: { value: 'Great work!' } })
+    fireEvent.click(screen.getByRole('button', { name: /^تأیید$/ }))
 
     await waitFor(() => expect(mockReviewTaskSubmissionApi).toHaveBeenCalledWith('1', 55, {
       decision: 'Approved',
       awarded_score: 85,
       feedback: 'Great work!',
     }))
-    expect(showToast).toHaveBeenCalledWith('Submission approved successfully.', 'success')
+    expect(showToast).toHaveBeenCalledWith('ارسال تأیید شد.', 'success')
     // The list is refreshed so the graded submission drops out of "pending".
     // (pending + completed are fetched on open, then both again after grading).
     await waitFor(() => expect(mockGetPendingEvaluationsApi).toHaveBeenCalledTimes(4))

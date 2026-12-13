@@ -47,19 +47,19 @@ export default function CourseStructureCard({
   const hasLevels = visibleApiModules.length > 0
 
   return (
-    <PageCard title="Course Structure">
+    <PageCard title="ساختار دوره">
       <div className="flex text-sm font-semibold text-slate-800 items-center gap-1">
         <Layers className="h-4 w-4 text-brand-teal" />
-        Add levels for this course
+        افزودن سطح برای این دوره
       </div>
       <p className="text-xs text-slate-500 mt-1">
-        Add one or more levels. Click “Add level” to add another input field, then click “Create level” when ready.
+        یک یا چند سطح اضافه کنید. روی «افزودن سطح» کلیک کنید تا فیلد دیگری اضافه شود، سپس وقتی آماده شد روی «ایجاد سطح» کلیک کنید.
       </p>
 
       {/* Existing levels (edit/delete here) */}
       {hasLevels ? (
         <div className="mt-5 pt-4 border-t border-slate-100">
-          <p className="text-xs font-semibold text-slate-600 mb-2">Created levels</p>
+          <p className="text-xs font-semibold text-slate-600 mb-2">سطوح ساخته‌شده</p>
           <div className="space-y-2">
             {visibleApiModules
               .slice()
@@ -76,7 +76,7 @@ export default function CourseStructureCard({
                       onSelectLevel(lvl)
                     }
                   }}
-                  title="Jump to this level in Levels & Programs"
+                  title="پرش به این سطح در سطح‌ها و برنامه‌ها"
                   className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 cursor-pointer transition-colors hover:border-brand-teal/60 hover:bg-brand-teal/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal/40"
                 >
                   <div className="min-w-0">
@@ -94,7 +94,7 @@ export default function CourseStructureCard({
                         onEditLevel(lvl)
                       }}
                     >
-                      Edit
+                      ویرایش
                     </Button>
                     <Button
                       variant="danger"
@@ -104,7 +104,7 @@ export default function CourseStructureCard({
                         onDeleteLevel(lvl)
                       }}
                     >
-                      Delete
+                      حذف
                     </Button>
                   </div>
                 </div>
@@ -114,7 +114,7 @@ export default function CourseStructureCard({
           {showAddLevelButton ? (
             <div className="mt-4 flex justify-end">
               <Button variant="secondary" onClick={onShowAddLevelForm}>
-                Add level
+                افزودن سطح
               </Button>
             </div>
           ) : null}
@@ -134,15 +134,15 @@ export default function CourseStructureCard({
                 <Button
                   variant="secondary"
                   onClick={() => onRemoveLevelDraftAt(idx)}
-                  aria-label="Remove level field"
-                  title="Remove"
+                  aria-label="حذف فیلد سطح"
+                  title="حذف"
                 >
                   ×
                 </Button>
               )
             } else if (showClose) {
               actionEl = (
-                <Button variant="secondary" onClick={onCloseAddLevelForm} aria-label="Close add level" title="Close">
+                <Button variant="secondary" onClick={onCloseAddLevelForm} aria-label="بستن فرم افزودن سطح" title="بستن">
                   ×
                 </Button>
               )
@@ -153,10 +153,10 @@ export default function CourseStructureCard({
               <div key={draft.id} className="grid sm:grid-cols-[1fr_auto] gap-3 items-end">
                 <Input
                   id={inputId}
-                  label={`Level name ${labelSuffix}`.trim()}
+                  label={`نام سطح ${labelSuffix}`.trim()}
                   value={draft.value}
                   onChange={(e) => onUpdateLevelDraftValueAt(idx, e.target.value)}
-                  placeholder="e.g. Beginner"
+                  placeholder="مثلاً مبتدی"
                 />
                 {actionEl}
               </div>
@@ -165,14 +165,14 @@ export default function CourseStructureCard({
 
           <div className="flex justify-end">
             <Button variant="secondary" onClick={onAddLevelField}>
-              Add level
+              افزودن سطح
             </Button>
           </div>
 
           <div className="flex justify-end pt-2 gap-3">
             {hasLevels ? (
               <Button variant="secondary" size="lg" onClick={onCloseAddLevelForm}>
-                Cancel
+                انصراف
               </Button>
             ) : null}
             <Button
@@ -182,7 +182,7 @@ export default function CourseStructureCard({
                 onCloseAddLevelForm()
               }}
             >
-              Create level
+              ایجاد سطح
             </Button>
           </div>
         </div>

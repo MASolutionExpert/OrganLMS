@@ -33,44 +33,44 @@ export default function CreateCourseModal({
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
-          aria-label="Close"
+          className="absolute top-4 end-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+          aria-label="بستن"
         >
           <X className="h-5 w-5" />
         </button>
-        <h3 className="text-base font-semibold text-slate-800 mb-4 pr-8">Create Project</h3>
+        <h3 className="text-base font-semibold text-slate-800 mb-4 pe-8">ایجاد پروژه</h3>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="course-name" className="block text-sm font-medium text-slate-700 mb-1">Project name</label>
+            <label htmlFor="course-name" className="block text-sm font-medium text-slate-700 mb-1">نام پروژه</label>
             <input
               id="course-name"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. API Integration Sprint"
+              placeholder="مثلاً اسپرینت یکپارچه‌سازی API"
               className="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-teal focus:border-brand-teal outline-none"
               required
             />
           </div>
           <div>
-            <label htmlFor="course-code" className="block text-sm font-medium text-slate-700 mb-1">Project code</label>
+            <label htmlFor="course-code" className="block text-sm font-medium text-slate-700 mb-1">کد پروژه</label>
             <input
               id="course-code"
               type="text"
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              placeholder="e.g. API-01"
+              placeholder="مثلاً API-01"
               className="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-teal focus:border-brand-teal outline-none"
               required
             />
           </div>
           <div>
-            <label htmlFor="course-summary" className="block text-sm font-medium text-slate-700 mb-1">Summary</label>
+            <label htmlFor="course-summary" className="block text-sm font-medium text-slate-700 mb-1">خلاصه</label>
             <textarea
               id="course-summary"
               value={summary}
               onChange={(e) => setSummary(e.target.value)}
-              placeholder="Brief description..."
+              placeholder="توضیح کوتاه..."
               rows={3}
               className="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-teal focus:border-brand-teal outline-none"
             />
@@ -81,13 +81,13 @@ export default function CreateCourseModal({
               onClick={onClose}
               className="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors"
             >
-              Cancel
+              انصراف
             </button>
             <button
               type="submit"
               className="px-4 py-2 rounded-xl bg-brand-teal text-white font-medium hover:opacity-90 transition-opacity active:scale-[0.99]"
             >
-              Create
+              ایجاد
             </button>
           </div>
         </form>

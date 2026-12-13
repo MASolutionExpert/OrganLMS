@@ -33,7 +33,7 @@ function resolveKind({ contentType, url, text }: LearningContent): LearningConte
 /**
  * Make a URL safe to embed. Browsers block `http://` resources inside an
  * `https://` page (mixed content), so upgrade the scheme when the app is served
- * securely. Top-level "open in new tab" links keep the original URL.
+ * securely. Top-level "باز کردن در تب جدید" links keep the original URL.
  */
 function toEmbeddableUrl(url: string): string {
   if (globalThis.location?.protocol === 'https:' && url.startsWith('http://')) {
@@ -54,8 +54,8 @@ function getDomain(url: string): string {
 const KIND_META: Record<LearningContentKind, { label: string; Icon: typeof FileText }> = {
   text: { label: 'Reading', Icon: BookOpen },
   image: { label: 'Image', Icon: ImageIcon },
-  pdf: { label: 'PDF Document', Icon: FileText },
-  link: { label: 'External Resource', Icon: Link2 },
+  pdf: { label: 'سند PDF', Icon: FileText },
+  link: { label: 'منبع خارجی', Icon: Link2 },
 }
 
 /**
@@ -67,7 +67,7 @@ export default function LearningContentViewer({ content }: { readonly content: L
   const kind = resolveKind(content)
   const { label, Icon } = KIND_META[kind]
   const domain = getDomain(content.url)
-  const subtitle = kind === 'text' ? 'Tap to read the attached material' : domain || content.url
+  const subtitle = kind === 'text' ? 'برای مطالعه پیوست ضربه بزنید' : domain || content.url
 
   return (
     <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
@@ -77,7 +77,7 @@ export default function LearningContentViewer({ content }: { readonly content: L
         </div>
         <div className="min-w-0 flex-1">
           <p className="text-[10px] font-bold uppercase tracking-widest text-brand-teal">{label}</p>
-          <p className="truncate text-sm font-semibold text-slate-800">{content.title || 'Learning Resource'}</p>
+          <p className="truncate text-sm font-semibold text-slate-800">{content.title || 'منبع یادگیری'}</p>
           {subtitle && <p className="truncate text-xs font-medium text-slate-400">{subtitle}</p>}
         </div>
       </div>
@@ -116,9 +116,9 @@ function LearningContentModal({ open, onClose, content, kind }: Readonly<{
 }>) {
   return (
     <Modal open={open} onClose={onClose} maxWidth="max-w-4xl">
-      <div className="flex items-start justify-between gap-3 pr-10">
+      <div className="flex items-start justify-between gap-3 pe-10">
         <div className="min-w-0">
-          <h3 className="truncate text-base font-bold text-slate-800">{content.title || 'Learning Resource'}</h3>
+          <h3 className="truncate text-base font-bold text-slate-800">{content.title || 'منبع یادگیری'}</h3>
           <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">{KIND_META[kind].label}</p>
         </div>
         {content.url && (
@@ -154,7 +154,7 @@ function ContentBody({ content, kind }: Readonly<{ content: LearningContent; kin
 
 function TextContent({ text }: { readonly text: string }) {
   if (!text.trim()) {
-    return <EmptyContent message="No text content was attached to this item." />
+    return <EmptyContent message="هیچ محتوای متنی به این آیتم پیوست نشده است." />
   }
   return (
     <div className="max-h-[70vh] overflow-y-auto rounded-xl bg-slate-50 p-5">
@@ -176,18 +176,18 @@ function EmbeddedContent({ url, title }: {
   readonly title: string
 }) {
   if (!url) {
-    return <EmptyContent message="No resource is attached to this item." />
+    return <EmptyContent message="هیچ منبعی به این آیتم پیوست نشده است." />
   }
   return (
     <div className="space-y-2">
       <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs font-medium text-amber-700">
         If the preview stays blank, some sources block being embedded — use{' '}
-        <span className="font-semibold">Open in new tab</span>.
+        <span className="font-semibold">بازکردن در تب جدید</span>.
       </p>
       <div className="h-[70vh] w-full overflow-hidden rounded-xl border border-slate-200 bg-white">
         <iframe
           src={toEmbeddableUrl(url)}
-          title={title || 'Learning content'}
+          title={title || 'محتوای آموزشی'}
           className="h-full w-full"
           loading="lazy"
           referrerPolicy="no-referrer"

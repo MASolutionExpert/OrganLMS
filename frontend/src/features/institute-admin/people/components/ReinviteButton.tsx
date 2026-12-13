@@ -19,7 +19,7 @@ export default function ReinviteButton({
       className="flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 text-white text-sm font-semibold hover:bg-amber-600 transition-colors disabled:opacity-60"
     >
       {reinviting ? <Loader2 className="h-4 w-4 animate-spin" /> : <MailCheck className="h-4 w-4" />}
-      {reinviting ? 'Sending…' : 'Reinvite'}
+      {reinviting ? 'در حال ارسال…' : 'Reinvite'}
     </button>
   )
 }

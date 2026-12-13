@@ -61,7 +61,7 @@ export default function LearnerProgress() {
       setProgress(progressData.results)
       setCourses(coursesData)
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to fetch student progress.', 'error')
+      showToast(err instanceof Error ? err.message : 'دریافت پیشرفت فراگیران ناموفق بود.', 'error')
     } finally {
       setLoading(false)
     }
@@ -90,7 +90,7 @@ export default function LearnerProgress() {
   const handleExport = async () => {
     if (!orgId) return
     if (!teacherId) {
-      showToast('Unable to export: missing teacher information.', 'error')
+      showToast('خروجی ممکن نیست: اطلاعات مربی موجود نیست.', 'error')
       return
     }
     setExporting(true)
@@ -102,9 +102,9 @@ export default function LearnerProgress() {
         search: filterLearner.trim() || undefined,
       })
       saveBlob(blob, `learner-progress-${new Date().toISOString().slice(0, 10)}.xlsx`)
-      showToast('Export started.', 'success')
+      showToast('خروجی آغاز شد.', 'success')
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to export learner progress.', 'error')
+      showToast(err instanceof Error ? err.message : 'خروجی پیشرفت فراگیران ناموفق بود.', 'error')
     } finally {
       setExporting(false)
     }
@@ -114,7 +114,7 @@ export default function LearnerProgress() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] gap-3 text-slate-500">
         <Loader2 className="h-8 w-8 animate-spin text-brand-teal" />
-        <p className="font-medium">Loading learner progress...</p>
+        <p className="font-medium">در حال بارگذاری پیشرفت فراگیر...</p>
       </div>
     )
   }
@@ -125,9 +125,9 @@ export default function LearnerProgress() {
         <div>
           <h2 className="text-xl font-bold text-slate-800 flex items-center gap-2">
             <Users className="h-6 w-6 text-brand-teal" />
-            Student Progress Tracking
+            پیگیری پیشرفت فراگیران
           </h2>
-          <p className="text-sm text-slate-500 mt-1">Monitor individual student progress by course. Filter by course or student.</p>
+          <p className="text-sm text-slate-500 mt-1">پیشرفت تک‌تک فراگیران را بر پایه دوره پایش کنید. بر اساس دوره یا فراگیر فیلتر کنید.</p>
         </div>
         <div className="flex items-center gap-3 shrink-0">
           <button
@@ -137,25 +137,25 @@ export default function LearnerProgress() {
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-teal text-white font-medium hover:opacity-90 shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {exporting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
-            {exporting ? 'Exporting...' : 'Export CSV'}
+            {exporting ? 'Exporting...' : 'خروجی CSV'}
           </button>
         </div>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3 mb-6">
         <div className="flex-1 relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+          <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
           <input
             type="text"
             value={filterLearner}
             onChange={(e) => setFilterLearner(e.target.value)}
-            placeholder="Search by student name or ID..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none text-sm"
+            placeholder="جستجو با نام یا شناسه فراگیر..."
+            className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none text-sm"
           />
         </div>
         <Dropdown
           value={filterCourse}
-          options={[{ value: '', label: 'All courses' }, ...courses.map((c) => ({ value: String(c.id), label: c.title }))]}
+          options={[{ value: '', label: 'همه دوره‌ها' }, ...courses.map((c) => ({ value: String(c.id), label: c.title }))]}
           onChange={setFilterCourse}
           className="sm:w-48"
         />
@@ -164,19 +164,19 @@ export default function LearnerProgress() {
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
         {filtered.length === 0 ? (
           <div className="p-12 text-center text-slate-500">
-            No student progress data for the selected filters.
+            برای فیلترهای انتخاب‌شده داده پیشرفت فراگیری وجود ندارد.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50/50">
-                  <SortableHeader label="Student" sortKey="learner_name" activeSortKey={sortKey} sortDir={sortDir} onSort={handleSort} className="text-xs font-semibold text-slate-500 uppercase whitespace-nowrap" />
-                  <th className="text-left py-3 px-4 text-xs font-semibold text-slate-500 uppercase whitespace-nowrap">Course</th>
-                  <SortableHeader label="Completion %" sortKey="completion_percentage" activeSortKey={sortKey} sortDir={sortDir} onSort={handleSort} className="text-xs font-semibold text-slate-500 uppercase whitespace-nowrap text-center" />
-                  <th className="text-left py-3 px-4 text-xs font-semibold text-slate-500 uppercase whitespace-nowrap text-center">Modules</th>
-                  <SortableHeader label="Last Activity" sortKey="last_activity" activeSortKey={sortKey} sortDir={sortDir} onSort={handleSort} className="text-xs font-semibold text-slate-500 uppercase whitespace-nowrap" />
-                  <th className="text-left py-3 px-4 text-xs font-semibold text-slate-500 uppercase whitespace-nowrap">Actions</th>
+                  <SortableHeader label="فراگیر" sortKey="learner_name" activeSortKey={sortKey} sortDir={sortDir} onSort={handleSort} className="text-xs font-semibold text-slate-500 uppercase whitespace-nowrap" />
+                  <th className="text-start py-3 px-4 text-xs font-semibold text-slate-500 uppercase whitespace-nowrap">دوره</th>
+                  <SortableHeader label="درصد تکمیل" sortKey="completion_percentage" activeSortKey={sortKey} sortDir={sortDir} onSort={handleSort} className="text-xs font-semibold text-slate-500 uppercase whitespace-nowrap text-center" />
+                  <th className="text-start py-3 px-4 text-xs font-semibold text-slate-500 uppercase whitespace-nowrap text-center">ماژول‌ها</th>
+                  <SortableHeader label="آخرین فعالیت" sortKey="last_activity" activeSortKey={sortKey} sortDir={sortDir} onSort={handleSort} className="text-xs font-semibold text-slate-500 uppercase whitespace-nowrap" />
+                  <th className="text-start py-3 px-4 text-xs font-semibold text-slate-500 uppercase whitespace-nowrap">عملیات</th>
                 </tr>
               </thead>
               <tbody>
@@ -197,7 +197,7 @@ export default function LearnerProgress() {
                     </td>
                     <td className="py-3 px-4 text-slate-600 text-center">{p.modules_progress}</td>
                     <td className="py-3 px-4 text-slate-500 text-sm whitespace-nowrap">
-                      {p.last_activity ? new Date(p.last_activity).toLocaleString() : 'No activity'}
+                      {p.last_activity ? new Date(p.last_activity).toLocaleString('fa-IR-u-nu-latn') : 'بدون فعالیت'}
                     </td>
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-3 whitespace-nowrap">
@@ -207,7 +207,7 @@ export default function LearnerProgress() {
                           className="inline-flex items-center gap-1.5 rounded-lg border border-brand-teal/30 bg-brand-teal/5 px-2.5 py-1.5 text-sm font-medium text-brand-teal hover:bg-brand-teal/10"
                         >
                           <ClipboardCheck className="h-3.5 w-3.5" />
-                          Evaluate
+                          ارزیابی
                         </button>
                       </div>
                     </td>

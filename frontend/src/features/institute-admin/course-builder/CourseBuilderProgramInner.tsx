@@ -65,14 +65,14 @@ export type ProgramInnerProps = Readonly<{
 }>
 
 const ADD_ITEM_OPTIONS = [
-  { key: 'resource', label: '+ Resource / Content' },
-  { key: 'task', label: '+ Task' },
-  { key: 'quiz', label: '+ Quiz' },
+  { key: 'resource', label: '+ منبع / محتوا' },
+  { key: 'task', label: '+ تکلیف' },
+  { key: 'quiz', label: '+ کوییز' },
 ] as const
 
 type AddItemKey = (typeof ADD_ITEM_OPTIONS)[number]['key']
 
-/** "Add Item" dropdown button with click-outside dismissal. */
+/** "افزودن آیتم" dropdown button with click-outside dismissal. */
 function AddItemMenu({ onSelect }: Readonly<{ onSelect: (key: AddItemKey) => void }>) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
@@ -95,7 +95,7 @@ function AddItemMenu({ onSelect }: Readonly<{ onSelect: (key: AddItemKey) => voi
         aria-haspopup="menu"
         className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-brand-teal text-white flex items-center gap-1.5 shadow-sm hover:opacity-95"
       >
-        Add Item
+        افزودن آیتم
         <svg
           className={`w-3 h-3 pt-0.5 transition-transform ${open ? 'rotate-180' : ''}`}
           fill="none"
@@ -107,7 +107,7 @@ function AddItemMenu({ onSelect }: Readonly<{ onSelect: (key: AddItemKey) => voi
       </button>
       {open ? (
         <div
-          className="absolute right-0 top-full mt-1 z-20 min-w-44 rounded-xl bg-white shadow-xl border border-slate-200 py-1"
+          className="absolute end-0 top-full mt-1 z-20 min-w-44 rounded-xl bg-white shadow-xl border border-slate-200 py-1"
           role="menu"
         >
           {ADD_ITEM_OPTIONS.map((opt) => (
@@ -119,7 +119,7 @@ function AddItemMenu({ onSelect }: Readonly<{ onSelect: (key: AddItemKey) => voi
                 setOpen(false)
                 onSelect(opt.key)
               }}
-              className="w-full text-left px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-teal"
+              className="w-full text-start px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-teal"
             >
               {opt.label}
             </button>
@@ -133,7 +133,7 @@ function AddItemMenu({ onSelect }: Readonly<{ onSelect: (key: AddItemKey) => voi
 function EmptyCurriculum({ hint }: Readonly<{ hint?: string }>) {
   return (
     <div className="text-center py-6 px-4 bg-slate-50 rounded-xl border border-dashed border-slate-200">
-      <p className="text-xs text-slate-500 font-medium">No items yet.</p>
+      <p className="text-xs text-slate-500 font-medium">هنوز آیتمی نیست.</p>
       {hint ? <p className="text-[11px] text-slate-400 mt-0.5">{hint}</p> : null}
     </div>
   )
@@ -141,7 +141,7 @@ function EmptyCurriculum({ hint }: Readonly<{ hint?: string }>) {
 
 /** Vertical timeline line behind the curriculum list. */
 function TimelineRail() {
-  return <div className="absolute left-[15px] top-4 bottom-4 w-px bg-slate-200" />
+  return <div className="absolute start-[15px] top-4 bottom-4 w-px bg-slate-200" />
 }
 
 // Stable default: a fresh `[]` on every render would retrigger the effect that
@@ -167,7 +167,7 @@ export function ProgramInner({
   const curriculumModuleId: string | undefined = apiCurriculum?.moduleId
 
   // When the phase is backed by a real course/module, new items POST to the
-  // server immediately (no deferred "Save Curriculum" step). Absent for
+  // server immediately (no deferred "ذخیره سرفصل" step). Absent for
   // purely-local courses, where items stay in the local store.
   const immediateCreate: ItemCreateContext | undefined =
     apiCurriculum && effectiveCourseId != null
@@ -225,10 +225,10 @@ export function ProgramInner({
       } else {
         await reorderChapterNodesApi(orgId, effectiveCourseId, apiCurriculum.moduleId, apiCurriculum.chapterId, nodeIds)
       }
-      showToast('Order saved.', 'success')
+      showToast('ترتیب ذخیره شد.', 'success')
       apiCurriculum.refresh()
     } catch {
-      showToast('Failed to save new order. Please try again.', 'error')
+      showToast('ذخیره ترتیب جدید ناموفق بود. لطفاً دوباره تلاش کنید.', 'error')
       setSortedNodes(original) // rollback
     }
   }
@@ -263,12 +263,12 @@ export function ProgramInner({
   }
 
   const handleRemoveLocalItem = async (item: LocalCurriculumItem) => {
-    if (!(await requestConfirm('Remove this item from the curriculum?'))) return
+    if (!(await requestConfirm('این آیتم از سرفصل حذف شود؟'))) return
     if (item.__itemType === 'Resource') removeProgramResource(item.id)
     else if (item.__itemType === 'Task') removeProgramTask(item.id)
     else removeProgramAssessment(item.id)
     refresh()
-    showToast('Item removed.', 'success')
+    showToast('آیتم حذف شد.', 'success')
   }
 
   const localRows = allItems.map((item) => (
@@ -311,7 +311,7 @@ export function ProgramInner({
       )
     }
 
-    if (allItems.length === 0) return <EmptyCurriculum hint="Add a resource to start the curriculum flow." />
+    if (allItems.length === 0) return <EmptyCurriculum hint="برای شروع سرفصل، یک منبع اضافه کنید." />
 
     return (
       <ul className="space-y-3 relative">
@@ -330,7 +330,7 @@ export function ProgramInner({
         </div>
       )}
       <div className="flex items-center justify-between mb-3">
-        <p className="text-sm font-bold text-slate-800 tracking-tight">Curriculum</p>
+        <p className="text-sm font-bold text-slate-800 tracking-tight">سرفصل</p>
         <AddItemMenu onSelect={handleAddItem} />
       </div>
 

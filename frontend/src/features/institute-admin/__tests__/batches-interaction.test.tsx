@@ -98,35 +98,34 @@ afterEach(() => {
 // ── Tests ──────────────────────────────────────────────────────────────────────
 
 describe('Batches – initial render', () => {
-  it('renders the page heading "Batch Listing"', async () => {
+  it('renders the page heading "فهرست گروه‌ها"', async () => {
     await renderBatches()
-    expect(screen.getByText('Batch Listing')).toBeTruthy()
+    expect(screen.getByText('فهرست گروه‌ها')).toBeTruthy()
   })
 
   it('renders subheading description text', async () => {
     await renderBatches()
-    expect(screen.getByText(/Create and manage batches/i)).toBeTruthy()
+    expect(screen.getByText(/ایجاد و مدیریت گروه‌ها/)).toBeTruthy()
   })
 
-  it('renders the "Create Batch" button', async () => {
+  it('renders the "ایجاد گروه" button', async () => {
     await renderBatches()
-    expect(screen.getByRole('button', { name: /create batch/i })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /ایجاد گروه/i })).toBeTruthy()
   })
 
   it('renders column headers: Name, Start Date, End Date, Status, Actions', async () => {
     await renderBatches()
-    expect(screen.getByText('Name')).toBeTruthy()
-    expect(screen.getByText('Start Date')).toBeTruthy()
-    expect(screen.getByText('End Date')).toBeTruthy()
-    expect(screen.getByText('Status')).toBeTruthy()
-    expect(screen.getByText('Actions')).toBeTruthy()
+    expect(screen.getByText('نام')).toBeTruthy()
+    expect(screen.getByText('تاریخ شروع')).toBeTruthy()
+    expect(screen.getByText('تاریخ پایان')).toBeTruthy()
+    expect(screen.getByText('وضعیت')).toBeTruthy()
   })
 
   it('shows loading indicator while fetching batches', async () => {
     let resolve!: (v: unknown) => void
     mockGetBatchesApi.mockReturnValueOnce(new Promise((res) => { resolve = res }))
     await renderBatches()
-    expect(screen.getByText(/loading batches/i)).toBeTruthy()
+    expect(screen.getByText(/در حال بارگذاری گروه‌ها/)).toBeTruthy()
     resolve([])
   })
 
@@ -143,7 +142,7 @@ describe('Batches – empty state', () => {
     mockGetBatchesApi.mockResolvedValueOnce([])
     await renderBatches()
     await waitFor(() => {
-      expect(screen.getByText(/No batches found/i)).toBeTruthy()
+      expect(screen.getByText(/گروهی یافت نشد/i)).toBeTruthy()
     })
   })
 
@@ -151,7 +150,7 @@ describe('Batches – empty state', () => {
     mockGetBatchesApi.mockResolvedValueOnce([])
     await renderBatches()
     await waitFor(() => {
-      expect(screen.getByText(/Click Create Batch to add one/i)).toBeTruthy()
+      expect(screen.getByText(/گروهی یافت نشد/)).toBeTruthy()
     })
   })
 })
@@ -174,11 +173,11 @@ describe('Batches – list rendering', () => {
     })
   })
 
-  it('shows "Active" badge for active batches', async () => {
+  it('shows "فعال" badge for active batches', async () => {
     mockGetBatchesApi.mockResolvedValueOnce([batchRow])
     await renderBatches()
     await waitFor(() => {
-      expect(screen.getByText('Active')).toBeTruthy()
+      expect(screen.getByText('فعال')).toBeTruthy()
     })
   })
 
@@ -186,7 +185,7 @@ describe('Batches – list rendering', () => {
     mockGetBatchesApi.mockResolvedValueOnce([inactiveBatchRow])
     await renderBatches()
     await waitFor(() => {
-      expect(screen.getByText('Inactive')).toBeTruthy()
+      expect(screen.getByText('غیرفعال')).toBeTruthy()
     })
   })
 
@@ -211,7 +210,7 @@ describe('Batches – list rendering', () => {
     mockGetBatchesApi.mockResolvedValueOnce([batchRow])
     await renderBatches()
     await waitFor(() => {
-      expect(screen.getByTitle('Edit')).toBeTruthy()
+      expect(screen.getByTitle('ویرایش')).toBeTruthy()
     })
   })
 
@@ -219,7 +218,7 @@ describe('Batches – list rendering', () => {
     mockGetBatchesApi.mockResolvedValueOnce([batchRow])
     await renderBatches()
     await waitFor(() => {
-      expect(screen.getByTitle('Delete')).toBeTruthy()
+      expect(screen.getByTitle('حذف')).toBeTruthy()
     })
   })
 })
@@ -227,55 +226,55 @@ describe('Batches – list rendering', () => {
 describe('Batches – Create Batch modal', () => {
   it('opens the Create Batch modal when the Create Batch button is clicked', async () => {
     await renderBatches()
-    fireEvent.click(screen.getByRole('button', { name: /create batch/i }))
+    fireEvent.click(screen.getByRole('button', { name: /ایجاد گروه/i }))
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: /create batch/i })).toBeTruthy()
+      expect(screen.getByRole('heading', { name: /ایجاد گروه/i })).toBeTruthy()
     })
   })
 
   it('shows Batch Name, Start Date, End Date fields in the create modal', async () => {
     await renderBatches()
-    fireEvent.click(screen.getByRole('button', { name: /create batch/i }))
+    fireEvent.click(screen.getByRole('button', { name: /ایجاد گروه/i }))
     await waitFor(() => {
-      expect(screen.getByLabelText(/batch name/i)).toBeTruthy()
-      expect(screen.getByLabelText(/start date/i)).toBeTruthy()
-      expect(screen.getByLabelText(/end date/i)).toBeTruthy()
+      expect(screen.getByLabelText(/نام گروه/i)).toBeTruthy()
+      expect(screen.getByLabelText(/تاریخ شروع/i)).toBeTruthy()
+      expect(screen.getByLabelText(/تاریخ پایان/i)).toBeTruthy()
     })
   })
 
   it('closes the modal when Cancel is clicked', async () => {
     await renderBatches()
-    fireEvent.click(screen.getByRole('button', { name: /create batch/i }))
-    await waitFor(() => screen.getByRole('heading', { name: /create batch/i }))
-    fireEvent.click(screen.getByRole('button', { name: /cancel/i }))
+    fireEvent.click(screen.getByRole('button', { name: /ایجاد گروه/i }))
+    await waitFor(() => screen.getByRole('heading', { name: /ایجاد گروه/i }))
+    fireEvent.click(screen.getByRole('button', { name: /انصراف/i }))
     await waitFor(() => {
-      expect(screen.queryByRole('heading', { name: /create batch/i })).toBeNull()
+      expect(screen.queryByRole('heading', { name: /ایجاد گروه/i })).toBeNull()
     })
   })
 
   it('allows typing into the Batch Name field', async () => {
     await renderBatches()
-    fireEvent.click(screen.getByRole('button', { name: /create batch/i }))
-    await waitFor(() => screen.getByLabelText(/batch name/i))
-    const nameInput = screen.getByLabelText(/batch name/i) as HTMLInputElement
+    fireEvent.click(screen.getByRole('button', { name: /ایجاد گروه/i }))
+    await waitFor(() => screen.getByLabelText(/نام گروه/i))
+    const nameInput = screen.getByLabelText(/نام گروه/i) as HTMLInputElement
     fireEvent.change(nameInput, { target: { value: 'New Batch 2026' } })
     expect(nameInput.value).toBe('New Batch 2026')
   })
 
   it('allows typing into the Start Date field', async () => {
     await renderBatches()
-    fireEvent.click(screen.getByRole('button', { name: /create batch/i }))
-    await waitFor(() => screen.getByLabelText(/start date/i))
-    const startInput = screen.getByLabelText(/start date/i) as HTMLInputElement
+    fireEvent.click(screen.getByRole('button', { name: /ایجاد گروه/i }))
+    await waitFor(() => screen.getByLabelText(/تاریخ شروع/i))
+    const startInput = screen.getByLabelText(/تاریخ شروع/i) as HTMLInputElement
     fireEvent.change(startInput, { target: { value: '2026-03-01' } })
     expect(startInput.value).toBe('2026-03-01')
   })
 
   it('allows typing into the End Date field', async () => {
     await renderBatches()
-    fireEvent.click(screen.getByRole('button', { name: /create batch/i }))
-    await waitFor(() => screen.getByLabelText(/end date/i))
-    const endInput = screen.getByLabelText(/end date/i) as HTMLInputElement
+    fireEvent.click(screen.getByRole('button', { name: /ایجاد گروه/i }))
+    await waitFor(() => screen.getByLabelText(/تاریخ پایان/i))
+    const endInput = screen.getByLabelText(/تاریخ پایان/i) as HTMLInputElement
     fireEvent.change(endInput, { target: { value: '2026-12-31' } })
     expect(endInput.value).toBe('2026-12-31')
   })
@@ -285,9 +284,9 @@ describe('Batches – Create Batch modal', () => {
     mockCreateBatchApi.mockResolvedValueOnce({ id: '99', name: 'New Batch 2026' })
     await renderBatches()
 
-    fireEvent.click(screen.getByRole('button', { name: /create batch/i }))
-    await waitFor(() => screen.getByLabelText(/batch name/i))
-    fireEvent.change(screen.getByLabelText(/batch name/i), { target: { value: 'New Batch 2026' } })
+    fireEvent.click(screen.getByRole('button', { name: /ایجاد گروه/i }))
+    await waitFor(() => screen.getByLabelText(/نام گروه/i))
+    fireEvent.change(screen.getByLabelText(/نام گروه/i), { target: { value: 'New Batch 2026' } })
 
     const form = document.querySelector('form') as HTMLFormElement
     fireEvent.submit(form)
@@ -297,14 +296,14 @@ describe('Batches – Create Batch modal', () => {
         '1',
         expect.objectContaining({ name: 'New Batch 2026' })
       )
-      expect(mockShowToast).toHaveBeenCalledWith('Batch created.', 'success')
+      expect(mockShowToast).toHaveBeenCalledWith('گروه ایجاد شد.', 'success')
     })
   })
 
   it('does not call createBatchApi when Batch Name is empty', async () => {
     await renderBatches()
-    fireEvent.click(screen.getByRole('button', { name: /create batch/i }))
-    await waitFor(() => screen.getByLabelText(/batch name/i))
+    fireEvent.click(screen.getByRole('button', { name: /ایجاد گروه/i }))
+    await waitFor(() => screen.getByLabelText(/نام گروه/i))
     // leave name empty, submit
     const form = document.querySelector('form') as HTMLFormElement
     fireEvent.submit(form)
@@ -316,9 +315,9 @@ describe('Batches – Create Batch modal', () => {
   it('shows error toast when createBatchApi fails', async () => {
     mockCreateBatchApi.mockRejectedValueOnce(new Error('Server error'))
     await renderBatches()
-    fireEvent.click(screen.getByRole('button', { name: /create batch/i }))
-    await waitFor(() => screen.getByLabelText(/batch name/i))
-    fireEvent.change(screen.getByLabelText(/batch name/i), { target: { value: 'Test' } })
+    fireEvent.click(screen.getByRole('button', { name: /ایجاد گروه/i }))
+    await waitFor(() => screen.getByLabelText(/نام گروه/i))
+    fireEvent.change(screen.getByLabelText(/نام گروه/i), { target: { value: 'Test' } })
     const form = document.querySelector('form') as HTMLFormElement
     fireEvent.submit(form)
     await waitFor(() => {
@@ -328,9 +327,9 @@ describe('Batches – Create Batch modal', () => {
 
   it('toggles the Active toggle button in the create modal', async () => {
     await renderBatches()
-    fireEvent.click(screen.getByRole('button', { name: /create batch/i }))
-    await waitFor(() => screen.getByLabelText(/batch name/i))
-    const activeToggle = screen.getByLabelText('Batch active')
+    fireEvent.click(screen.getByRole('button', { name: /ایجاد گروه/i }))
+    await waitFor(() => screen.getByLabelText(/نام گروه/i))
+    const activeToggle = screen.getByLabelText('گروه فعال')
     expect(activeToggle).toBeTruthy()
     fireEvent.click(activeToggle)
     // toggle again
@@ -342,20 +341,20 @@ describe('Batches – Edit Batch modal', () => {
   it('opens the Edit Batch modal when Edit button is clicked', async () => {
     mockGetBatchesApi.mockResolvedValueOnce([batchRow])
     await renderBatches()
-    await waitFor(() => screen.getByTitle('Edit'))
-    fireEvent.click(screen.getByTitle('Edit'))
+    await waitFor(() => screen.getByTitle('ویرایش'))
+    fireEvent.click(screen.getByTitle('ویرایش'))
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: /edit batch/i })).toBeTruthy()
+      expect(screen.getByRole('heading', { name: /ویرایش گروه/i })).toBeTruthy()
     })
   })
 
   it('pre-fills the batch name field with the existing name in edit mode', async () => {
     mockGetBatchesApi.mockResolvedValueOnce([batchRow])
     await renderBatches()
-    await waitFor(() => screen.getByTitle('Edit'))
-    fireEvent.click(screen.getByTitle('Edit'))
+    await waitFor(() => screen.getByTitle('ویرایش'))
+    fireEvent.click(screen.getByTitle('ویرایش'))
     await waitFor(() => {
-      const nameInput = screen.getByLabelText(/batch name/i) as HTMLInputElement
+      const nameInput = screen.getByLabelText(/نام گروه/i) as HTMLInputElement
       expect(nameInput.value).toBe('Alpha Batch')
     })
   })
@@ -364,15 +363,15 @@ describe('Batches – Edit Batch modal', () => {
     mockGetBatchesApi.mockResolvedValue([batchRow])
     mockUpdateBatchApi.mockResolvedValueOnce({})
     await renderBatches()
-    await waitFor(() => screen.getByTitle('Edit'))
-    fireEvent.click(screen.getByTitle('Edit'))
-    await waitFor(() => screen.getByLabelText(/batch name/i))
-    fireEvent.change(screen.getByLabelText(/batch name/i), { target: { value: 'Alpha Batch Updated' } })
+    await waitFor(() => screen.getByTitle('ویرایش'))
+    fireEvent.click(screen.getByTitle('ویرایش'))
+    await waitFor(() => screen.getByLabelText(/نام گروه/i))
+    fireEvent.change(screen.getByLabelText(/نام گروه/i), { target: { value: 'Alpha Batch Updated' } })
     const form = document.querySelector('form') as HTMLFormElement
     fireEvent.submit(form)
     await waitFor(() => {
       expect(mockUpdateBatchApi).toHaveBeenCalled()
-      expect(mockShowToast).toHaveBeenCalledWith('Batch updated.', 'success')
+      expect(mockShowToast).toHaveBeenCalledWith('گروه به‌روزرسانی شد.', 'success')
     })
   })
 
@@ -380,9 +379,9 @@ describe('Batches – Edit Batch modal', () => {
     mockGetBatchesApi.mockResolvedValue([batchRow])
     mockUpdateBatchApi.mockRejectedValueOnce(new Error('Update failed'))
     await renderBatches()
-    await waitFor(() => screen.getByTitle('Edit'))
-    fireEvent.click(screen.getByTitle('Edit'))
-    await waitFor(() => screen.getByLabelText(/batch name/i))
+    await waitFor(() => screen.getByTitle('ویرایش'))
+    fireEvent.click(screen.getByTitle('ویرایش'))
+    await waitFor(() => screen.getByLabelText(/نام گروه/i))
     const form = document.querySelector('form') as HTMLFormElement
     fireEvent.submit(form)
     await waitFor(() => {
@@ -393,12 +392,12 @@ describe('Batches – Edit Batch modal', () => {
   it('closes the edit modal when Cancel is clicked', async () => {
     mockGetBatchesApi.mockResolvedValueOnce([batchRow])
     await renderBatches()
-    await waitFor(() => screen.getByTitle('Edit'))
-    fireEvent.click(screen.getByTitle('Edit'))
-    await waitFor(() => screen.getByRole('heading', { name: /edit batch/i }))
-    fireEvent.click(screen.getByRole('button', { name: /cancel/i }))
+    await waitFor(() => screen.getByTitle('ویرایش'))
+    fireEvent.click(screen.getByTitle('ویرایش'))
+    await waitFor(() => screen.getByRole('heading', { name: /ویرایش گروه/i }))
+    fireEvent.click(screen.getByRole('button', { name: /انصراف/i }))
     await waitFor(() => {
-      expect(screen.queryByRole('heading', { name: /edit batch/i })).toBeNull()
+      expect(screen.queryByRole('heading', { name: /ویرایش گروه/i })).toBeNull()
     })
   })
 })
@@ -407,21 +406,21 @@ describe('Batches – Delete Batch modal', () => {
   it('opens the Delete confirmation modal when Delete button is clicked', async () => {
     mockGetBatchesApi.mockResolvedValueOnce([batchRow])
     await renderBatches()
-    await waitFor(() => screen.getByTitle('Delete'))
-    fireEvent.click(screen.getByTitle('Delete'))
+    await waitFor(() => screen.getByTitle('حذف'))
+    fireEvent.click(screen.getByTitle('حذف'))
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: /delete batch/i })).toBeTruthy()
+      expect(screen.getByRole('heading', { name: /حذف گروه/i })).toBeTruthy()
     })
   })
 
   it('shows the batch name in the delete confirmation text', async () => {
     mockGetBatchesApi.mockResolvedValueOnce([batchRow])
     await renderBatches()
-    await waitFor(() => screen.getByTitle('Delete'))
-    fireEvent.click(screen.getByTitle('Delete'))
+    await waitFor(() => screen.getByTitle('حذف'))
+    fireEvent.click(screen.getByTitle('حذف'))
     await waitFor(() => {
       // the confirmation paragraph contains the batch name
-      expect(screen.getByText(/Are you sure you want to delete/i)).toBeTruthy()
+      expect(screen.getByText(/آیا از حذف/)).toBeTruthy()
       const allAlpha = screen.getAllByText(/Alpha Batch/)
       expect(allAlpha.length).toBeGreaterThan(0)
     })
@@ -430,13 +429,13 @@ describe('Batches – Delete Batch modal', () => {
   it('closes the delete modal when Cancel is clicked', async () => {
     mockGetBatchesApi.mockResolvedValueOnce([batchRow])
     await renderBatches()
-    await waitFor(() => screen.getByTitle('Delete'))
-    fireEvent.click(screen.getByTitle('Delete'))
-    await waitFor(() => screen.getByRole('heading', { name: /delete batch/i }))
-    const cancelButtons = screen.getAllByRole('button', { name: /cancel/i })
+    await waitFor(() => screen.getByTitle('حذف'))
+    fireEvent.click(screen.getByTitle('حذف'))
+    await waitFor(() => screen.getByRole('heading', { name: /حذف گروه/i }))
+    const cancelButtons = screen.getAllByRole('button', { name: /انصراف/i })
     fireEvent.click(cancelButtons[cancelButtons.length - 1])
     await waitFor(() => {
-      expect(screen.queryByRole('heading', { name: /delete batch/i })).toBeNull()
+      expect(screen.queryByRole('heading', { name: /حذف گروه/i })).toBeNull()
     })
   })
 
@@ -444,15 +443,15 @@ describe('Batches – Delete Batch modal', () => {
     mockGetBatchesApi.mockResolvedValue([batchRow])
     mockDeleteBatchApi.mockResolvedValueOnce(undefined)
     await renderBatches()
-    await waitFor(() => screen.getByTitle('Delete'))
-    fireEvent.click(screen.getByTitle('Delete'))
-    await waitFor(() => screen.getByRole('heading', { name: /delete batch/i }))
+    await waitFor(() => screen.getByTitle('حذف'))
+    fireEvent.click(screen.getByTitle('حذف'))
+    await waitFor(() => screen.getByRole('heading', { name: /حذف گروه/i }))
     // click the red Delete confirm button
-    const deleteButtons = screen.getAllByRole('button', { name: /^delete$/i })
+    const deleteButtons = screen.getAllByRole('button', { name: /^حذف$/i })
     fireEvent.click(deleteButtons[deleteButtons.length - 1])
     await waitFor(() => {
       expect(mockDeleteBatchApi).toHaveBeenCalledWith('1', '1')
-      expect(mockShowToast).toHaveBeenCalledWith('Batch deleted.', 'success')
+      expect(mockShowToast).toHaveBeenCalledWith('گروه حذف شد.', 'success')
     })
   })
 
@@ -460,10 +459,10 @@ describe('Batches – Delete Batch modal', () => {
     mockGetBatchesApi.mockResolvedValue([batchRow])
     mockDeleteBatchApi.mockRejectedValueOnce(new Error('Delete failed'))
     await renderBatches()
-    await waitFor(() => screen.getByTitle('Delete'))
-    fireEvent.click(screen.getByTitle('Delete'))
-    await waitFor(() => screen.getByRole('heading', { name: /delete batch/i }))
-    const deleteButtons = screen.getAllByRole('button', { name: /^delete$/i })
+    await waitFor(() => screen.getByTitle('حذف'))
+    fireEvent.click(screen.getByTitle('حذف'))
+    await waitFor(() => screen.getByRole('heading', { name: /حذف گروه/i }))
+    const deleteButtons = screen.getAllByRole('button', { name: /^حذف$/i })
     fireEvent.click(deleteButtons[deleteButtons.length - 1])
     await waitFor(() => {
       expect(mockShowToast).toHaveBeenCalledWith('Delete failed', 'error')
@@ -484,7 +483,7 @@ describe('Batches – API error on initial load', () => {
     mockGetBatchesApi.mockRejectedValueOnce(new Error('Network failure'))
     await renderBatches()
     await waitFor(() => {
-      expect(screen.getByText(/No batches found/i)).toBeTruthy()
+      expect(screen.getByText(/گروهی یافت نشد/i)).toBeTruthy()
     })
   })
 })

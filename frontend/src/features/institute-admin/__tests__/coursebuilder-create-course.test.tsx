@@ -99,7 +99,7 @@ afterEach(() => {
 })
 
 describe('InstituteAdminCourseBuilder - create/update course meta', () => {
-  it('shows error when org is missing on "Save Course"', async () => {
+  it('shows error when org is missing on "ذخیره دوره"', async () => {
     mockUseParams.mockReturnValue({})
     mockGetStoredOrganizations.mockReturnValue([])
     mockGetCourseTracks.mockReturnValue([])
@@ -113,9 +113,9 @@ describe('InstituteAdminCourseBuilder - create/update course meta', () => {
 
     const [courseNameInput] = screen.getAllByRole('textbox')
     fireEvent.change(courseNameInput, { target: { value: 'Course A' } })
-    fireEvent.click(screen.getByRole('button', { name: /Save Course/i }))
+    fireEvent.click(screen.getByRole('button', { name: /ذخیره دوره/i }))
 
-    expect(showToast).toHaveBeenCalledWith('Organization not found.', 'error')
+    expect(showToast).toHaveBeenCalledWith('سازمان یافت نشد.', 'error')
     expect(mockCreateCourseApi).not.toHaveBeenCalled()
   })
 
@@ -134,12 +134,12 @@ describe('InstituteAdminCourseBuilder - create/update course meta', () => {
 
     const [courseNameInput] = screen.getAllByRole('textbox')
     fireEvent.change(courseNameInput, { target: { value: '  Course A  ' } })
-    // Status is a custom Dropdown: open it and pick "Published" from the portal menu
-    fireEvent.click(screen.getByRole('button', { name: /select…/i }))
-    fireEvent.click(screen.getByRole('button', { name: /^published$/i }))
+    // Status is a custom Dropdown: open it and pick "منتشرشده" from the portal menu
+    fireEvent.click(screen.getByRole('button', { name: /انتخاب کنید…/i }))
+    fireEvent.click(screen.getByRole('button', { name: /^منتشرشده$/i }))
     const descTextarea = screen.getAllByRole('textbox')[1]
     fireEvent.change(descTextarea, { target: { value: '  Desc ' } })
-    fireEvent.click(screen.getByRole('button', { name: /Save Course/i }))
+    fireEvent.click(screen.getByRole('button', { name: /ذخیره دوره/i }))
 
     await waitFor(() => expect(mockCreateCourseApi).toHaveBeenCalled())
     await waitFor(() => expect(mockAddCourseTrack).toHaveBeenCalled())
@@ -153,7 +153,7 @@ describe('InstituteAdminCourseBuilder - create/update course meta', () => {
       description: undefined,
       status: 'published',
     })
-    expect(showToast).toHaveBeenCalledWith('Course created.', 'success')
+    expect(showToast).toHaveBeenCalledWith('دوره ایجاد شد.', 'success')
     expect(mockNavigate).toHaveBeenCalledWith('/org-admin/content/99', { replace: true })
   })
 
@@ -172,7 +172,7 @@ describe('InstituteAdminCourseBuilder - create/update course meta', () => {
 
     const [courseNameInput] = screen.getAllByRole('textbox')
     fireEvent.change(courseNameInput, { target: { value: 'New Name' } })
-    fireEvent.click(screen.getByRole('button', { name: /Update Course/i }))
+    fireEvent.click(screen.getByRole('button', { name: /به‌روزرسانی اطلاعات دوره/i }))
 
     await waitFor(() => {
       expect(mockUpdateCourseApi).toHaveBeenCalledWith('1', '123', {
@@ -182,7 +182,7 @@ describe('InstituteAdminCourseBuilder - create/update course meta', () => {
       })
     })
 
-    expect(showToast).toHaveBeenCalledWith('Course updated.', 'success')
+    expect(showToast).toHaveBeenCalledWith('دوره به‌روزرسانی شد.', 'success')
   })
 
   it('shows error toast when updateCourseApi fails', async () => {
@@ -200,7 +200,7 @@ describe('InstituteAdminCourseBuilder - create/update course meta', () => {
 
     const [courseNameInput] = screen.getAllByRole('textbox')
     fireEvent.change(courseNameInput, { target: { value: 'New Name' } })
-    fireEvent.click(screen.getByRole('button', { name: /Update Course/i }))
+    fireEvent.click(screen.getByRole('button', { name: /به‌روزرسانی اطلاعات دوره/i }))
 
     await waitFor(() => {
       expect(showToast).toHaveBeenCalledWith('Network error', 'error')

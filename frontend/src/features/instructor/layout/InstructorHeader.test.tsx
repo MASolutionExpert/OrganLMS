@@ -29,12 +29,12 @@ describe('layout InstructorHeader', () => {
   it('updates search and signs out via dropdown', async () => {
     render(<InstructorHeader />)
 
-    fireEvent.change(screen.getByPlaceholderText(/Search programs/i), { target: { value: 'abc' } })
-    expect(screen.getByPlaceholderText(/Search programs/i)).toHaveValue('abc')
+    fireEvent.change(screen.getByPlaceholderText(/جستجوی برنامه/i), { target: { value: 'abc' } })
+    expect(screen.getByPlaceholderText(/جستجوی برنامه/i)).toHaveValue('abc')
 
     fireEvent.click(screen.getByRole('button', { name: /Inst/i }))
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Sign out' })).toBeTruthy())
-    fireEvent.click(screen.getByRole('button', { name: 'Sign out' }))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'خروج' })).toBeTruthy())
+    fireEvent.click(screen.getByRole('button', { name: 'خروج' }))
     expect(vi.mocked(clearStoredUser)).toHaveBeenCalled()
     expect(mockNavigate).toHaveBeenCalledWith('/login', { replace: true })
   })

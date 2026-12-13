@@ -72,7 +72,7 @@ export default function SubmissionPayloadView({
   const { text, url } = parseSubmissionPayload(stringifyPayload(payload))
 
   if (!text && !resolvedFile) {
-    return <p className="text-xs italic text-slate-400">Nothing was submitted for this task.</p>
+    return <p className="text-xs italic text-slate-400">برای این تکلیف چیزی ارسال نشده است.</p>
   }
 
   return (
@@ -113,7 +113,7 @@ export default function SubmissionPayloadView({
 
       {resolvedFile && isPdfUrl(resolvedFile) && (
         <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-          <iframe src={resolvedFile} title="Submitted PDF" className={`w-full ${previewHeight} h-72`} />
+          <iframe src={resolvedFile} title="PDF ارسال‌شده" className={`w-full ${previewHeight} h-72`} />
           <div className="flex justify-end border-t border-slate-100 px-3 py-2">
             <a
               href={resolvedFile}
@@ -135,7 +135,7 @@ export default function SubmissionPayloadView({
           className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
         >
           <FileText className="h-3.5 w-3.5 text-indigo-400" />
-          Download submitted file
+          دانلود فایل ارسال‌شده
           <ExternalLink className="h-3 w-3 text-slate-400" />
         </a>
       )}

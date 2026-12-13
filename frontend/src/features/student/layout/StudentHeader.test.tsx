@@ -53,15 +53,15 @@ describe('layout StudentHeader', () => {
     const onToggleSidebar = vi.fn()
     render(<StudentHeader onToggleSidebar={onToggleSidebar} />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Toggle menu' }))
+    fireEvent.click(screen.getByRole('button', { name: 'باز و بسته کردن منو' }))
     expect(onToggleSidebar).toHaveBeenCalled()
 
-    fireEvent.change(screen.getByPlaceholderText(/Search All/i), { target: { value: '#course' } })
-    expect((screen.getByPlaceholderText(/Search All/i) as HTMLInputElement).value).toBe('#course')
+    fireEvent.change(screen.getByPlaceholderText(/جستجوی همه/), { target: { value: '#course' } })
+    expect((screen.getByPlaceholderText(/جستجوی همه/) as HTMLInputElement).value).toBe('#course')
 
     fireEvent.click(screen.getByRole('button', { name: /Student/i }))
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Sign out' })).toBeTruthy())
-    fireEvent.click(screen.getByRole('button', { name: 'Sign out' }))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'خروج' })).toBeTruthy())
+    fireEvent.click(screen.getByRole('button', { name: 'خروج' }))
 
     expect(vi.mocked(clearStoredUser)).toHaveBeenCalled()
     expect(mockNavigate).toHaveBeenCalledWith('/login', { replace: true })
@@ -69,7 +69,7 @@ describe('layout StudentHeader', () => {
 
   it('hides the menu toggle when no handler is given', () => {
     render(<StudentHeader />)
-    expect(screen.queryByRole('button', { name: 'Toggle menu' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'باز و بسته کردن منو' })).toBeNull()
   })
 
   it('renders nothing when no user is stored', () => {
@@ -84,14 +84,14 @@ describe('layout StudentHeader', () => {
     fireEvent.click(screen.getByRole('button', { name: /Student/i }))
     fireEvent.click(screen.getByRole('button', { name: 'Switch to Trainer View' }))
     expect(mockSwitchToStaff).toHaveBeenCalled()
-    expect(screen.queryByRole('button', { name: 'Sign out' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'خروج' })).toBeNull()
   })
 
   it('closes the dropdown on outside click', () => {
     render(<StudentHeader />)
     fireEvent.click(screen.getByRole('button', { name: /Student/i }))
-    expect(screen.getByRole('button', { name: 'Sign out' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'خروج' })).toBeTruthy()
     fireEvent.mouseDown(document.body)
-    expect(screen.queryByRole('button', { name: 'Sign out' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'خروج' })).toBeNull()
   })
 })

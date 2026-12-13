@@ -81,7 +81,7 @@ describe('CourseBuilderProgramInner API node interactions', () => {
     expect(row).toBeTruthy()
     if (!row) return
 
-    await user.click(within(row).getByRole('button', { name: /^edit$/i }))
+    await user.click(within(row).getByRole('button', { name: /^ویرایش$/i }))
 
     await waitFor(() => {
       expect(orgApi.getModuleNodeApi).toHaveBeenCalled()
@@ -97,7 +97,7 @@ describe('CourseBuilderProgramInner API node interactions', () => {
     })
 
     // Remove branch: confirm false should not delete
-    await user.click(within(row).getByRole('button', { name: /remove/i }))
+    await user.click(within(row).getByRole('button', { name: /حذف/i }))
     await waitFor(() => {
       expect(requestConfirm).toHaveBeenCalled()
     })
@@ -105,7 +105,7 @@ describe('CourseBuilderProgramInner API node interactions', () => {
 
     // Remove branch: confirm true should delete and refresh
     requestConfirm.mockResolvedValueOnce(true)
-    await user.click(within(row).getByRole('button', { name: /remove/i }))
+    await user.click(within(row).getByRole('button', { name: /حذف/i }))
     await waitFor(() => {
       expect(orgApi.deleteModuleNodeApi).toHaveBeenCalled()
       expect(refreshSpy).toHaveBeenCalled()

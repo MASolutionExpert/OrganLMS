@@ -84,34 +84,34 @@ describe('CourseDetail - Instructor interaction tests (API-based)', () => {
   it('renders course title and curriculum builder heading', async () => {
     renderComponent()
     expect(await screen.findByText('Test Course')).toBeTruthy()
-    expect(screen.getByText('Curriculum Builder')).toBeTruthy()
+    expect(screen.getByText('سازنده سرفصل')).toBeTruthy()
   })
 
   it('renders module title and phase count', async () => {
     renderComponent()
     expect(await screen.findByText('Module 1')).toBeTruthy()
-    expect(screen.getByText(/1 Phases/)).toBeTruthy()
+    expect(screen.getByText(/1 فاز/)).toBeTruthy()
   })
 
   it('shows Add Phase button for each module', async () => {
     renderComponent()
     expect(await screen.findByText('Module 1')).toBeTruthy()
-    expect(screen.getByRole('button', { name: /Add Phase/i })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /افزودن فاز/i })).toBeTruthy()
   })
 
   it('opens Add Phase modal when clicking Add Phase', async () => {
     renderComponent()
     expect(await screen.findByText('Module 1')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: /Add Phase/i }))
+    fireEvent.click(screen.getByRole('button', { name: /افزودن فاز/i }))
     await waitFor(() =>
-      expect(screen.getByRole('heading', { name: /Add New Phase/i })).toBeTruthy(),
+      expect(screen.getByRole('heading', { name: /افزودن فاز جدید/ })).toBeTruthy(),
     )
   })
 
   it('shows back button that navigates to courses list', async () => {
     renderComponent()
     expect(await screen.findByText('Test Course')).toBeTruthy()
-    const backBtn = screen.getByText(/Back to Assigned Courses/i)
+    const backBtn = screen.getByText(/بازگشت به دوره‌های تخصیص‌یافته/i)
     expect(backBtn).toBeTruthy()
     const backButton = backBtn.closest('button')
     expect(backButton).toBeTruthy()
@@ -123,21 +123,21 @@ describe('CourseDetail - Instructor interaction tests (API-based)', () => {
     mockGetCourseModules.mockResolvedValue([])
     renderComponent()
     expect(await screen.findByText('Test Course')).toBeTruthy()
-    expect(screen.getByText(/No modules found/i)).toBeTruthy()
+    expect(screen.getByText(/ماژولی یافت نشد/)).toBeTruthy()
   })
 
   it('shows loading state initially', () => {
     // Make the API call hang to keep loading state
     mockGetCourseById.mockReturnValue(new Promise(() => {}))
     renderComponent()
-    expect(screen.getByText(/Loading course curriculum/i)).toBeTruthy()
+    expect(screen.getByText(/در حال بارگذاری سرفصل/)).toBeTruthy()
   })
 
   it('shows "Course not found" when API returns null-ish course', async () => {
     mockGetCourseById.mockResolvedValue(null)
     renderComponent()
     await waitFor(() =>
-      expect(screen.getByText(/Course not found/i)).toBeTruthy(),
+      expect(screen.getByText(/دوره یافت نشد/)).toBeTruthy(),
     )
   })
 
@@ -155,7 +155,7 @@ describe('CourseDetail - Instructor interaction tests (API-based)', () => {
     mockGetCourseById.mockRejectedValue('string error')
     renderComponent()
     await waitFor(() =>
-      expect(showToast).toHaveBeenCalledWith('Failed to load course.', 'error'),
+      expect(showToast).toHaveBeenCalledWith('بارگذاری دوره ناموفق بود.', 'error'),
     )
   })
 
@@ -167,7 +167,7 @@ describe('CourseDetail - Instructor interaction tests (API-based)', () => {
     // ID display was removed from course header
   })
 
-  it('shows "No description provided." when course has no description', async () => {
+  it('shows "توضیحی داده نشده است." when course has no description', async () => {
     mockGetCourseById.mockResolvedValue({
       id: 1,
       title: 'No Desc Course',
@@ -176,10 +176,10 @@ describe('CourseDetail - Instructor interaction tests (API-based)', () => {
     })
     renderComponent()
     expect(await screen.findByText('No Desc Course')).toBeTruthy()
-    expect(screen.getByText('No description provided.')).toBeTruthy()
+    expect(screen.getByText('توضیحی داده نشده است.')).toBeTruthy()
   })
 
-  it('shows "Draft" when course has no status', async () => {
+  it('shows "پیش‌نویس" when course has no status', async () => {
     mockGetCourseById.mockResolvedValue({
       id: 1,
       title: 'Draft Course',
@@ -187,7 +187,7 @@ describe('CourseDetail - Instructor interaction tests (API-based)', () => {
     })
     renderComponent()
     expect(await screen.findByText('Draft Course')).toBeTruthy()
-    expect(screen.getByText('Draft')).toBeTruthy()
+    expect(screen.getByText('پیش‌نویس')).toBeTruthy()
   })
 
   it('fills and submits the Add Phase modal to create the phase on the server', async () => {
@@ -196,24 +196,24 @@ describe('CourseDetail - Instructor interaction tests (API-based)', () => {
     expect(await screen.findByText('Module 1')).toBeTruthy()
 
     // Open modal
-    fireEvent.click(screen.getByRole('button', { name: /Add Phase/i }))
+    fireEvent.click(screen.getByRole('button', { name: /افزودن فاز/i }))
     await waitFor(() =>
-      expect(screen.getByRole('heading', { name: /Add New Phase/i })).toBeTruthy(),
+      expect(screen.getByRole('heading', { name: /افزودن فاز جدید/ })).toBeTruthy(),
     )
 
     // Fill title and description
-    fireEvent.change(screen.getByLabelText(/Phase Title/i), {
+    fireEvent.change(screen.getByLabelText(/عنوان فاز/i), {
       target: { value: 'New Phase Title' },
     })
-    fireEvent.change(screen.getByLabelText(/Description/i), {
+    fireEvent.change(screen.getByLabelText(/توضیحات/i), {
       target: { value: 'Phase description' },
     })
 
     // Submit
-    fireEvent.click(screen.getByRole('button', { name: 'Add Phase' }))
+    fireEvent.click(screen.getByRole('button', { name: 'افزودن فاز' }))
 
     await waitFor(() =>
-      expect(showToast).toHaveBeenCalledWith('Phase added.', 'success'),
+      expect(showToast).toHaveBeenCalledWith('فاز اضافه شد.', 'success'),
     )
     expect(mockCreateChapter).toHaveBeenCalledWith('1', '1', '10', {
       title: 'New Phase Title',
@@ -226,16 +226,16 @@ describe('CourseDetail - Instructor interaction tests (API-based)', () => {
     renderComponent()
     expect(await screen.findByText('Module 1')).toBeTruthy()
 
-    fireEvent.click(screen.getByRole('button', { name: /Add Phase/i }))
+    fireEvent.click(screen.getByRole('button', { name: /افزودن فاز/i }))
     await waitFor(() =>
-      expect(screen.getByRole('heading', { name: /Add New Phase/i })).toBeTruthy(),
+      expect(screen.getByRole('heading', { name: /افزودن فاز جدید/ })).toBeTruthy(),
     )
 
     // Submit without filling title
-    fireEvent.click(screen.getByRole('button', { name: 'Add Phase' }))
+    fireEvent.click(screen.getByRole('button', { name: 'افزودن فاز' }))
 
     await waitFor(() =>
-      expect(showToast).toHaveBeenCalledWith('Phase title is required.', 'warning'),
+      expect(showToast).toHaveBeenCalledWith('عنوان فاز الزامی است.', 'warning'),
     )
     expect(mockCreateChapter).not.toHaveBeenCalled()
   })
@@ -244,39 +244,39 @@ describe('CourseDetail - Instructor interaction tests (API-based)', () => {
     renderComponent()
     expect(await screen.findByText('Module 1')).toBeTruthy()
 
-    fireEvent.click(screen.getByRole('button', { name: /Add Phase/i }))
+    fireEvent.click(screen.getByRole('button', { name: /افزودن فاز/i }))
     await waitFor(() =>
-      expect(screen.getByRole('heading', { name: /Add New Phase/i })).toBeTruthy(),
+      expect(screen.getByRole('heading', { name: /افزودن فاز جدید/ })).toBeTruthy(),
     )
 
-    fireEvent.click(screen.getByText('Cancel'))
+    fireEvent.click(screen.getByText('انصراف'))
     await waitFor(() =>
-      expect(screen.queryByRole('heading', { name: /Add New Phase/i })).toBeNull(),
+      expect(screen.queryByRole('heading', { name: /افزودن فاز جدید/ })).toBeNull(),
     )
   })
 
   it('shows a newly added phase after it is saved', async () => {
     renderComponent()
     expect(await screen.findByText('Module 1')).toBeTruthy()
-    expect(screen.getByText('1 Phases')).toBeTruthy()
+    expect(screen.getByText('1 فاز')).toBeTruthy()
 
     mockGetModuleChapters.mockResolvedValue([
       { id: 100, title: 'Phase 1', sequence_order: 1 },
       { id: 200, title: 'New Phase', sequence_order: 2 },
     ])
-    fireEvent.click(screen.getByRole('button', { name: /Add Phase/i }))
+    fireEvent.click(screen.getByRole('button', { name: /افزودن فاز/i }))
     await waitFor(() =>
-      expect(screen.getByRole('heading', { name: /Add New Phase/i })).toBeTruthy(),
+      expect(screen.getByRole('heading', { name: /افزودن فاز جدید/ })).toBeTruthy(),
     )
-    fireEvent.change(screen.getByLabelText(/Phase Title/i), {
+    fireEvent.change(screen.getByLabelText(/عنوان فاز/i), {
       target: { value: 'New Phase' },
     })
-    fireEvent.click(screen.getByRole('button', { name: 'Add Phase' }))
+    fireEvent.click(screen.getByRole('button', { name: 'افزودن فاز' }))
 
     // The phase is saved immediately and the module is reloaded from the server.
-    await waitFor(() => expect(screen.getByText('2 Phases')).toBeTruthy())
+    await waitFor(() => expect(screen.getByText('2 فاز')).toBeTruthy())
     expect(screen.getByTestId('program-inner-chapter:10:200')).toBeTruthy()
-    expect(screen.queryByRole('heading', { name: /Add New Phase/i })).toBeNull()
+    expect(screen.queryByRole('heading', { name: /افزودن فاز جدید/ })).toBeNull()
   })
 
   it('handles fetchModules failure gracefully', async () => {
@@ -286,7 +286,7 @@ describe('CourseDetail - Instructor interaction tests (API-based)', () => {
       expect(screen.getByText('Test Course')).toBeTruthy(),
     )
     // Should show empty state
-    expect(screen.getByText(/No modules found/i)).toBeTruthy()
+    expect(screen.getByText(/ماژولی یافت نشد/)).toBeTruthy()
   })
 
   it('handles fetchNodes failure gracefully (empty nodes)', async () => {
@@ -295,7 +295,7 @@ describe('CourseDetail - Instructor interaction tests (API-based)', () => {
     renderComponent()
     expect(await screen.findByText('Module 1')).toBeTruthy()
     // Module shows 0 phases
-    expect(screen.getByText(/0 Phases/)).toBeTruthy()
+    expect(screen.getByText(/0 فاز/)).toBeTruthy()
   })
 
   it('renders multiple modules', async () => {
@@ -326,7 +326,7 @@ describe('CourseDetail - Instructor interaction tests (API-based)', () => {
     ])
     renderComponent()
     expect(await screen.findByText('Module 1')).toBeTruthy()
-    expect(screen.getByText(/1 Phases/)).toBeTruthy()
+    expect(screen.getByText(/1 فاز/)).toBeTruthy()
     expect(screen.getByTestId('program-inner-unchaptered:10')).toBeTruthy()
     expect(screen.getByTestId('program-inner-chapter:10:100')).toBeTruthy()
   })

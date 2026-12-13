@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { type ReactNode } from 'react'
-import { ChevronLeft, ChevronRight, Check } from 'lucide-react'
+import { ChevronRight, ChevronLeft, Check } from 'lucide-react'
 
 /**
  * State of a single question, used to colour the palette pills and drive the
@@ -92,17 +92,17 @@ export default function QuestionStepper({
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Question {safeIdx + 1} of {count}
+              سؤال {safeIdx + 1} از {count}
             </p>
             {isReview ? (
               <p className="mt-0.5 text-sm font-medium text-slate-700">
-                <span className="text-emerald-600 font-semibold">{correct}</span> / {count} correct
+                <span className="text-emerald-600 font-semibold">{correct}</span> / {count} درست
               </p>
             ) : (
               <p className="mt-0.5 text-sm font-medium text-slate-700">
-                <span className="text-brand-teal font-semibold">{answered} answered</span>
+                <span className="text-brand-teal font-semibold">{answered} پاسخ‌داده</span>
                 <span className="mx-1.5 text-slate-300">•</span>
-                <span className={pending > 0 ? 'text-amber-600' : 'text-slate-400'}>{pending} pending</span>
+                <span className={pending > 0 ? 'text-amber-600' : 'text-slate-400'}>{pending} در انتظار</span>
               </p>
             )}
           </div>
@@ -125,7 +125,7 @@ export default function QuestionStepper({
                 key={i}
                 type="button"
                 onClick={() => onNavigate(i)}
-                aria-label={`Go to question ${i + 1}`}
+                aria-label={`رفتن به سؤال ${i + 1}`}
                 aria-current={i === safeIdx ? 'true' : undefined}
                 className={pillClass(state, i === safeIdx)}
               >
@@ -151,8 +151,8 @@ export default function QuestionStepper({
           disabled={isFirst}
           className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          <ChevronLeft className="h-4 w-4" />
-          Previous
+          <ChevronRight className="h-4 w-4" />
+          قبلی
         </button>
 
         {isLast && !isReview && submitAction ? (
@@ -164,8 +164,8 @@ export default function QuestionStepper({
             disabled={isLast}
             className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-40"
           >
-            Next
-            <ChevronRight className="h-4 w-4" />
+            بعدی
+            <ChevronLeft className="h-4 w-4" />
           </button>
         )}
       </div>

@@ -47,7 +47,7 @@ vi.mock('@/lib/api/organizations', async () => {
         id: 'trk1',
         title: 'Data Science',
         description: 'End-to-end data science learning path.',
-        status: 'Published',
+        status: 'منتشرشده',
       },
     ]),
     getCourseModulesApi: vi.fn().mockResolvedValue([
@@ -133,8 +133,8 @@ describe('CourseBuilder — real institute-admin store + API fixtures', () => {
     'renders Levels & Programs from API aligned with seed track trk1',
     async () => {
       renderWithRealStore()
-      await waitFor(() => expect(screen.getByText('Back to Courses')).toBeTruthy())
-      await waitFor(() => expect(screen.getByText('Levels & Programs')).toBeTruthy(), { timeout: 20000 })
+      await waitFor(() => expect(screen.getByText('بازگشت به دوره‌ها')).toBeTruthy())
+      await waitFor(() => expect(screen.getByText('سطح‌ها و برنامه‌ها')).toBeTruthy(), { timeout: 20000 })
       expect(screen.getAllByText('Beginner').length).toBeGreaterThan(0)
       await waitFor(() => expect(screen.getByText('Step 1')).toBeTruthy(), { timeout: 20000 })
       await waitFor(() => expect(vi.mocked(getModuleNodesApi).mock.calls.length).toBeGreaterThan(0), {
@@ -151,16 +151,16 @@ describe('CourseBuilder — real institute-admin store + API fixtures', () => {
     'opens Add Chapter modal (real store + ProgramInner wiring)',
     async () => {
       renderWithRealStore()
-      await waitFor(() => expect(screen.getByText('Levels & Programs')).toBeTruthy(), { timeout: 20000 })
+      await waitFor(() => expect(screen.getByText('سطح‌ها و برنامه‌ها')).toBeTruthy(), { timeout: 20000 })
       await waitFor(() => expect(vi.mocked(getModuleNodesApi).mock.calls.length).toBeGreaterThan(0), {
         timeout: 20000,
       })
-      await waitFor(() => expect(screen.getAllByRole('button', { name: 'Add Chapter' }).length).toBeGreaterThan(0), {
+      await waitFor(() => expect(screen.getAllByRole('button', { name: 'افزودن فصل' }).length).toBeGreaterThan(0), {
         timeout: 10000,
       })
-      fireEvent.click(screen.getAllByRole('button', { name: 'Add Chapter' })[0])
+      fireEvent.click(screen.getAllByRole('button', { name: 'افزودن فصل' })[0])
       await waitFor(
-        () => expect(screen.getAllByRole('heading', { name: 'Add Chapter' }).length).toBeGreaterThan(0),
+        () => expect(screen.getAllByRole('heading', { name: 'افزودن فصل' }).length).toBeGreaterThan(0),
         { timeout: 20000 },
       )
     },
@@ -183,11 +183,11 @@ describe('CourseBuilder — real institute-admin store + API fixtures', () => {
       },
     ])
     renderWithRealStore()
-    await waitFor(() => expect(screen.getAllByLabelText('Delete phase').length).toBeGreaterThan(0), { timeout: 10000 })
+    await waitFor(() => expect(screen.getAllByLabelText('حذف فاز').length).toBeGreaterThan(0), { timeout: 10000 })
     vi.mocked(deleteChapterApi).mockClear()
-    fireEvent.click(screen.getAllByLabelText('Delete phase')[0])
-    await waitFor(() => expect(screen.getByRole('heading', { name: 'Confirm action' })).toBeTruthy())
-    const cancels = screen.getAllByRole('button', { name: 'Cancel' })
+    fireEvent.click(screen.getAllByLabelText('حذف فاز')[0])
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'تأیید عملیات' })).toBeTruthy())
+    const cancels = screen.getAllByRole('button', { name: 'انصراف' })
     fireEvent.click(cancels[cancels.length - 1])
     await waitFor(() => expect(vi.mocked(deleteChapterApi)).not.toHaveBeenCalled())
   })
@@ -196,21 +196,21 @@ describe('CourseBuilder — real institute-admin store + API fixtures', () => {
     'adds a Resource draft via Add Item modal (api curriculum path)',
     async () => {
       renderWithRealStore()
-      await waitFor(() => screen.getByText('Levels & Programs'), { timeout: 20000 })
+      await waitFor(() => screen.getByText('سطح‌ها و برنامه‌ها'), { timeout: 20000 })
       await waitFor(() => screen.getAllByText('Intro phase').length > 0, { timeout: 20000 })
 
       // Open Add Item menu under the first rendered phase card.
-      await waitFor(() => screen.getAllByRole('button', { name: 'Add Item' }).length > 0, { timeout: 20000 })
-      fireEvent.click(screen.getAllByRole('button', { name: 'Add Item' })[0])
-      fireEvent.click(screen.getByText('+ Resource / Content'))
+      await waitFor(() => screen.getAllByRole('button', { name: 'افزودن آیتم' }).length > 0, { timeout: 20000 })
+      fireEvent.click(screen.getAllByRole('button', { name: 'افزودن آیتم' })[0])
+      fireEvent.click(screen.getByText('+ منبع / محتوا'))
 
       const dialog = await screen.findByRole('dialog')
       // Title label isn't wired; first textbox is Title.
       const [titleInput] = within(dialog).getAllByRole('textbox')
       fireEvent.change(titleInput, { target: { value: 'Resource 1' } })
       fireEvent.change(within(dialog).getByPlaceholderText('https://...'), { target: { value: 'https://example.com' } })
-      fireEvent.change(within(dialog).getByPlaceholderText(/Watch only chapters/i), { target: { value: 'Focus A' } })
-      fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
+      fireEvent.change(within(dialog).getByPlaceholderText(/فقط فصل‌های/), { target: { value: 'Focus A' } })
+      fireEvent.click(within(dialog).getByRole('button', { name: 'افزودن' }))
 
       await waitFor(() => {
         expect(screen.queryByRole('dialog')).toBeNull()
@@ -223,24 +223,24 @@ describe('CourseBuilder — real institute-admin store + API fixtures', () => {
     'adding a Task under an API phase creates the node immediately (calls createModuleNodeApi)',
     async () => {
       renderWithRealStore()
-      await waitFor(() => screen.getByText('Levels & Programs'), { timeout: 20000 })
+      await waitFor(() => screen.getByText('سطح‌ها و برنامه‌ها'), { timeout: 20000 })
       await waitFor(() => screen.getAllByText('Intro phase').length > 0, { timeout: 20000 })
 
-      await waitFor(() => expect(screen.getAllByRole('button', { name: 'Add Item' }).length).toBeGreaterThan(0), {
+      await waitFor(() => expect(screen.getAllByRole('button', { name: 'افزودن آیتم' }).length).toBeGreaterThan(0), {
         timeout: 20000,
       })
       vi.mocked(createModuleNodeApi).mockClear()
-      fireEvent.click(screen.getAllByRole('button', { name: 'Add Item' })[0])
-      fireEvent.click(screen.getByText('+ Task'))
+      fireEvent.click(screen.getAllByRole('button', { name: 'افزودن آیتم' })[0])
+      fireEvent.click(screen.getByText('+ تکلیف'))
 
       const dialog = await screen.findByRole('dialog')
       const [titleInput] = within(dialog).getAllByRole('textbox')
       fireEvent.change(titleInput, { target: { value: 'Task Draft 1' } })
       fireEvent.click(within(dialog).getByRole('checkbox', { name: /^PDF$/i }))
-      fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
+      fireEvent.click(within(dialog).getByRole('button', { name: 'افزودن' }))
       await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
 
-      // Items are POSTed right away now (no deferred "Save Curriculum" step).
+      // Items are POSTed right away now (no deferred "ذخیره سرفصل" step).
       expect(vi.mocked(createModuleNodeApi)).toHaveBeenCalledWith(
         '1',
         'trk1',

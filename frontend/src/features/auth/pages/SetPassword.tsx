@@ -27,19 +27,19 @@ export default function SetPassword() {
     e.preventDefault()
     setError('')
     if (!password || !confirm) {
-      setError('Please fill both fields.')
+      setError('لطفاً هر دو فیلد را پر کنید.')
       return
     }
     if (password !== confirm) {
-      setError('Passwords do not match.')
+      setError('رمزهای عبور یکسان نیستند.')
       return
     }
     if (password.length < 8) {
-      setError('Password must be at least 8 characters.')
+      setError('رمز عبور باید حداقل 8 کاراکتر باشد.')
       return
     }
     if (!token) {
-      setError('This invite link is invalid or has expired.')
+      setError('این لینک دعوت نامعتبر است یا منقضی شده است.')
       return
     }
 
@@ -47,12 +47,12 @@ export default function SetPassword() {
     try {
       await acceptInviteApi({ token, password })
       setSuccess(true)
-      showToast('Password set successfully. You can now sign in.', 'success')
+      showToast('رمز عبور با موفقیت تنظیم شد. اکنون می‌توانید وارد شوید.', 'success')
       // small delay so user can see success, then go to login
       setTimeout(() => navigate('/login', { replace: true }), 800)
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'Failed to set password. Please try again or request a new invite.'
+        err instanceof Error ? err.message : 'تنظیم رمز عبور ناموفق بود. لطفاً دوباره تلاش کنید یا دعوت جدیدی درخواست کنید.'
       )
     } finally {
       setLoading(false)
@@ -67,11 +67,11 @@ export default function SetPassword() {
           <div className="flex justify-center mb-4">
             <BrandLogo />
           </div>
-          <h1 className="text-xl font-bold text-slate-800 mb-2">Invalid or expired link</h1>
+          <h1 className="text-xl font-bold text-slate-800 mb-2">لینک نامعتبر یا منقضی است</h1>
           <p className="text-slate-600 text-sm mb-6">
-            This set-password link is missing a token or has expired. Please request a new invite or link from your administrator.
+            این لینک تنظیم رمز توکن ندارد یا منقضی شده است. دعوت‌نامه یا لینک جدیدی از مدیر خود بخواهید.
           </p>
-          <BackButton label="Back to sign in" to="/login" />
+          <BackButton label="بازگشت به ورود" to="/login" />
         </div>
       </div>
     )
@@ -85,15 +85,15 @@ export default function SetPassword() {
           <div className="flex justify-center mb-4">
             <BrandLogo />
           </div>
-          <h1 className="text-xl font-bold text-slate-800 mb-2">Password set successfully</h1>
+          <h1 className="text-xl font-bold text-slate-800 mb-2">رمز عبور با موفقیت تنظیم شد</h1>
           <p className="text-slate-600 text-sm mb-6">
-            You can now sign in with your email and the password you just set.
+            اکنون می‌توانید با ایمیل و رمز عبوری که تنظیم کردید وارد شوید.
           </p>
           <Link
             to="/login"
             className="inline-block w-full py-2.5 px-4 rounded-lg bg-brand-teal text-white font-medium hover:opacity-90 transition text-center"
           >
-            Sign in
+            ورود
           </Link>
         </div>
       </div>
@@ -106,9 +106,9 @@ export default function SetPassword() {
         <div className="flex justify-center mb-6">
           <BrandLogo />
         </div>
-        <h1 className="text-2xl font-bold text-slate-800 text-center mb-2">Set your password</h1>
+        <h1 className="text-2xl font-bold text-slate-800 text-center mb-2">رمز عبور خود را تنظیم کنید</h1>
         <p className="text-slate-600 text-sm text-center mb-6">
-          You were invited to join. Create a password to complete your account setup.
+          به شما دعوت‌نامه داده شده است. برای تکمیل راه‌اندازی حساب، رمز عبور بسازید.
         </p>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
@@ -116,7 +116,7 @@ export default function SetPassword() {
               htmlFor="password"
               className="block text-sm font-medium text-slate-700 mb-1"
             >
-              New password
+              رمز عبور جدید
             </label>
             <div className="relative">
               <input
@@ -126,25 +126,25 @@ export default function SetPassword() {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 autoComplete="new-password"
-                className="w-full px-4 py-2.5 pr-10 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                className="w-full px-4 py-2.5 pe-10 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-teal focus:border-brand-teal outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((p) => !p)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 transition-colors"
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="absolute end-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 transition-colors"
+                aria-label={showPassword ? 'پنهان کردن رمز عبور' : 'نمایش رمز عبور'}
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
-            <p className="text-xs text-slate-500 mt-1">At least 8 characters</p>
+            <p className="text-xs text-slate-500 mt-1">حداقل 8 کاراکتر</p>
           </div>
           <div>
             <label
               htmlFor="confirm"
               className="block text-sm font-medium text-slate-700 mb-1"
             >
-              Confirm password
+              تکرار رمز عبور
             </label>
             <div className="relative">
               <input
@@ -154,13 +154,13 @@ export default function SetPassword() {
                 onChange={(e) => setConfirm(e.target.value)}
                 placeholder="••••••••"
                 autoComplete="new-password"
-                className="w-full px-4 py-2.5 pr-10 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                className="w-full px-4 py-2.5 pe-10 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-teal focus:border-brand-teal outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowConfirm((p) => !p)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 transition-colors"
-                aria-label={showConfirm ? 'Hide confirm password' : 'Show confirm password'}
+                className="absolute end-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 transition-colors"
+                aria-label={showConfirm ? 'پنهان کردن تأیید رمز عبور' : 'نمایش تأیید رمز عبور'}
               >
                 {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
@@ -172,10 +172,10 @@ export default function SetPassword() {
             disabled={loading}
             className="w-full py-2.5 px-4 rounded-lg bg-brand-teal text-white font-medium hover:opacity-90 transition disabled:opacity-70 disabled:cursor-not-allowed"
           >
-            {loading ? 'Setting passwordâ€¦' : 'Set password'}
+            {loading ? 'در حال تنظیم رمز…' : 'تنظیم رمز عبور'}
           </button>
           <div className="flex justify-center pt-2">
-            <BackButton label="Back to sign in" to="/login" />
+            <BackButton label="بازگشت به ورود" to="/login" />
           </div>
         </form>
       </div>

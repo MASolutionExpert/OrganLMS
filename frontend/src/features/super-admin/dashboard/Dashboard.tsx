@@ -36,7 +36,7 @@ export default function Dashboard() {
       })
       .catch((err: unknown) => {
         if (!cancelled) {
-          showToast(err instanceof Error ? err.message : 'Could not load platform stats.')
+          showToast(err instanceof Error ? err.message : 'بارگذاری آمار پلتفرم ناموفق بود.')
         }
       })
       .finally(() => {
@@ -49,34 +49,34 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <PageCard title="Platform overview">
+      <PageCard title="نمای کلی پلتفرم">
         {loading ? (
-          <p className="text-slate-500">Loading stats…</p>
+          <p className="text-slate-500">در حال بارگذاری آمار…</p>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard
-              label="Organizations"
+              label="سازمان‌ها"
               value={stats.total_organizations}
               icon={Building2}
               iconClass="bg-amber-100 text-amber-700"
               hint={`${stats.total_active_organizations} active · ${stats.total_new_organizations} new in 30 days`}
             />
             <StatCard
-              label="Users"
+              label="کاربران"
               value={stats.total_users}
               icon={Users}
               iconClass="bg-sky-100 text-sky-700"
               hint={`${stats.total_students} learners · ${stats.total_staff} staff`}
             />
             <StatCard
-              label="Operator sign-ins (30d)"
+              label="ورود اپراتورها (۳۰ روز)"
               value={stats.total_logins_30d}
               icon={History}
               iconClass="bg-violet-100 text-violet-700"
               hint={`${stats.total_org_admins} organization admins`}
             />
             <StatCard
-              label="Courses"
+              label="دوره‌ها"
               value={stats.total_courses}
               icon={BookOpen}
               iconClass="bg-emerald-100 text-emerald-700"
@@ -87,7 +87,7 @@ export default function Dashboard() {
       </PageCard>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <PageCard title="Manage the platform">
+        <PageCard title="مدیریت پلتفرم">
           <div className="space-y-3">
             <Link
               to="/super-admin/organizations"
@@ -95,8 +95,8 @@ export default function Dashboard() {
             >
               <Building2 className="h-5 w-5 text-amber-600" />
               <div>
-                <p className="font-semibold text-slate-800">Organizations</p>
-                <p className="text-sm text-slate-500">Create, edit and deactivate organizations.</p>
+                <p className="font-semibold text-slate-800">سازمان‌ها</p>
+                <p className="text-sm text-slate-500">ایجاد، ویرایش و غیرفعال‌سازی سازمان‌ها.</p>
               </div>
             </Link>
             <Link
@@ -105,8 +105,8 @@ export default function Dashboard() {
             >
               <UserCog className="h-5 w-5 text-amber-600" />
               <div>
-                <p className="font-semibold text-slate-800">Admins & Operators</p>
-                <p className="text-sm text-slate-500">Make organization admins and operators.</p>
+                <p className="font-semibold text-slate-800">مدیران و اپراتورها</p>
+                <p className="text-sm text-slate-500">مدیر سازمان و اپراتور بسازید.</p>
               </div>
             </Link>
             <Link
@@ -115,18 +115,18 @@ export default function Dashboard() {
             >
               <GraduationCap className="h-5 w-5 text-amber-600" />
               <div>
-                <p className="font-semibold text-slate-800">Organization settings</p>
-                <p className="text-sm text-slate-500">Contact details, code, industry and status.</p>
+                <p className="font-semibold text-slate-800">تنظیمات سازمان</p>
+                <p className="text-sm text-slate-500">اطلاعات تماس، کد، صنعت و وضعیت.</p>
               </div>
             </Link>
           </div>
         </PageCard>
 
-        <PageCard title="Recent operator logins">
+        <PageCard title="ورودهای اخیر اپراتورها">
           <p className="text-sm text-slate-500">
             Operator sign-ins are recorded per organization. Open{' '}
             <Link to="/super-admin/logs" className="text-amber-700 font-medium hover:underline">
-              Login Logs
+              گزارش‌های ورود
             </Link>{' '}
             to review them.
           </p>

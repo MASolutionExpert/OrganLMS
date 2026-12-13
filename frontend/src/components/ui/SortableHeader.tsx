@@ -4,7 +4,7 @@
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
 import type { SortDir } from '@/hooks/useSortable'
 
-const DEFAULT_TH_CLASS = 'text-left py-3 px-4 font-semibold text-slate-700'
+const DEFAULT_TH_CLASS = 'text-start py-3 px-4 font-semibold text-slate-700'
 
 interface SortableHeaderProps {
   label: string

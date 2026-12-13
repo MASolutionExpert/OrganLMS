@@ -28,7 +28,7 @@ describe('config', () => {
     expect(config.api.endpoints.organizations.list).toBe('/organizations/')
     expect(config.api.endpoints.organizations.detail('10')).toBe('/organizations/10/')
 
-    // courses/modules/nodes
+    //دوره‌ها/modules/nodes
     expect(config.api.endpoints.organizations.courses.list('10')).toBe('/organizations/10/courses/')
     expect(config.api.endpoints.organizations.courses.modules.list('10', 2)).toBe('/organizations/10/courses/2/modules/')
     expect(config.api.endpoints.organizations.courses.modules.nodes.detail('10', 2, 3, 4)).toBe('/organizations/10/courses/2/modules/3/nodes/4/')

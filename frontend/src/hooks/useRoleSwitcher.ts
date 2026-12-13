@@ -11,7 +11,7 @@ import type { UserRole } from '@/lib/auth'
 type StaffRole = 'institute_admin' | 'trainer'
 
 const STAFF_ROLE_LABELS: Record<StaffRole, string> = {
-  institute_admin: 'Organization Admin',
+  institute_admin: 'مدیر سازمان',
   trainer: 'Trainer',
 }
 
@@ -72,13 +72,13 @@ export function useRoleSwitcher() {
   }
 
   return {
-    /** Show a "Switch to Student" action in a staff view. */
+    /** Show a "تغییر به فراگیر" action in a staff view. */
     showSwitchToStudent: isStaffView && hasStudentRole,
     /** Show a "Switch to <staff role>" action in the student view. */
     showSwitchToStaff: isStudentView && staffRole !== null,
     /** The staff role that will be switched into, e.g. 'institute_admin'. */
     staffRole,
-    /** Human-readable label for that staff role, e.g. 'Organization Admin'. */
+    /** Human-readable label for that staff role, e.g. 'مدیر سازمان'. */
     staffRoleLabel: staffRole ? STAFF_ROLE_LABELS[staffRole] : '',
     switchToStudent,
     switchToStaff,

@@ -62,10 +62,10 @@ public class Main {
 
 // --- JavaScript: run in-browser ---
 function runJavaScript(code: string, stdinLines: string[] | null): { stdout: string; stderr: string } {
-  const base = 'JavaScript execution is disabled in-browser for security. Please run via backend.'
+  const base = 'اجرای جاوااسکریپت در مرورگر به دلایل امنیتی غیرفعال است. لطفاً از طریق بک‌اند اجرا کنید.'
   const hint = stdinLines ? ' (stdin provided)' : ''
   const hasCode = code.trim().length > 0
-  return { stdout: hasCode ? '' : '(no output)', stderr: base + hint }
+  return { stdout: hasCode ? '' : '(بدون خروجی)', stderr: base + hint }
 }
 
 // --- Python: Pyodide (load from CDN) ---
@@ -86,7 +86,7 @@ async function getPyodide() {
       document.head.appendChild(script)
       await new Promise<void>((resolve, reject) => {
         script.onload = () => resolve()
-        script.onerror = () => reject(new Error('Failed to load Pyodide'))
+        script.onerror = () => reject(new Error('بارگذاری Pyodide ناموفق بود'))
       })
     }
     const pyodide = await (globalThis as unknown as { loadPyodide: (opts?: { indexURL?: string }) => Promise<unknown> }).loadPyodide({
@@ -176,7 +176,7 @@ function executeSqlStatements(
     if (err) return { stdout: lines.join('\n'), error: err }
   }
 
-  return { stdout: lines.join('\n').trim() || '(no output)' }
+  return { stdout: lines.join('\n').trim() || '(بدون خروجی)' }
 }
 
 async function runSql(code: string): Promise<{ stdout: string; stderr: string; error?: string }> {
@@ -200,7 +200,7 @@ function runJava(): { stdout: string; stderr: string; error: string } {
   return {
     stdout: '',
     stderr: '',
-    error: 'Java execution requires a backend service. Your code can be written and submitted here—it will be validated when you submit the task.',
+    error: 'اجرای جاوا به سرویس بک‌اند نیاز دارد. کد شما اینجا نوشته و ارسال می‌شود و هنگام ارسال تکلیف اعتبارسنجی خواهد شد.',
   }
 }
 
@@ -297,7 +297,7 @@ export default function CodeBlock({
     if (mode === 'tests') {
       // Demo-only testcase flow: run a single hard-coded testcase in-browser
       try {
-        setLoadingMsg(taskId ? `Running demo test case (${taskId})...` : 'Running demo test case...')
+        setLoadingMsg(taskId ? `Running demo test case (${taskId})...` : 'در حال اجرای مورد آزمایشی…')
         const { stdout, stderr, demoInput, expected } = await runDemoTestCase()
 
         const normalizedOut = stdout.trim()
@@ -314,13 +314,13 @@ export default function CodeBlock({
               status: passed ? 'passed' : 'failed',
               input: demoInput,
               expected_output: expected,
-              actual_output: stdout || '(no output)',
+              actual_output: stdout || '(بدون خروجی)',
               message: stderr || undefined,
             },
           ],
         })
       } catch (e) {
-        setTestError(e instanceof Error ? e.message : 'Error while running demo test case.')
+        setTestError(e instanceof Error ? e.message : 'خطا در اجرای مورد آزمایشی.')
       }
     } else {
       const runConsole = async () => {
@@ -332,14 +332,14 @@ export default function CodeBlock({
           return
         }
         if (language === 'python') {
-          setLoadingMsg('Loading Python runtime (~6MB, first run only)...')
+          setLoadingMsg('در حال بارگذاری runtime پایتون (حدود 6MB، فقط بار اول)…')
           const result = await runPython(code, inputMode === 'preenter' ? stdin : null)
           setOutput(result)
           if (!result.error) onRun?.(language, code, { stdout: result.stdout, stderr: result.stderr })
           return
         }
         if (language === 'sql') {
-          setLoadingMsg('Loading SQL engine...')
+          setLoadingMsg('در حال بارگذاری موتور SQL…')
           const result = await runSql(code)
           setOutput(result)
           if (!result.error) onRun?.(language, code, { stdout: result.stdout, stderr: result.stderr })
@@ -366,7 +366,7 @@ export default function CodeBlock({
           <select
             value={language}
             onChange={(e) => handleLanguageChange(e.target.value as CodeLanguage)}
-            className="ml-1 cursor-pointer border-0 bg-transparent py-0 pr-5 text-sm font-medium text-slate-600 focus:ring-0"
+            className="ms-1 cursor-pointer border-0 bg-transparent py-0 pe-5 text-sm font-medium text-slate-600 focus:ring-0"
             aria-label="Language"
           >
             {LANGUAGES.map((l) => (
@@ -437,8 +437,8 @@ export default function CodeBlock({
             <textarea
               value={stdin}
               onChange={(e) => setStdin(e.target.value)}
-              placeholder="One value per line"
-              className="ml-2 min-w-[200px] flex-1 rounded border border-slate-200 bg-white px-2 py-1.5 font-mono text-xs text-slate-800 placeholder:text-slate-400"
+              placeholder="یک مقدار در هر خط"
+              className="ms-2 min-w-[200px] flex-1 rounded border border-slate-200 bg-white px-2 py-1.5 font-mono text-xs text-slate-800 placeholder:text-slate-400"
               rows={2}
               spellCheck={false}
             />
@@ -449,7 +449,7 @@ export default function CodeBlock({
       {/* Editor + Output side-by-side on wide screens, stacked on small */}
       <div className="flex flex-col lg:flex-row min-h-[320px]">
         {/* Editor panel */}
-        <div className="flex flex-1 flex-col border-b border-slate-200 lg:border-b-0 lg:border-r lg:min-w-0">
+        <div className="flex flex-1 flex-col border-b border-slate-200 lg:border-b-0 lg:border-e lg:min-w-0">
           <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-100/80 px-3 py-1.5">
             <span className="text-xs font-medium text-slate-500">{langConfig.fileName}</span>
           </div>
@@ -457,7 +457,7 @@ export default function CodeBlock({
             value={code}
             onChange={(e) => setCode(e.target.value)}
             readOnly={readOnly}
-            placeholder="Write your code here..."
+            placeholder="کد خود را اینجا بنویسید…"
             className="min-h-[200px] flex-1 resize-none border-0 bg-slate-900 p-4 font-mono text-sm leading-relaxed text-slate-100 placeholder:text-slate-500 focus:ring-0 focus:outline-none"
             spellCheck={false}
             style={{ tabSize: 4 }}
@@ -469,7 +469,7 @@ export default function CodeBlock({
           <div className="flex items-center justify-between border-b border-slate-700 px-3 py-2">
             <span className="flex items-center gap-2 text-sm font-medium text-slate-300">
               <Terminal className="h-4 w-4 text-slate-400" />
-              {mode === 'tests' ? 'Test results' : 'Output'}
+              {mode === 'tests' ? 'نتایج تست' : 'Output'}
             </span>
             <button
               type="button"
@@ -479,7 +479,7 @@ export default function CodeBlock({
                 setTestError(null)
               }}
               className="rounded p-1 text-slate-400 hover:bg-slate-700 hover:text-slate-200"
-              title={mode === 'tests' ? 'Clear results' : 'Clear output'}
+              title={mode === 'tests' ? 'پاک کردن نتایج' : 'پاک کردن خروجی'}
             >
               <Trash2 className="h-4 w-4" />
             </button>
@@ -517,7 +517,7 @@ export default function CodeBlock({
                             <span className="font-semibold">
                               Test {idx + 1}{' '}
                               {r.visibility === 'hidden' && (
-                                <span className="ml-1 text-[10px] uppercase tracking-wide opacity-80">
+                                <span className="ms-1 text-[10px] uppercase tracking-wide opacity-80">
                                   Hidden
                                 </span>
                               )}
@@ -580,7 +580,7 @@ export default function CodeBlock({
                   <pre className="whitespace-pre-wrap text-amber-300 mt-1">{output.stderr}</pre>
                 )}
                 {!output.stdout && !output.stderr && (
-                  <span className="text-slate-400">(no output)</span>
+                  <span className="text-slate-400">(بدون خروجی)</span>
                 )}
               </>
             )}

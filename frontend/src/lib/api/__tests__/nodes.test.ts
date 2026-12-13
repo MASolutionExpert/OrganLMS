@@ -16,7 +16,7 @@ vi.mock('../client', async () => {
 })
 
 describe('Node APIs', () => {
-  it('completeModuleNodeApi should call POST /nodes/{id}/complete/', async () => {
+  it('completeModuleNodeApi should call POST /nodes/{id}/تکمیل/', async () => {
     await api.completeModuleNodeApi(123)
     expect(client.apiPost).toHaveBeenCalledWith('/nodes/123/complete/', {})
   })
@@ -26,7 +26,7 @@ describe('Node APIs', () => {
     expect(client.apiPost).toHaveBeenCalledWith('/nodes/123/submit/', {})
   })
 
-  it('getTaskAllSubmissionsApi should call GET /nodes/{id}/task/all-submissions/', async () => {
+  it('getTaskAllSubmissionsApi should call GET /nodes/{id}/تکلیف/all-submissions/', async () => {
     const mockData = [{ id: 1 }]
     vi.mocked(client.apiGet).mockResolvedValueOnce(mockData)
     const result = await api.getTaskAllSubmissionsApi(123)
@@ -34,7 +34,7 @@ describe('Node APIs', () => {
     expect(result).toEqual(mockData)
   })
 
-  it('getTaskSubmissionsApi should call GET /nodes/{id}/task/submit/', async () => {
+  it('getTaskSubmissionsApi should call GET /nodes/{id}/تکلیف/submit/', async () => {
     const mockData = [{ id: 2 }]
     vi.mocked(client.apiGet).mockResolvedValueOnce(mockData)
     const result = await api.getTaskSubmissionsApi(123)
@@ -42,7 +42,7 @@ describe('Node APIs', () => {
     expect(result).toEqual(mockData)
   })
 
-  it('submitTaskApi should call POST /nodes/{id}/task/submit/ with FormData', async () => {
+  it('submitTaskApi should call POST /nodes/{id}/تکلیف/submit/ with FormData', async () => {
     const mockResponse = { id: 3 }
     vi.mocked(client.apiPostFormData).mockResolvedValueOnce(mockResponse)
     

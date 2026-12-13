@@ -39,19 +39,19 @@ export default function CreateStudentModal({
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
-          aria-label="Close"
+          className="absolute top-4 end-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+          aria-label="بستن"
         >
           <X className="h-5 w-5" />
         </button>
-        <h3 className="text-base font-semibold text-slate-800 mb-4 pr-8">
-          Add Student
+        <h3 className="text-base font-semibold text-slate-800 mb-4 pe-8">
+          افزودن فراگیر
         </h3>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label htmlFor="stu-first-name" className="block text-sm font-medium text-slate-700 mb-1">
-                First name
+                نام
               </label>
               <input
                 id="stu-first-name"
@@ -65,7 +65,7 @@ export default function CreateStudentModal({
             </div>
             <div>
               <label htmlFor="stu-last-name" className="block text-sm font-medium text-slate-700 mb-1">
-                Last name
+                نام خانوادگی
               </label>
               <input
                 id="stu-last-name"
@@ -80,7 +80,7 @@ export default function CreateStudentModal({
           </div>
           <div>
             <label htmlFor="stu-email" className="block text-sm font-medium text-slate-700 mb-1">
-              Email
+              ایمیل
             </label>
             <input
               id="stu-email"
@@ -94,7 +94,7 @@ export default function CreateStudentModal({
           </div>
           <div>
             <label htmlFor="stu-emp-id" className="block text-sm font-medium text-slate-700 mb-1">
-              Employee ID (optional)
+              شناسه کارمند (اختیاری)
             </label>
             <input
               id="stu-emp-id"
@@ -111,13 +111,13 @@ export default function CreateStudentModal({
               onClick={onClose}
               className="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors"
             >
-              Cancel
+              انصراف
             </button>
             <button
               type="submit"
               className="px-4 py-2 rounded-xl bg-brand-teal text-white font-medium hover:opacity-90 transition-opacity active:scale-[0.99]"
             >
-              Add Student
+              افزودن فراگیر
             </button>
           </div>
         </form>

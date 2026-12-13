@@ -78,7 +78,7 @@ function requireOrgAndCourseIds(
   onMissing: (message: string) => void,
 ): { orgId: string; effectiveCourseId: string | number } | null {
   if (!orgId || !effectiveCourseId) {
-    onMissing('Missing organization/course id.')
+    onMissing('شناسه سازمان/دوره یافت نشد.')
     return null
   }
   return { orgId, effectiveCourseId }
@@ -149,7 +149,7 @@ export default function InstituteAdminCourseBuilder() {
 
   const handleUpdateCourseMeta = async () => {
     if (!orgId || !courseId) {
-      showToast('Organization not found.', 'error')
+      showToast('سازمان یافت نشد.', 'error')
       return
     }
     setCreatingCourse(true)
@@ -175,10 +175,10 @@ export default function InstituteAdminCourseBuilder() {
           status: courseForm.status,
         })
       }
-      showToast('Course updated.', 'success')
+      showToast('دوره به‌روزرسانی شد.', 'success')
       refresh()
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to update course.', 'error')
+      showToast(err instanceof Error ? err.message : 'به‌روزرسانی دوره ناموفق بود.', 'error')
     } finally {
       setCreatingCourse(false)
     }
@@ -187,7 +187,7 @@ export default function InstituteAdminCourseBuilder() {
   const handleSaveCourseMeta = async (e: React.SyntheticEvent) => {
     e.preventDefault()
     if (isBlank(courseForm.name)) {
-      showToast('Course name is required.', 'warning')
+      showToast('نام دوره الزامی است.', 'warning')
       return
     }
     if (courseId && courseId !== 'new') {
@@ -216,7 +216,7 @@ export default function InstituteAdminCourseBuilder() {
   const [apiChaptersByModule, setApiChaptersByModule] = useState<Record<string, ApiChapter[]>>({})
   const [levelEditModal, setLevelEditModal] = useState<LevelEditModalState | null>(null)
   const isEditMode = Boolean(courseId) && courseId !== 'new'
-  const createButtonLabel = creatingCourse ? 'Creating…' : 'Save Course'
+  const createButtonLabel = creatingCourse ? 'در حال ایجاد…' : 'ذخیره دوره'
   const [nodeEditLoading, setNodeEditLoading] = useState<number | null>(null)
   const [nodeEditModal, setNodeEditModal] = useState<NodeEditModalState | null>(null)
   const nodeEditTaskFileRef = useRef<HTMLInputElement>(null)
@@ -253,11 +253,11 @@ export default function InstituteAdminCourseBuilder() {
   }>({
     open: false,
     message: '',
-    confirmText: 'OK',
-    cancelText: 'Cancel',
+    confirmText: 'تأیید',
+    cancelText: 'انصراف',
   })
   const confirmResolveRef = useRef<null | ((value: boolean) => void)>(null)
-  const requestConfirm = (message: string, confirmText = 'OK', cancelText = 'Cancel') => {
+  const requestConfirm = (message: string, confirmText = 'تأیید', cancelText = 'انصراف') => {
     return new Promise<boolean>((resolve) => {
       confirmResolveRef.current = resolve
       setConfirmModal({ open: true, message, confirmText, cancelText })
@@ -281,7 +281,7 @@ export default function InstituteAdminCourseBuilder() {
 
   const deleteLevel = async (lvl: ApiCourseModule) => {
     if (!orgId || !effectiveCourseId) return
-    if (!(await requestConfirm('Delete this level? This cannot be undone.'))) return
+    if (!(await requestConfirm('این سطح حذف شود؟ این عمل بازگشت‌پذیر نیست.'))) return
     try {
       await deleteCourseModuleApi(orgId, effectiveCourseId, lvl.id)
       if (trackId) removeCourseLevelsByName(trackId, lvl.title)
@@ -296,9 +296,9 @@ export default function InstituteAdminCourseBuilder() {
         return next
       })
       await fetchModules()
-      showToast('Level deleted.', 'success')
+      showToast('سطح حذف شد.', 'success')
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to delete level.', 'error')
+      showToast(err instanceof Error ? err.message : 'حذف سطح ناموفق بود.', 'error')
     }
   }
 
@@ -398,11 +398,11 @@ export default function InstituteAdminCourseBuilder() {
 
   const handleCreateNewCourseOnly = async () => {
     if (!orgId) {
-      showToast('Organization not found.', 'error')
+      showToast('سازمان یافت نشد.', 'error')
       return
     }
     if (isBlank(courseForm.name)) {
-      showToast('Course name is required.', 'warning')
+      showToast('نام دوره الزامی است.', 'warning')
       return
     }
     setCreatingCourse(true)
@@ -419,11 +419,11 @@ export default function InstituteAdminCourseBuilder() {
         description: created.description ?? undefined,
         status: toCourseStatus(created.status),
       })
-      showToast('Course created.', 'success')
+      showToast('دوره ایجاد شد.', 'success')
       navigate(`/org-admin/content/${created.id}`, { replace: true })
       refresh()
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to create course.', 'error')
+      showToast(err instanceof Error ? err.message : 'ایجاد دوره ناموفق بود.', 'error')
     } finally {
       setCreatingCourse(false)
     }
@@ -441,7 +441,7 @@ export default function InstituteAdminCourseBuilder() {
   const handleCreateLevels = async () => {
     if (!courseId) {
       if (levelEditModal || programModalState) return
-      showToast('Save the course before adding levels.', 'warning')
+      showToast('قبل از افزودن سطح، دوره را ذخیره کنید.', 'warning')
       return
     }
     const ids = requireOrgAndCourseIds(orgId, effectiveCourseId, (m) => showToast(m, 'error'))
@@ -481,9 +481,9 @@ export default function InstituteAdminCourseBuilder() {
       setApiModules((p) => [...p, ...created])
       setLevelDrafts([{ id: newClientId('lvl'), value: '' }])
       refresh()
-      showToast('Level(s) created.', 'success')
+      showToast('سطح(ها) ایجاد شد.', 'success')
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to create levels.', 'error')
+      showToast(err instanceof Error ? err.message : 'ایجاد سطح‌ها ناموفق بود.', 'error')
     }
   }
 
@@ -503,7 +503,7 @@ export default function InstituteAdminCourseBuilder() {
       else next.add(id)
       return next
     })
-  /** Scroll from a "Created levels" row down to that level in "Levels & Programs". */
+  /** Scroll from a "Created levels" row down to that level in "سطح‌ها و برنامه‌ها". */
   const [highlightedModuleId, setHighlightedModuleId] = useState<string | null>(null)
   const handleSelectLevel = (lvl: ApiCourseModule) => {
     const moduleId = String(lvl.id)
@@ -555,12 +555,12 @@ export default function InstituteAdminCourseBuilder() {
   const saveLocalProgram = (state: ProgramModalState, title: string, description: string) => {
     if (state.flatProgramId) {
       updateProgram(state.flatProgramId, { title, description })
-      showToast('Phase updated.', 'success')
+      showToast('فاز به‌روزرسانی شد.', 'success')
     } else if (trackId) {
       addProgram({ levelId: state.moduleId, trackId, title, description, status: 'draft' })
-      showToast('Phase added.', 'success')
+      showToast('فاز اضافه شد.', 'success')
     } else {
-      showToast('Course not saved yet. Please save it first.', 'error')
+      showToast('دوره هنوز ذخیره نشده است. ابتدا آن را ذخیره کنید.', 'error')
       return
     }
     closeProgramModal()
@@ -570,13 +570,13 @@ export default function InstituteAdminCourseBuilder() {
   /** Creates or renames a chapter on the server; the modal stays open on failure. */
   const saveApiChapter = async (state: ProgramModalState, title: string, description: string) => {
     if (!orgId || !effectiveCourseId) {
-      showToast('Organization not found.', 'error')
+      showToast('سازمان یافت نشد.', 'error')
       return
     }
     const mid = state.moduleId
     const isEdit = Boolean(state.chapterId)
     if (!isEdit && !isChapterTitleAvailable(mid, title)) {
-      showToast('A chapter with this title already exists in this level.', 'warning')
+      showToast('فصلی با این عنوان در این سطح وجود دارد.', 'warning')
       return
     }
     try {
@@ -586,10 +586,10 @@ export default function InstituteAdminCourseBuilder() {
         await createChapterApi(orgId, effectiveCourseId, mid, { title, description })
       }
       await fetchNodes(mid)
-      showToast(isEdit ? 'Chapter updated.' : 'Chapter added.', 'success')
+      showToast(isEdit ? 'فصل به‌روزرسانی شد.' : 'فصل اضافه شد.', 'success')
       closeProgramModal()
     } catch (err) {
-      const fallback = isEdit ? 'Failed to update chapter.' : 'Failed to add chapter.'
+      const fallback = isEdit ? 'به‌روزرسانی فصل ناموفق بود.' : 'افزودن فصل ناموفق بود.'
       showToast(err instanceof Error ? err.message : fallback, 'error')
     }
   }
@@ -599,7 +599,7 @@ export default function InstituteAdminCourseBuilder() {
     if (!programModalState) return
     const nextTitle = programForm.title.trim()
     if (!nextTitle) {
-      showToast('Phase title is required.', 'warning')
+      showToast('عنوان فاز الزامی است.', 'warning')
       return
     }
     const nextDesc = programForm.description.trim()
@@ -620,13 +620,13 @@ export default function InstituteAdminCourseBuilder() {
 
   const deleteChapter = async (moduleId: string, chapterId: number) => {
     if (!orgId || !effectiveCourseId) return
-    if (!(await requestConfirm('Delete this chapter and its items?'))) return
+    if (!(await requestConfirm('این فصل و آیتم‌های آن حذف شود؟'))) return
     try {
       await deleteChapterApi(orgId, effectiveCourseId, moduleId, chapterId)
       await fetchNodes(moduleId)
-      showToast('Chapter deleted.', 'success')
+      showToast('فصل حذف شد.', 'success')
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to delete chapter.', 'error')
+      showToast(err instanceof Error ? err.message : 'حذف فصل ناموفق بود.', 'error')
     }
   }
 
@@ -642,7 +642,7 @@ export default function InstituteAdminCourseBuilder() {
     if (!orgId || !levelEditModal) return
     const nextTitle = levelEditModal.title.trim()
     if (!nextTitle) {
-      showToast('Level name is required.', 'warning')
+      showToast('نام سطح الزامی است.', 'warning')
       return
     }
     try {
@@ -655,10 +655,10 @@ export default function InstituteAdminCourseBuilder() {
         if (local) updateCourseLevel(local.id, { name: nextTitle })
       }
       await fetchModules()
-      showToast('Level updated.', 'success')
+      showToast('سطح به‌روزرسانی شد.', 'success')
       setLevelEditModal(null)
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to update level.', 'error')
+      showToast(err instanceof Error ? err.message : 'به‌روزرسانی سطح ناموفق بود.', 'error')
     }
   }
 
@@ -666,7 +666,7 @@ export default function InstituteAdminCourseBuilder() {
     e.preventDefault()
     if (!orgId || !effectiveCourseId || !nodeEditModal) return
     const title = nodeEditModal.title.trim()
-    if (!title) { showToast('Title is required.', 'warning'); return }
+    if (!title) { showToast('عنوان الزامی است.', 'warning'); return }
     const fileProvided = nodeEditModal.contentType !== 'link' && !!nodeEditModal.contentFile
     const urlProvided = nodeEditModal.contentUrl.trim().length > 0
     const save = () =>
@@ -683,18 +683,18 @@ export default function InstituteAdminCourseBuilder() {
       // track progress in the background so the user can keep working.
       const moduleId = nodeEditModal.moduleId
       setNodeEditModal(null)
-      withUploadToast('content', save, { successMessage: 'Item updated.' })
+      withUploadToast('content', save, { successMessage: 'آیتم به‌روزرسانی شد.' })
         .then(() => fetchNodes(moduleId))
         .catch(() => {})
       return
     }
     try {
       await save()
-      showToast('Item updated.', 'success')
+      showToast('آیتم به‌روزرسانی شد.', 'success')
       await fetchNodes(nodeEditModal.moduleId)
       setNodeEditModal(null)
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to update item.', 'error')
+      showToast(err instanceof Error ? err.message : 'به‌روزرسانی آیتم ناموفق بود.', 'error')
     }
   }
 
@@ -702,7 +702,7 @@ export default function InstituteAdminCourseBuilder() {
     e.preventDefault()
     if (!orgId || !effectiveCourseId || !nodeEditModal) return
     const taskTitle = nodeEditModal.taskTitle.trim()
-    if (!taskTitle) { showToast('Title is required.', 'warning'); return }
+    if (!taskTitle) { showToast('عنوان الزامی است.', 'warning'); return }
     const formats = SUBMISSION_FORMATS.filter((f) => {
       if (f.id === 'link') return nodeEditModal.taskAllowLink
       if (f.id === 'paragraph') return nodeEditModal.taskAllowParagraph
@@ -712,7 +712,7 @@ export default function InstituteAdminCourseBuilder() {
       if (f.id === 'file') return nodeEditModal.taskAllowFile
       return false
     })
-    if (formats.length === 0) { showToast('Select at least one submission format.', 'warning'); return }
+    if (formats.length === 0) { showToast('حداقل یک قالب ارسال انتخاب کنید.', 'warning'); return }
     const fileProvided = !!nodeEditTaskNewFile
     const save = () =>
       updateModuleNodeApi(orgId, effectiveCourseId, nodeEditModal.moduleId, nodeEditModal.nodeId, {
@@ -733,19 +733,19 @@ export default function InstituteAdminCourseBuilder() {
       const moduleId = nodeEditModal.moduleId
       setNodeEditModal(null)
       setNodeEditTaskNewFile(null)
-      withUploadToast('attachment', save, { successMessage: 'Task updated.' })
+      withUploadToast('attachment', save, { successMessage: 'تکلیف به‌روزرسانی شد.' })
         .then(() => fetchNodes(moduleId))
         .catch(() => {})
       return
     }
     try {
       await save()
-      showToast('Task updated.', 'success')
+      showToast('تکلیف به‌روزرسانی شد.', 'success')
       await fetchNodes(nodeEditModal.moduleId)
       setNodeEditModal(null)
       setNodeEditTaskNewFile(null)
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to update task.', 'error')
+      showToast(err instanceof Error ? err.message : 'به‌روزرسانی تکلیف ناموفق بود.', 'error')
     }
   }
 
@@ -813,7 +813,7 @@ export default function InstituteAdminCourseBuilder() {
 
   return (
     <div className="w-full max-w-6xl mx-auto animate-fade-in space-y-6">
-      <BackButton label="Back to Courses" onClick={() => navigate('/org-admin/content')} />
+      <BackButton label="بازگشت به دوره‌ها" onClick={() => navigate('/org-admin/content')} />
 
       <CourseDetailsCard
         form={courseForm}
@@ -842,17 +842,17 @@ export default function InstituteAdminCourseBuilder() {
       />
 
       {orgId && !courseId && (
-        <PageCard title="Levels & Programs">
+        <PageCard title="سطح‌ها و برنامه‌ها">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-end gap-3 pt-2">
             <Button
               size="lg"
               fullWidth
               className="sm:w-auto"
               loading={creatingCourse}
-              loadingText="Creating…"
+              loadingText="در حال ایجاد…"
               onClick={handleCreateNewCourseOnly}
             >
-              Create Course
+              ایجاد دوره
             </Button>
           </div>
         </PageCard>
@@ -884,9 +884,9 @@ export default function InstituteAdminCourseBuilder() {
       )}
 
       {courseForm.useLevels === false && trackId && (
-        <PageCard title="Phases (no levels)">
+        <PageCard title="فازها (بدون سطح)">
           <p className="text-sm text-slate-600 mb-3">
-            You can attach one or more programs directly under this course without Beginner/Intermediate/Advanced levels.
+            می‌توانید یک یا چند برنامه را مستقیماً زیر این دوره، بدون سطوح مقدماتی/متوسط/پیشرفته اضافه کنید.
           </p>
           {/* Reuse a single bucket level */}
           <div className="rounded-2xl border border-slate-200/80 bg-slate-50/40 p-4">
@@ -895,10 +895,10 @@ export default function InstituteAdminCourseBuilder() {
               onClick={() => flatBucketLevelId && openProgramModal(flatBucketLevelId)}
               className="mb-2 px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white hover:bg-slate-50"
             >
-              Add Chapter
+              افزودن فصل
             </button>
             {flatPrograms.length === 0 ? (
-              <p className="text-xs text-slate-500">No programs yet.</p>
+              <p className="text-xs text-slate-500">هنوز برنامه‌ای نیست.</p>
             ) : (
               <div className="space-y-2">
                 {flatPrograms.map((p) => (
@@ -913,7 +913,7 @@ export default function InstituteAdminCourseBuilder() {
                         className="text-[11px] font-semibold text-brand-teal"
                         onClick={() => openProgramModal(flatBucketLevelId, { flatProgramId: p.id })}
                       >
-                        Edit
+                        ویرایش
                       </button>
                     </div>
                     <ProgramInner

@@ -196,8 +196,8 @@ export default function QuizBuilderPage(props: QuizBuilderPageProps) {
   }
 
   const validate = (): boolean => {
-    if (!quizName.trim()) { showToast('Quiz name is required.', 'warning'); return false }
-    if (props.mode !== 'local-edit' && questions.length === 0) { showToast('Add at least one question.', 'warning'); return false }
+    if (!quizName.trim()) { showToast('نام کوییز الزامی است.', 'warning'); return false }
+    if (props.mode !== 'local-edit' && questions.length === 0) { showToast('حداقل یک سؤال اضافه کنید.', 'warning'); return false }
     for (const [i, q] of questions.entries()) {
       const err = validateQuestion(q, i + 1)
       if (err) { showToast(err, 'warning'); return false }
@@ -216,7 +216,7 @@ export default function QuizBuilderPage(props: QuizBuilderPageProps) {
       questions_input: buildQuestionsInputJson(buildQuestionsPayload(questions)),
     })
     refresh()
-    showToast('Quiz updated.', 'success')
+    showToast('کوییز به‌روزرسانی شد.', 'success')
     onClose()
   }
 
@@ -235,7 +235,7 @@ export default function QuizBuilderPage(props: QuizBuilderPageProps) {
       questionsInputJson: buildQuestionsInputJson(buildQuestionsPayload(questions)),
     })
     await refresh()
-    showToast('Quiz added.', 'success')
+    showToast('کوییز اضافه شد.', 'success')
     onClose()
   }
 
@@ -258,7 +258,7 @@ export default function QuizBuilderPage(props: QuizBuilderPageProps) {
       addQuestion({ quizId: asm.id, text: dq.text, type: 'mcq', options, allowMultipleCorrect: dq.multiSelect })
     }
     refresh()
-    showToast('Quiz saved with questions.', 'success')
+    showToast('کوییز با سؤالات ذخیره شد.', 'success')
     onClose()
   }
 
@@ -272,7 +272,7 @@ export default function QuizBuilderPage(props: QuizBuilderPageProps) {
       addQuestion({ quizId: editingAssessmentId, text: dq.text, type: 'mcq', options, allowMultipleCorrect: dq.multiSelect })
     }
     refresh()
-    showToast('Questions added to quiz.', 'success')
+    showToast('سؤالات به کوییز اضافه شد.', 'success')
     onClose()
   }
 
@@ -288,7 +288,7 @@ export default function QuizBuilderPage(props: QuizBuilderPageProps) {
       }
       saveLocalEdit()
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to save quiz.', 'error')
+      showToast(err instanceof Error ? err.message : 'ذخیره کوییز ناموفق بود.', 'error')
     } finally {
       setSaving(false)
     }
@@ -296,18 +296,18 @@ export default function QuizBuilderPage(props: QuizBuilderPageProps) {
 
   // ── Render ────────────────────────────────────────────────────────────
   const isApiMode = props.mode === 'api'
-  const title = isApiMode || props.mode === 'local-edit' ? 'Edit Quiz' : 'Add Quiz'
-  const subtitle = isApiMode ? 'Edit quiz details and questions.' : 'Fill in quiz details and build your questions.'
+  const title = isApiMode || props.mode === 'local-edit' ? 'ویرایش کوییز' : 'افزودن کوییز'
+  const subtitle = isApiMode ? 'ویرایش جزئیات و سؤالات کوییز.' : 'جزئیات کوییز را پر کنید و سؤالات خود را بسازید.'
 
-  let saveLabel = 'Create Quiz'
-  if (saving) saveLabel = 'Saving…'
-  else if (isApiMode) saveLabel = 'Save Quiz'
+  let saveLabel = 'ایجاد کوییز'
+  if (saving) saveLabel = 'در حال ذخیره…'
+  else if (isApiMode) saveLabel = 'ذخیره کوییز'
 
   return (
     <div className="w-full animate-fade-in space-y-5">
       {/* Header */}
       <div>
-        <BackButton label="Back to Course" onClick={onClose} />
+        <BackButton label="بازگشت به دوره" onClick={onClose} />
         <div className="mt-2">
           <h1 className="text-lg font-bold text-slate-800">{title}</h1>
           <p className="text-xs text-slate-500">{subtitle}</p>
@@ -326,19 +326,19 @@ export default function QuizBuilderPage(props: QuizBuilderPageProps) {
               id="quiz-name"
               value={quizName}
               onChange={(e) => setQuizName(e.target.value)}
-              placeholder="e.g. Python Basics Quiz"
+              placeholder="مثلاً کوییز مبانی پایتون"
               className={inputCls}
             />
           </div>
           <div>
-            <label htmlFor="quiz-timer" className={labelCls}>Timer (min)</label>
+            <label htmlFor="quiz-timer" className={labelCls}>زمان‌سنج (دقیقه)</label>
             <input
               id="quiz-timer"
               type="number"
               min={1}
               value={timerMinutes}
               onChange={(e) => setTimerMinutes(e.target.value === '' ? '' : Number(e.target.value))}
-              placeholder="e.g. 30"
+              placeholder="مثلاً 30"
               className={inputCls}
             />
           </div>
@@ -381,7 +381,7 @@ export default function QuizBuilderPage(props: QuizBuilderPageProps) {
       {/* Questions builder */}
       <div className="space-y-4">
         <h3 className="text-sm font-bold text-slate-700">
-          {props.mode === 'local-edit' ? 'Add new questions' : 'Questions'}
+          {props.mode === 'local-edit' ? 'افزودن سؤالات جدید' : 'Questions'}
         </h3>
 
         {questions.map((q, qi) => (
@@ -405,7 +405,7 @@ export default function QuizBuilderPage(props: QuizBuilderPageProps) {
                     }
                     className="rounded border-slate-300 text-brand-teal focus:ring-brand-teal"
                   />
-                  <span className="text-xs text-slate-500 font-medium">Multiple correct</span>
+                  <span className="text-xs text-slate-500 font-medium">چند گزینه صحیح</span>
                 </label>
                 {questions.length > 1 && (
                   <button
@@ -421,12 +421,12 @@ export default function QuizBuilderPage(props: QuizBuilderPageProps) {
 
             {/* Question text */}
             <div>
-              <label htmlFor={`q-text-${q.id}`} className={labelCls}>Question text</label>
+              <label htmlFor={`q-text-${q.id}`} className={labelCls}>متن سؤال</label>
               <textarea
                 id={`q-text-${q.id}`}
                 value={q.text}
                 onChange={(e) => updateQuestion(q.id, { text: e.target.value })}
-                placeholder="Enter the question text…"
+                placeholder="متن سؤال را وارد کنید…"
                 rows={2}
                 className={`${inputCls} resize-none`}
               />
@@ -435,10 +435,10 @@ export default function QuizBuilderPage(props: QuizBuilderPageProps) {
             {/* Options */}
             <div>
               <div className="flex items-center justify-between mb-2">
-                <p className="text-sm font-medium text-slate-700">Options</p>
+                <p className="text-sm font-medium text-slate-700">گزینه‌ها</p>
                 <span className="text-xs text-slate-400 flex items-center gap-1">
                   <CheckCircle2 className="h-3 w-3 text-brand-teal" />
-                  {q.multiSelect ? 'Click options to mark all correct answers' : 'Click an option to mark the correct answer'}
+                  {q.multiSelect ? 'برای علامت‌زدن همه پاسخ‌های درست روی گزینه‌ها کلیک کنید' : 'برای علامت‌زدن پاسخ درست روی یک گزینه کلیک کنید'}
                 </span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -449,13 +449,13 @@ export default function QuizBuilderPage(props: QuizBuilderPageProps) {
                     <div key={opt.id} className="flex items-center gap-1.5">
                       <button
                         type="button"
-                        className={`flex-1 flex items-center gap-2.5 px-3 py-2.5 rounded-xl border transition-all text-left ${
+                        className={`flex-1 flex items-center gap-2.5 px-3 py-2.5 rounded-xl border transition-all text-start ${
                           isCorrect
                             ? 'border-brand-teal/50 bg-brand-teal/5'
                             : 'border-slate-200 bg-white hover:border-brand-teal/30 hover:bg-slate-50'
                         }`}
                         onClick={() => toggleCorrect(q.id, opt.id, q.multiSelect)}
-                        title={isCorrect ? 'Marked as correct' : 'Click to mark as correct'}
+                        title={isCorrect ? 'به‌عنوان پاسخ درست علامت خورد' : 'برای علامت‌زدن به‌عنوان درست کلیک کنید'}
                       >
                         <span className={`text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
                           isCorrect ? 'bg-brand-teal text-white' : 'bg-slate-100 text-slate-500'
@@ -479,7 +479,7 @@ export default function QuizBuilderPage(props: QuizBuilderPageProps) {
                           type="button"
                           onClick={() => removeOption(q.id, oi)}
                           className="text-slate-300 hover:text-red-400 transition-colors text-lg leading-none shrink-0 px-0.5"
-                          title="Remove option"
+                          title="حذف گزینه"
                         >
                           ×
                         </button>
@@ -517,7 +517,7 @@ export default function QuizBuilderPage(props: QuizBuilderPageProps) {
           onClick={onClose}
           className="px-6 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-medium hover:bg-slate-50 transition-colors"
         >
-          Cancel
+          انصراف
         </button>
         <button
           type="button"

@@ -5,7 +5,7 @@
  * Tiny dependency-free CSV helpers. Handles quoted fields, escaped quotes
  * (`""`), and CRLF/LF line endings — enough for admin-authored spreadsheets
  * exported as CSV. For true binary `.xlsx` parsing you'd need a library (e.g.
- * SheetJS); ask users to "Save As CSV" instead.
+ * SheetJS); ask users to "ذخیره به‌صورت CSV" instead.
  */
 
 /** Parse CSV text into a matrix of trimmed rows (blank rows dropped). */

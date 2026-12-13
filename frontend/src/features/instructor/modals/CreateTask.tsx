@@ -14,10 +14,10 @@ const FORMAT_OPTIONS: {
   label: string
   desc: string
 }[] = [
-  { value: 'text_area', label: 'Text area', desc: 'Plain or rich text response' },
-  { value: 'git_link', label: 'Git repo link', desc: 'GitHub/GitLab URL' },
-  { value: 'code_block', label: 'Code block', desc: 'Inline code editor' },
-  { value: 'mcq', label: 'MCQ with options', desc: 'Multiple choice with selectable options' },
+  { value: 'text_area', label: 'متن آزاد', desc: 'پاسخ متنی ساده یا قالب‌بندی‌شده' },
+  { value: 'git_link', label: 'لینک مخزن Git', desc: 'GitHub/GitLab URL' },
+  { value: 'code_block', label: 'بلوک کد', desc: 'ویرایشگر کد درون‌خطی' },
+  { value: 'mcq', label: 'چهارگزینه‌ای با گزینه‌ها', desc: 'چندگزینه‌ای با گزینه‌های قابل انتخاب' },
 ]
 
 export default function CreateTask() {
@@ -88,28 +88,28 @@ export default function CreateTask() {
 
   if (!courseId || !project) {
     return (
-      <PageCard title="Project not found">
-        <BackButton label="Back to Assigned Courses" onClick={() => navigate('/trainer/courses')} />
+      <PageCard title="پروژه یافت نشد">
+        <BackButton label="بازگشت به دوره‌های تخصیص‌یافته" onClick={() => navigate('/trainer/courses')} />
       </PageCard>
     )
   }
 
   return (
-    <PageCard title="Create Task">
+    <PageCard title="ایجاد تکلیف">
       <div className="mb-4">
-        <BackButton label={`Back to ${project.name}`} onClick={() => navigate(`/trainer/courses/${courseId}`)} />
+        <BackButton label={`بازگشت به ${project.name}`} onClick={() => navigate(`/trainer/courses/${courseId}`)} />
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5 max-w-6xl">
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-1">
-            Title
+            عنوان
           </label>
           <input
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="e.g. Assignment 1 or Quiz 1"
+            placeholder="مثلاً تکلیف 1 یا کوییز 1"
             className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none transition-all"
             required
           />
@@ -117,12 +117,12 @@ export default function CreateTask() {
 
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-1">
-            Description
+            توضیحات
           </label>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Instructions for interns..."
+            placeholder="راهنما برای فراگیران..."
             rows={4}
             className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none transition-all"
           />
@@ -130,7 +130,7 @@ export default function CreateTask() {
 
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-2">
-            How should interns respond?
+            کارآموزان چگونه پاسخ دهند؟
           </label>
           <div className="space-y-2">
             {FORMAT_OPTIONS.map((opt) => (
@@ -162,7 +162,7 @@ export default function CreateTask() {
         {format === 'mcq' && (
           <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 animate-fade-in">
             <label className="block text-sm font-medium text-slate-700 mb-3">
-              MCQ options (mark correct answer)
+              گزینه‌های چهارگزینه‌ای (پاسخ صحیح را علامت بزنید)
             </label>
             <div className="space-y-2">
               {options.map((opt, idx) => (
@@ -173,7 +173,7 @@ export default function CreateTask() {
                     checked={!!opt.isCorrect}
                     onChange={() => updateOption(opt.id, opt.text, true)}
                     className="text-brand-green"
-                    title="Mark as correct"
+                    title="علامت‌گذاری به‌عنوان درست"
                   />
                   <input
                     type="text"
@@ -187,7 +187,7 @@ export default function CreateTask() {
                     onClick={() => removeOption(opt.id)}
                     className="p-2 text-slate-400 hover:text-red-600 transition-colors"
                     disabled={options.length <= 2}
-                    title="Remove option"
+                    title="حذف گزینه"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -200,7 +200,7 @@ export default function CreateTask() {
               className="mt-2 flex items-center gap-2 text-sm text-brand-teal hover:text-brand-green font-medium transition-colors"
             >
               <Plus className="h-4 w-4" />
-              Add option
+              افزودن گزینه
             </button>
           </div>
         )}
@@ -208,13 +208,13 @@ export default function CreateTask() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">
-              Pass mark (optional)
+              حد قبولی (اختیاری)
             </label>
             <input
               type="number"
               value={passmark}
               onChange={(e) => setPassmark(e.target.value)}
-              placeholder="e.g. 60"
+              placeholder="مثلاً 60"
               min={0}
               max={100}
               className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none"
@@ -222,7 +222,7 @@ export default function CreateTask() {
           </div>
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">
-              Due date (optional)
+              تاریخ سررسید (اختیاری)
             </label>
             <input
               type="date"
@@ -237,7 +237,7 @@ export default function CreateTask() {
         {interns.length > 0 && (
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-2">
-              Assign to interns (optional)
+              تخصیص به کارآموزان (اختیاری)
             </label>
             <div className="flex flex-wrap gap-2">
               {interns.map((i) => (
@@ -266,13 +266,13 @@ export default function CreateTask() {
             onClick={() => navigate(`/trainer/courses/${courseId}`)}
             className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors"
           >
-            Cancel
+            انصراف
           </button>
           <button
             type="submit"
             className="px-5 py-2.5 rounded-xl bg-brand-teal text-white font-medium hover:opacity-90 transition-opacity active:scale-[0.99]"
           >
-            Create Task
+            ایجاد تکلیف
           </button>
         </div>
       </form>

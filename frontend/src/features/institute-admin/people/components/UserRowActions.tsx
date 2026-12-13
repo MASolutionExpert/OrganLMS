@@ -28,7 +28,7 @@ export default function UserRowActions<T>({
       <button
         type="button"
         onClick={() => onView(row)}
-        title="View details"
+        title="مشاهده جزئیات"
         className="p-2 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-colors"
       >
         <Eye className="h-4 w-4" />
@@ -37,7 +37,7 @@ export default function UserRowActions<T>({
         <button
           type="button"
           onClick={() => onEdit(row)}
-          title="Edit"
+          title="ویرایش"
           className="p-2 rounded-lg border border-brand-teal/30 bg-brand-teal/10 text-brand-teal hover:bg-brand-teal/20 transition-colors"
         >
           <Pencil className="h-4 w-4" />
@@ -47,7 +47,7 @@ export default function UserRowActions<T>({
         <button
           type="button"
           onClick={() => onDelete(row)}
-          title="Delete"
+          title="حذف"
           className="p-2 rounded-lg border border-red-200 bg-red-50 text-red-600 hover:bg-red-100 hover:border-red-300 transition-colors"
         >
           <Trash2 className="h-4 w-4" />
