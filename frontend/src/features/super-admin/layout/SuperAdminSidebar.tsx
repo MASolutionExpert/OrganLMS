@@ -5,15 +5,15 @@ import { Building2, History, LayoutDashboard, Settings, User, UserCog } from 'lu
 import Sidebar, { type SidebarNavItem } from '@/components/layout/Sidebar'
 
 const MAIN_NAV: SidebarNavItem[] = [
-  { to: '/home', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/organizations', label: 'Organizations', icon: Building2 },
+  { to: '/home', label: 'داشبورد', icon: LayoutDashboard },
+  { to: '/organizations', label: 'سازمان‌ها', icon: Building2 },
   { to: '/operators', label: 'مدیران و اپراتورها', icon: UserCog },
   { to: '/logs', label: 'لاگ‌های ورود', icon: History },
 ]
 
 const SETTINGS_NAV: SidebarNavItem[] = [
   { to: '/settings', label: 'تنظیمات سازمان', icon: Settings },
-  { to: '/profile', label: 'Profile', icon: User },
+  { to: '/profile', label: 'پروفایل', icon: User },
 ]
 
 interface SuperAdminSidebarProps {
@@ -27,7 +27,7 @@ export default function SuperAdminSidebar({ collapsed, onToggle }: SuperAdminSid
       basePath="/super-admin"
       navItems={MAIN_NAV}
       settingsItems={SETTINGS_NAV}
-      settingsLabel="Platform"
+      settingsLabel="پلتفرم"
       collapsed={collapsed}
       onToggle={onToggle}
     />

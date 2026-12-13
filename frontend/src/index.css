@@ -71,6 +71,43 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
     text-align: left;
   }
 
+  /*
+   * Form fields follow one rule (the source of truth is lib/textDirection.ts):
+   * values that are always Latin (email, password, phone, URL, number, date)
+   * are typed and shown from left to right, Persian free text stays
+   * right-to-left and keeps the order of any Latin word inside it.
+   * An explicit `dir` attribute always wins over these defaults.
+   */
+  input[type="email"]:not([dir]),
+  input[type="password"]:not([dir]),
+  input[type="tel"]:not([dir]),
+  input[type="url"]:not([dir]),
+  input[type="number"]:not([dir]),
+  input[type="date"]:not([dir]),
+  input[type="datetime-local"]:not([dir]),
+  input[type="time"]:not([dir]),
+  input[type="month"]:not([dir]),
+  input[type="week"]:not([dir]),
+  input[type="color"]:not([dir]) {
+    direction: ltr;
+    text-align: left;
+  }
+
+  input[type="text"],
+  input[type="search"],
+  input:not([type]),
+  textarea {
+    unicode-bidi: plaintext;
+  }
+
+  input[type="text"]:not([dir]),
+  input[type="search"]:not([dir]),
+  input:not([type]):not([dir]),
+  textarea:not([dir]) {
+    direction: rtl;
+    text-align: right;
+  }
+
   /* Keep numbers and Latin words readable inside Persian sentences. */
   .font-latin-nums {
     font-variant-numeric: lining-nums;

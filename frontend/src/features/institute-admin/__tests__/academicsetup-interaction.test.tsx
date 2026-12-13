@@ -196,7 +196,7 @@ describe('AcademicSetup – Department CRUD', () => {
   it('shows warning toast when department form is submitted with empty name', () => {
     const { container } = renderSetup()
     fireEvent.click(within(container).getByText('ایجاد دپارتمان'))
-    const submitBtn = within(container).getByText('Create')
+    const submitBtn = within(container).getByText('ایجاد')
     fireEvent.click(submitBtn)
     expect(vi.mocked(showToast)).toHaveBeenCalledWith('نام دپارتمان الزامی است.', 'warning')
   })
@@ -207,7 +207,7 @@ describe('AcademicSetup – Department CRUD', () => {
 
     const nameInput = within(container).getByPlaceholderText('مثلاً مهندسی') as HTMLInputElement
     fireEvent.change(nameInput, { target: { value: 'Engineering' } })
-    fireEvent.click(within(container).getByText('Create'))
+    fireEvent.click(within(container).getByText('ایجاد'))
 
     expect(vi.mocked(addDepartment)).toHaveBeenCalledWith(
       expect.objectContaining({ name: 'Engineering' })
@@ -261,7 +261,7 @@ describe('AcademicSetup – Department CRUD', () => {
     fireEvent.click(within(container).getByLabelText('ویرایش'))
     const nameInput = within(container).getByPlaceholderText('مثلاً مهندسی') as HTMLInputElement
     fireEvent.change(nameInput, { target: { value: 'Human Resources' } })
-    fireEvent.click(within(container).getByText('Save'))
+    fireEvent.click(within(container).getByText('ذخیره'))
 
     expect(vi.mocked(updateDepartment)).toHaveBeenCalledWith('d1', expect.objectContaining({ name: 'Human Resources' }))
     expect(vi.mocked(showToast)).toHaveBeenCalledWith('دپارتمان به‌روزرسانی شد.', 'success')
@@ -297,7 +297,7 @@ describe('AcademicSetup – Job Roles CRUD', () => {
     const { container } = renderSetup()
     fireEvent.click(within(container).getByText('نقش‌های شغلی / سطوح'))
     fireEvent.click(within(container).getByText('ایجاد نقش شغلی'))
-    const createBtn = within(container).getByText('Create')
+    const createBtn = within(container).getByText('ایجاد')
     fireEvent.click(createBtn)
     expect(vi.mocked(showToast)).toHaveBeenCalledWith('نام نقش الزامی است.', 'warning')
   })
@@ -309,7 +309,7 @@ describe('AcademicSetup – Job Roles CRUD', () => {
 
     const nameInput = within(container).getByPlaceholderText('مثلاً مهندس نرم‌افزار') as HTMLInputElement
     fireEvent.change(nameInput, { target: { value: 'Backend Engineer' } })
-    fireEvent.click(within(container).getByText('Create'))
+    fireEvent.click(within(container).getByText('ایجاد'))
 
     expect(vi.mocked(addJobRole)).toHaveBeenCalledWith(
       expect.objectContaining({ name: 'Backend Engineer', level: 'Junior' })
@@ -364,7 +364,7 @@ describe('AcademicSetup – Job Roles CRUD', () => {
     fireEvent.click(within(container).getByLabelText('ویرایش'))
     const nameInput = within(container).getByPlaceholderText('مثلاً مهندس نرم‌افزار') as HTMLInputElement
     fireEvent.change(nameInput, { target: { value: 'Senior QA Engineer' } })
-    fireEvent.click(within(container).getByText('Save'))
+    fireEvent.click(within(container).getByText('ذخیره'))
 
     expect(vi.mocked(updateJobRole)).toHaveBeenCalledWith('r1', expect.objectContaining({ name: 'Senior QA Engineer' }))
     expect(vi.mocked(showToast)).toHaveBeenCalledWith('نقش شغلی به‌روزرسانی شد.', 'success')
@@ -546,7 +546,7 @@ describe('AcademicSetup – Training Cycle CRUD', () => {
     const { container } = renderSetup()
     fireEvent.click(within(container).getByText('چرخه آموزشی / سال مالی'))
     fireEvent.click(within(container).getByText('افزودن چرخه آموزشی'))
-    fireEvent.click(within(container).getByText('Add'))
+    fireEvent.click(within(container).getByText('افزودن'))
     expect(vi.mocked(showToast)).toHaveBeenCalledWith(
       'تاریخ شروع، تاریخ پایان و نام دوره انطباق الزامی است.',
       'warning'
@@ -568,7 +568,7 @@ describe('AcademicSetup – Training Cycle CRUD', () => {
       fireEvent.change(startDateEl, { target: { value: `${NEXT_YEAR}-01-01` } })
       fireEvent.change(endDateEl, { target: { value: `${NEXT_YEAR}-12-31` } })
       fireEvent.change(complianceEl, { target: { value: `FY ${NEXT_YEAR}` } })
-      fireEvent.click(within(container).getByText('Add'))
+      fireEvent.click(within(container).getByText('افزودن'))
 
       expect(vi.mocked(addTrainingCycle)).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -636,7 +636,7 @@ describe('AcademicSetup – Training Cycle CRUD', () => {
 
     const complianceInput = within(container).getByPlaceholderText('مثلاً سال مالی 2026') as HTMLInputElement
     fireEvent.change(complianceInput, { target: { value: 'FY 2027' } })
-    fireEvent.click(within(container).getByText('Save'))
+    fireEvent.click(within(container).getByText('ذخیره'))
 
     expect(vi.mocked(updateTrainingCycle)).toHaveBeenCalledWith(
       'c1',
@@ -659,7 +659,7 @@ describe('AcademicSetup – Training Cycle CRUD', () => {
 
     const complianceInput = within(container).getByPlaceholderText('مثلاً سال مالی 2026') as HTMLInputElement
     fireEvent.change(complianceInput, { target: { value: 'FY 2027' } })
-    fireEvent.click(within(container).getByText('Save'))
+    fireEvent.click(within(container).getByText('ذخیره'))
 
     expect(vi.mocked(updateTrainingCycle)).toHaveBeenCalledWith(
       'c1',

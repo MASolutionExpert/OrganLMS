@@ -21,7 +21,7 @@ describe('InstituteAdminSidebar', () => {
   it('renders expanded with links under /org-admin', () => {
     const { container } = renderInRouter(<InstituteAdminSidebar collapsed={false} />, '/org-admin')
     expect(container.querySelector('aside')?.className).toContain('w-64')
-    expect(screen.getByRole('link', { name: /dashboard/i })).toHaveAttribute('href', '/org-admin/home')
+    expect(screen.getByRole('link', { name: /داشبورد/i })).toHaveAttribute('href', '/org-admin/home')
   })
 })
 

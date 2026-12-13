@@ -57,6 +57,7 @@ export default function CreateCourseModal({
             <input
               id="course-code"
               type="text"
+              dir="ltr"
               value={code}
               onChange={(e) => setCode(e.target.value)}
               placeholder="مثلاً API-01"

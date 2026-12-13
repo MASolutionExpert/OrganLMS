@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 const TITLE_MAP: Record<string, string> = {
-  '/institute-admin/home': 'Dashboard',
+  '/institute-admin/home': 'داشبورد',
   '/institute-admin/users': 'مدیریت کاربران',
   '/institute-admin/teachers': 'فهرست مربیان',
   '/institute-admin/students': 'فهرست فراگیران',
@@ -13,14 +13,14 @@ const TITLE_MAP: Record<string, string> = {
   '/org-admin/course-progress': 'پیشرفت و بررسی دوره',
   '/institute-admin/academic-setup': 'ساختار آموزشی',
   '/institute-admin/assessment': 'ارزشیابی‌ها و گواهینامه',
-  '/institute-admin/interview': 'Interview',
+  '/institute-admin/interview': 'مصاحبه',
   '/institute-admin/content': 'دوره‌ها و محتوا',
   '/institute-admin/calendar': 'تقویم و زمان‌بندی',
-  '/institute-admin/sessions': 'Sessions',
-  '/institute-admin/reporting': 'Reporting',
-  '/institute-admin/notifications': 'Notifications',
+  '/institute-admin/sessions': 'جلسات',
+  '/institute-admin/reporting': 'گزارش‌ها',
+  '/institute-admin/notifications': 'اعلان‌ها',
   '/institute-admin/audit-logs': 'گزارش‌های حسابرسی',
-  '/institute-admin/profile': 'Profile',
+  '/institute-admin/profile': 'پروفایل',
   '/institute-admin/account-settings': 'تنظیمات حساب',
   '/institute-admin/change-password': 'تغییر رمز عبور',
 }

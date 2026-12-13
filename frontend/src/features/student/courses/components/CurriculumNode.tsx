@@ -35,6 +35,20 @@ function hasInlineContent(n: RoadmapNodeData): boolean {
 
 type CategoryDisplay = { type: string; styles: string };
 
+const CATEGORY_TYPE_LABELS: Record<string, string> = {
+  TASK: "تکلیف",
+  QUIZ: "آزمون",
+  ASSESSMENT: "ارزشیابی",
+  LEARNING: "یادگیری",
+};
+
+const SUBMISSION_STATUS_LABELS: Record<string, string> = {
+  Approved: "تأییدشده",
+  Rejected: "ردشده",
+  Graded: "نمره‌دهی‌شده",
+  Pending: "در انتظار بررسی",
+};
+
 function categoryDisplay(meta: NodeMeta): CategoryDisplay {
   if (meta.isTask) return { type: "TASK", styles: "bg-indigo-50 text-indigo-600" };
   if (meta.isQuiz)
@@ -47,12 +61,12 @@ function categoryDisplay(meta: NodeMeta): CategoryDisplay {
 function taskFormatChips(meta: NodeMeta): string[] {
   if (!meta.isTask) return [];
   return [
-    meta.allowLink && "Link",
-    meta.allowParagraph && "Essay",
+    meta.allowLink && "پیوند",
+    meta.allowParagraph && "پاسخ تشریحی",
     meta.allowPdf && "PDF",
-    meta.allowScreenshot && "Screenshot",
-    meta.allowCodeBlock && "Code",
-    meta.allowFile && "File",
+    meta.allowScreenshot && "تصویر",
+    meta.allowCodeBlock && "کد",
+    meta.allowFile && "فایل",
   ].filter((c): c is string => Boolean(c));
 }
 
@@ -209,14 +223,16 @@ function CurriculumTaskNode({
               <span
                 className={`px-2 py-0.5 rounded-lg text-[10px] font-semibold uppercase tracking-widest ${isLocked ? "bg-slate-100 text-slate-400" : category.styles}`}
               >
-                {isLocked ? "LOCKED" : category.type}
+                {isLocked
+                  ? "قفل‌شده"
+                  : (CATEGORY_TYPE_LABELS[category.type] ?? category.type)}
               </span>
               {/* Submission status badge */}
               {!isOpen && sub && (
                 <span
                   className={`px-2 py-0.5 rounded-lg text-[9px] font-bold uppercase tracking-widest ${submissionBadgeCls(sub.status)}`}
                 >
-                  {sub.status}
+                  {sub.status ? (SUBMISSION_STATUS_LABELS[sub.status] ?? sub.status) : '—'}
                   {sub.status === "Rejected" && sub.can_resubmit
                     ? " · ارسال مجدد"
                     : ""}
@@ -311,7 +327,7 @@ function CurriculumTaskNode({
                 content={{
                   contentType: "",
                   url: detailMeta.attachment,
-                  title: detailMeta.taskTitle || detailMeta.title || "Attachment",
+                  title: detailMeta.taskTitle || detailMeta.title || "پیوست",
                 }}
               />
             )}

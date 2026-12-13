@@ -4,8 +4,8 @@
 /** UI labels for the API user-role identifiers returned by the users endpoint. */
 export const ROLE_LABELS: Record<string, string> = {
   superadmin: 'مدیر ارشد',
-  teacher: 'Trainer',
-  student: 'Student',
+  teacher: 'مربی',
+  student: 'فراگیر',
   org_admin: 'مدیر سازمان',
 }
 

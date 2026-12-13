@@ -142,7 +142,7 @@ export default function Sidebar({ basePath, navItems, collapsed, groups, setting
           <NavGroup key={group.label} label={group.label} items={group.items} basePath={basePath} collapsed={collapsed} />
         ))}
         {settingsItems && (
-          <NavGroup label={settingsLabel ?? 'Settings'} items={settingsItems} basePath={basePath} collapsed={collapsed} />
+          <NavGroup label={settingsLabel ?? 'تنظیمات'} items={settingsItems} basePath={basePath} collapsed={collapsed} />
         )}
       </nav>
     </aside>

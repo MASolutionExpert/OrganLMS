@@ -12,7 +12,7 @@ type StaffRole = 'institute_admin' | 'trainer'
 
 const STAFF_ROLE_LABELS: Record<StaffRole, string> = {
   institute_admin: 'مدیر سازمان',
-  trainer: 'Trainer',
+  trainer: 'مربی',
 }
 
 async function refreshAndSwitch(

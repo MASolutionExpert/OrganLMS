@@ -76,7 +76,7 @@ export default function TrainerHeader({ onToggleSidebar }: Readonly<TrainerHeade
               <span className="text-sm font-semibold">{(user.name ?? user.email)[0].toUpperCase()}</span>
             </div>
             <span className="text-sm font-medium text-slate-700 hidden sm:inline">
-              {toTitleCase(user.name ?? 'Trainer')}
+              {toTitleCase(user.name ?? 'مربی')}
             </span>
           </button>
           {dropdownOpen &&
@@ -88,7 +88,7 @@ export default function TrainerHeader({ onToggleSidebar }: Readonly<TrainerHeade
                 <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2">
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-slate-800 truncate">
-                      {toTitleCase(user.name ?? 'Trainer')}
+                      {toTitleCase(user.name ?? 'مربی')}
                     </p>
                     <p className="text-[10px] text-slate-500 truncate mt-0.5 font-medium">
                       {user.email}

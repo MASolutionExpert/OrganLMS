@@ -96,8 +96,8 @@ export default function InstituteAdminContent() {
               onChange={setStatusFilter}
               options={[
                 { value: '', label: 'همه فعال' },
-                { value: 'Draft', label: 'Draft' },
-                { value: 'Published', label: 'Published' },
+                { value: 'Draft', label: 'پیش‌نویس' },
+                { value: 'Published', label: 'منتشرشده' },
               ]}
             />
           )}

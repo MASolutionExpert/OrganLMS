@@ -42,17 +42,17 @@ export default function TrainerDetailsModal({
         <div className="space-y-4">
           <UserDetailsGrid
             fields={[
-              { label: 'Name', value: details.name },
-              { label: 'Role', value: details.role },
-              { label: 'Email', value: details.email, full: true },
-              { label: 'Phone', value: details.phone },
-              { label: 'Status', value: <UserStatusBadge status={details.userStatus} /> },
-              { label: 'Batch', value: details.batch },
+              { label: 'نام', value: details.name },
+              { label: 'نقش', value: details.role },
+              { label: 'ایمیل', value: details.email, full: true },
+              { label: 'تلفن', value: details.phone },
+              { label: 'وضعیت', value: <UserStatusBadge status={details.userStatus} /> },
+              { label: 'گروه', value: details.batch },
               {
                 label: 'دوره‌های تخصیص‌یافته',
                 value: details.assignedCourses.length > 0 ? details.assignedCourses.join(', ') : '—',
               },
-              { label: 'Joined', value: details.joinedAt, full: true },
+              { label: 'تاریخ عضویت', value: details.joinedAt, full: true },
             ]}
           />
 
@@ -71,7 +71,7 @@ export default function TrainerDetailsModal({
                         <Loader2 className="h-4 w-4 animate-spin text-slate-400" />
                       ) : (
                         <span className={`text-[11px] font-bold uppercase tracking-wider ${details.isActive ? 'text-emerald-600' : 'text-slate-400'}`}>
-                          {details.isActive ? 'Active' : 'Inactive'}
+                          {details.isActive ? 'فعال' : 'غیرفعال'}
                         </span>
                       )
                     }

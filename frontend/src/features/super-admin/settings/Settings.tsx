@@ -158,11 +158,13 @@ export default function Settings() {
             />
             <Input
               label="تلفن تماس"
+              type="tel"
               value={form.contact_phone}
               onChange={(e) => setForm({ ...form, contact_phone: e.target.value })}
             />
             <Input
               label="کد"
+              dir="ltr"
               value={form.code}
               onChange={(e) => setForm({ ...form, code: e.target.value })}
             />

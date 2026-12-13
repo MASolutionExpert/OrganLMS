@@ -19,8 +19,8 @@ interface HeaderProps {
 const ROLE_LABELS: Record<UserRole, string> = {
   super_admin: 'مدیر ارشد',
   institute_admin: 'مدیر سازمان',
-  trainer: 'Trainer',
-  student: 'Student',
+  trainer: 'مربی',
+  student: 'فراگیر',
 }
 
 const ROLE_ICONS: Record<UserRole, ReactNode> = {

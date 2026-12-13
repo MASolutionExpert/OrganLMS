@@ -66,7 +66,7 @@ function StatusBadge({ label }: { label: string }) {
     return (
       <span className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold rounded-full bg-red-50 text-red-600 ring-1 ring-red-200">
         <AlertTriangle className="h-3 w-3" />
-        {label || "Overdue"}
+        {label || "با تأخیر"}
       </span>
     );
   if (status === "pending")
@@ -86,7 +86,7 @@ function StatusBadge({ label }: { label: string }) {
   return (
     <span className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold rounded-full bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200">
       <CheckCircle2 className="h-3 w-3" />
-      {label || "Reviewed"}
+      {label || "بررسی‌شده"}
     </span>
   );
 }
@@ -561,8 +561,8 @@ export default function CourseProgress() {
             <BackButton
               label={
                 view === "courses"
-                  ? "Batches"
-                  : batchName || selectedBatch?.name || "Back"
+                  ? "گروه‌ها"
+                  : batchName || selectedBatch?.name || "بازگشت"
               }
               onClick={goBack}
             />
@@ -772,7 +772,7 @@ export default function CourseProgress() {
                               <span
                                 className={`h-1.5 w-1.5 rounded-full ${isActive ? "bg-emerald-500" : "bg-slate-300"}`}
                               />
-                              {isActive ? "Active" : "Inactive"}
+                              {isActive ? "فعال" : "غیرفعال"}
                             </span>
                           </td>
                           {/* Overdue */}

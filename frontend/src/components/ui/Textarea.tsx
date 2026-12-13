@@ -24,7 +24,7 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
  * error / hint handling. Forwards its ref to the underlying `<textarea>`.
  */
 const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
-  { label, error, hint, required = false, id, className = '', containerClassName = '', disabled, ...rest },
+  { label, error, hint, required = false, id, className = '', containerClassName = '', disabled, dir = 'rtl', ...rest },
   ref,
 ) {
   const reactId = useId()
@@ -34,6 +34,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textare
   const fieldClasses = [
     FIELD_BASE,
     error ? FIELD_ERROR : FIELD_OK,
+    dir === 'ltr' ? 'text-left' : 'text-right',
     disabled ? 'opacity-60 cursor-not-allowed bg-slate-50' : '',
     className,
   ]
@@ -51,6 +52,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textare
       <textarea
         ref={ref}
         id={fieldId}
+        dir={dir}
         disabled={disabled}
         required={required}
         aria-invalid={error ? true : undefined}

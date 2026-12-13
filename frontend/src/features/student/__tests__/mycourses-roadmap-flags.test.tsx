@@ -79,7 +79,7 @@ describe('Roadmap capability flags drive node category', () => {
     renderRoadmap()
 
     await waitFor(() => expect(screen.getByText('Node 201')).toBeDefined())
-    expect(screen.getByText('QUIZ')).toBeDefined()
+    expect(screen.getByText('آزمون')).toBeDefined()
   })
 })
 
@@ -102,7 +102,7 @@ describe('is_accessible controls node locking', () => {
 
     await waitFor(() => expect(screen.getByText('Node 202')).toBeDefined())
     // The inaccessible node shows the LOCKED badge.
-    expect(screen.getAllByText(/^LOCKED$/i).length).toBe(1)
+    expect(screen.getAllByText(/^قفل‌شده$/i).length).toBe(1)
   })
 })
 

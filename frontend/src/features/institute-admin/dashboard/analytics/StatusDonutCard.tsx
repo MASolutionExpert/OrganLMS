@@ -27,10 +27,10 @@ export default function StatusDonutCard({ title, icon, split }: StatusDonutCardP
         size={140}
         thickness={20}
         centerValue={total.toLocaleString()}
-        centerLabel="Total"
+        centerLabel="کل"
         data={[
-          { label: 'Active', value: split.active, color: STATUS_COLORS.active },
-          { label: 'Inactive', value: split.inactive, color: STATUS_COLORS.inactive },
+          { label: 'فعال', value: split.active, color: STATUS_COLORS.active },
+          { label: 'غیرفعال', value: split.inactive, color: STATUS_COLORS.inactive },
         ]}
       />
     </ChartCard>

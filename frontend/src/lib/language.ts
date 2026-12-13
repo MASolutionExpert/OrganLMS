@@ -24,6 +24,6 @@ const LANGUAGE_LABELS: Record<string, string> = {
  */
 export function languageLabel(language: string | null | undefined): string {
   const key = (language ?? '').trim().toLowerCase()
-  if (!key) return 'Code'
+  if (!key) return 'کد'
   return LANGUAGE_LABELS[key] ?? key.toUpperCase()
 }

@@ -188,7 +188,7 @@ describe('Already-completed nodes are always accessible', () => {
     })
 
     // Node 202 should not show locked badge
-    const lockedBadges = screen.queryAllByText(/LOCKED/i)
+    const lockedBadges = screen.queryAllByText(/قفل‌شده/i)
     // Node 201 is first (never locked), 202 is done (never locked), 203 is after done 202 (unlocked)
     expect(lockedBadges.length).toBe(0)
   })
@@ -213,7 +213,7 @@ describe('Marking a node done immediately unlocks the next node', () => {
 
     // Expand first node; the second starts locked
     const nodeBtns = await screen.findAllByTestId('node-btn')
-    expect(screen.getAllByText(/^LOCKED$/i).length).toBe(1)
+    expect(screen.getAllByText(/^قفل‌شده$/i).length).toBe(1)
     fireEvent.click(nodeBtns[0])
 
     // Mark first node as done
@@ -226,7 +226,7 @@ describe('Marking a node done immediately unlocks the next node', () => {
 
     // After marking done, second node should no longer be locked
     await waitFor(() => {
-      const lockedBadges = screen.queryAllByText(/^LOCKED$/i)
+      const lockedBadges = screen.queryAllByText(/^قفل‌شده$/i)
       expect(lockedBadges.length).toBe(0)
     })
   })

@@ -44,13 +44,13 @@ export default function StudentDetailsModal({
         <div className="space-y-4">
           <UserDetailsGrid
             fields={[
-              { label: 'Name', value: details.name },
+              { label: 'نام', value: details.name },
               { label: 'شناسه فراگیر', value: details.studentId },
-              { label: 'Email', value: details.email, full: true },
-              { label: 'Phone', value: details.phone },
-              { label: 'Batch', value: details.batch },
-              { label: 'Course', value: details.course },
-              { label: 'Enrolled', value: details.enrolledAt },
+              { label: 'ایمیل', value: details.email, full: true },
+              { label: 'تلفن', value: details.phone },
+              { label: 'گروه', value: details.batch },
+              { label: 'دوره', value: details.course },
+              { label: 'ثبت‌نام', value: details.enrolledAt },
             ]}
           />
 

@@ -25,7 +25,7 @@ function ActiveToggle({
         <span className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform duration-200 mt-0.5 ms-0.5 ${isActive ? '-translate-x-4' : 'translate-x-0'}`} />
       </span>
       <span className={`text-[11px] font-bold uppercase tracking-wider ${isActive ? 'text-emerald-600' : 'text-slate-400'}`}>
-        {isActive ? 'Active' : 'Inactive'}
+        {isActive ? 'فعال' : 'غیرفعال'}
       </span>
     </button>
   )
@@ -74,9 +74,9 @@ export default function StudentFormModal({
   }
 
   const isEditing = Boolean(editingStudentId)
-  let submitLabel = 'Create'
+  let submitLabel = 'ایجاد'
   if (editLoading) submitLabel = 'در حال بارگذاری…'
-  else if (isEditing) submitLabel = 'Save'
+  else if (isEditing) submitLabel = 'ذخیره'
 
   const setField = <K extends keyof StudentForm>(key: K, value: StudentForm[K]) => {
     setForm((p) => ({ ...p, [key]: value }))

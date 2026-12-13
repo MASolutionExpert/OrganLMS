@@ -578,10 +578,10 @@ function AddStudentModal({
                   <X className="h-3 w-3" />
                 </button>
               )}
-              <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Student {entries.length > 1 ? i + 1 : ''}</p>
+              <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">فراگیر {entries.length > 1 ? i + 1 : ''}</p>
               <div>
                 <label className="block text-[11px] font-semibold text-slate-500 mb-1 uppercase tracking-wide">
-                  Email <span className="text-red-500">*</span>
+                  ایمیل <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="email"
@@ -598,7 +598,7 @@ function AddStudentModal({
                   <input
                     value={entry.firstName}
                     onChange={(e) => update(i, 'firstName', e.target.value)}
-                    placeholder="John"
+                    placeholder="مثلاً علی"
                     className={inputClass}
                   />
                 </div>
@@ -607,7 +607,7 @@ function AddStudentModal({
                   <input
                     value={entry.lastName}
                     onChange={(e) => update(i, 'lastName', e.target.value)}
-                    placeholder="Doe"
+                    placeholder="مثلاً رضایی"
                     className={inputClass}
                   />
                 </div>
@@ -623,6 +623,7 @@ function AddStudentModal({
                   </label>
                   <input
                     id={`batch-entry-phone-${entry.id}`}
+                    type="tel"
                     value={entry.phoneNumber}
                     onChange={(e) => update(i, 'phoneNumber', e.target.value)}
                     placeholder="مثلاً +91 9876543210"

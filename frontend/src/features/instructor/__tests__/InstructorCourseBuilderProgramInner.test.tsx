@@ -93,9 +93,9 @@ const nodeInfo = (i: Partial<ApiNodeInfo>): ApiNodeInfo => ({
 
 describe('helper functions', () => {
   it('localItemBadge returns correct badge for each type', () => {
-    expect(localItemBadge('Resource')).toEqual({ label: 'Resource', cls: 'bg-blue-50 text-blue-600' })
-    expect(localItemBadge('Task')).toEqual({ label: 'Task', cls: 'bg-indigo-50 text-indigo-600' })
-    expect(localItemBadge('Assessment')).toEqual({ label: 'Assessment', cls: 'bg-emerald-50 text-emerald-600' })
+    expect(localItemBadge('Resource')).toEqual({ label: 'منبع', cls: 'bg-blue-50 text-blue-600' })
+    expect(localItemBadge('Task')).toEqual({ label: 'تکلیف', cls: 'bg-indigo-50 text-indigo-600' })
+    expect(localItemBadge('Assessment')).toEqual({ label: 'ارزشیابی', cls: 'bg-emerald-50 text-emerald-600' })
   })
 
   it('localItemTitle returns title or name', () => {
@@ -130,14 +130,14 @@ describe('helper functions', () => {
   it('getApiNodeInfo detects task nodes', () => {
     const info = getApiNodeInfo(apiNode({ title: 'X', task_title: 'My Task', content_url: '' }))
     expect(info.isTask).toBe(true)
-    expect(info.badge.label).toBe('Task')
+    expect(info.badge.label).toBe('تکلیف')
     expect(info.displayTitle).toBe('My Task')
   })
 
   it('getApiNodeInfo detects quiz nodes', () => {
     const info = getApiNodeInfo(apiNode({ title: 'X', quiz_name: 'Quiz 1', content_url: '' }))
     expect(info.isQuiz).toBe(true)
-    expect(info.badge.label).toBe('Quiz')
+    expect(info.badge.label).toBe('آزمون')
     expect(info.displayTitle).toBe('Quiz 1')
   })
 
@@ -153,7 +153,7 @@ describe('helper functions', () => {
       learning_material: { content_type: '', content_url: 'https://x/file.pdf?q=1' },
     }))
     expect(info.inferred).toBe('pdf')
-    expect(info.badge.label).toBe('Resource')
+    expect(info.badge.label).toBe('منبع')
   })
 
   it('getResFileAccept returns expected values', () => {

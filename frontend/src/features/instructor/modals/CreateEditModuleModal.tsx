@@ -7,9 +7,9 @@ import Dropdown from '@/components/ui/Dropdown'
 import type { ContentSection, CreateModulePayload, ModuleContentType } from '../store'
 
 const CONTENT_TYPES: { value: ModuleContentType; label: string }[] = [
-  { value: 'Video', label: 'Video' },
+  { value: 'Video', label: 'ویدیو' },
   { value: 'PDF', label: 'PDF' },
-  { value: 'Interactive', label: 'Interactive' },
+  { value: 'Interactive', label: 'تعاملی' },
   { value: 'SCORM', label: 'SCORM' },
 ]
 

@@ -39,6 +39,11 @@ import { Pencil } from 'lucide-react'
 type Tab = 'departments' | 'job-roles' | 'skills-mapping' | 'training-cycle'
 
 const JOB_LEVELS: JobRoleLevel[] = ['Junior', 'Mid', 'Senior']
+const JOB_LEVEL_LABELS: Record<JobRoleLevel, string> = {
+  Junior: 'مبتدی',
+  Mid: 'متوسط',
+  Senior: 'ارشد',
+}
 const CYCLE_STATUSES: TrainingCycleStatus[] = ['current', 'past', 'upcoming']
 
 export default function AcademicSetup() {
@@ -562,7 +567,7 @@ export default function AcademicSetup() {
               <Dropdown
                 label="وضعیت"
                 value={deptForm.status}
-                options={[{ value: 'active', label: 'Active' }, { value: 'inactive', label: 'Inactive' }]}
+                options={[{ value: 'active', label: 'فعال' }, { value: 'inactive', label: 'غیرفعال' }]}
                 onChange={(v) => setDeptForm((p) => ({ ...p, status: v as 'active' | 'inactive' }))}
               />
             </div>
@@ -579,7 +584,7 @@ export default function AcademicSetup() {
             </div>
             <div className="flex gap-2 pt-2">
               <button type="submit" className="flex-1 px-4 py-2 rounded-xl bg-brand-teal text-white font-semibold">
-                {deptModal === 'add' ? 'Create' : 'Save'}
+                {deptModal === 'add' ? 'ایجاد' : 'ذخیره'}
               </button>
               <button type="button" onClick={() => setDeptModal(null)} className="px-4 py-2 rounded-xl border border-slate-200 text-slate-700">
                 انصراف
@@ -610,7 +615,7 @@ export default function AcademicSetup() {
               <Dropdown
                 label="سطح (مبتدی / متوسط / ارشد)"
                 value={roleForm.level}
-                options={JOB_LEVELS.map((l) => ({ value: l, label: l }))}
+                options={JOB_LEVELS.map((l) => ({ value: l, label: JOB_LEVEL_LABELS[l] ?? l }))}
                 onChange={(v) => setRoleForm((p) => ({ ...p, level: v as JobRoleLevel }))}
               />
             </div>
@@ -635,13 +640,13 @@ export default function AcademicSetup() {
               <Dropdown
                 label="وضعیت"
                 value={roleForm.status}
-                options={[{ value: 'active', label: 'Active' }, { value: 'inactive', label: 'Inactive' }]}
+                options={[{ value: 'active', label: 'فعال' }, { value: 'inactive', label: 'غیرفعال' }]}
                 onChange={(v) => setRoleForm((p) => ({ ...p, status: v as 'active' | 'inactive' }))}
               />
             </div>
             <div className="flex gap-2 pt-2">
               <button type="submit" className="flex-1 px-4 py-2 rounded-xl bg-brand-teal text-white font-semibold">
-                {roleModal === 'add' ? 'Create' : 'Save'}
+                {roleModal === 'add' ? 'ایجاد' : 'ذخیره'}
               </button>
               <button type="button" onClick={() => setRoleModal(null)} className="px-4 py-2 rounded-xl border border-slate-200 text-slate-700">
                 انصراف
@@ -782,7 +787,7 @@ export default function AcademicSetup() {
             </div>
             <div className="flex gap-2 pt-2">
               <button type="submit" className="flex-1 px-4 py-2 rounded-xl bg-brand-teal text-white font-semibold">
-                {cycleModal === 'add' ? 'Add' : 'Save'}
+                {cycleModal === 'add' ? 'افزودن' : 'ذخیره'}
               </button>
               <button type="button" onClick={() => setCycleModal(null)} className="px-4 py-2 rounded-xl border border-slate-200 text-slate-700">
                 انصراف

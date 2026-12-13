@@ -7,11 +7,11 @@ import {
 import Sidebar, { type SidebarNavItem } from '@/components/layout/Sidebar'
 
 const NAV_ITEMS: SidebarNavItem[] = [
-  { to: '/home',        label: 'Dashboard',              icon: Home },
+  { to: '/home',        label: 'داشبورد',              icon: Home },
   { to: '/my-courses',  label: 'دوره‌های من',             icon: BookOpen },
   { to: '/progress',    label: 'پیشرفت و گواهی‌ها', icon: TrendingUp },
   { to: '/engage',      label: 'تعامل و پشتیبانی',  icon: MessageSquare, disabled: true },
-  { to: '/profile',     label: 'Profile',                icon: User },
+  { to: '/profile',     label: 'پروفایل',                icon: User },
 ]
 
 interface StudentSidebarProps {

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { forwardRef, useId, type InputHTMLAttributes, type ReactNode } from 'react'
+import { getFieldDirection, getFieldTextAlign, type FieldDirection } from '@/lib/textDirection'
 
 const FIELD_BASE =
   'w-full rounded-xl border bg-white text-sm text-slate-800 placeholder:text-slate-400 outline-none transition-all'
@@ -37,6 +38,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     className = '',
     containerClassName = '',
     disabled,
+    type,
+    dir,
     ...rest
   },
   ref,
@@ -45,10 +48,17 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   const inputId = id ?? reactId
   const describedById = error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined
 
+  // Latin-only values (email, password, phone, number…) are typed from left
+  // to right; Persian text fields stay right-to-left. An explicit `dir` from
+  // the caller wins over the type-based rule. See lib/textDirection.ts.
+  const direction: FieldDirection = dir === 'ltr' || dir === 'rtl' ? dir : getFieldDirection(type)
+  const alignClass = getFieldTextAlign(direction) === 'left' ? 'text-left' : 'text-right'
+
   const fieldClasses = [
     FIELD_BASE,
     error ? FIELD_ERROR : FIELD_OK,
     'px-4 py-2',
+    alignClass,
     leftIcon ? 'ps-10' : '',
     rightIcon ? 'pe-10' : '',
     disabled ? 'opacity-60 cursor-not-allowed bg-slate-50' : '',
@@ -74,6 +84,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         <input
           ref={ref}
           id={inputId}
+          type={type}
+          dir={direction}
           disabled={disabled}
           required={required}
           aria-invalid={error ? true : undefined}

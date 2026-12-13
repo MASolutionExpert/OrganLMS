@@ -8,12 +8,12 @@ import {
 import Sidebar, { type SidebarNavItem } from '@/components/layout/Sidebar'
 
 const NAV_ITEMS: SidebarNavItem[] = [
-  { to: '/home',           label: 'Dashboard',          icon: Home },
+  { to: '/home',           label: 'داشبورد',          icon: Home },
   { to: '/courses',        label: 'دوره‌های تخصیص‌یافته',   icon: BookOpen },
   { to: '/learners',       label: 'پیشرفت فراگیران',   icon: Users },
   { to: '/engage',         label: 'تعامل / بحث',icon: MessageSquare, disabled: true },
-  { to: '/reports',        label: 'Reports',            icon: BarChart3,     disabled: true },
-  { to: '/profile',        label: 'Profile',            icon: User },
+  { to: '/reports',        label: 'گزارش‌ها',            icon: BarChart3,     disabled: true },
+  { to: '/profile',        label: 'پروفایل',            icon: User },
 ]
 
 export default function InstructorSidebar({ collapsed, onToggle }: Readonly<{ collapsed: boolean; onToggle?: () => void }>) {

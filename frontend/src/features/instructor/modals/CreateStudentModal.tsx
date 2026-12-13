@@ -99,6 +99,7 @@ export default function CreateStudentModal({
             <input
               id="stu-emp-id"
               type="text"
+              dir="ltr"
               value={employeeId}
               onChange={(e) => setEmployeeId(e.target.value)}
               placeholder="EMP001"

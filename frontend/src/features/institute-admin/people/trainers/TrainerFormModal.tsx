@@ -52,9 +52,9 @@ export default function TrainerFormModal({
     if (!open) setErrors({})
   }
 
-  let submitLabel = 'Create'
+  let submitLabel = 'ایجاد'
   if (loading) submitLabel = 'در حال بارگذاری…'
-  else if (editing) submitLabel = 'Save'
+  else if (editing) submitLabel = 'ذخیره'
 
   const setField = <K extends keyof TrainerForm>(key: K, value: TrainerForm[K]) => {
     setForm((p) => ({ ...p, [key]: value }))

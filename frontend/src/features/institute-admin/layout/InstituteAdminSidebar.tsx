@@ -9,18 +9,18 @@ import {
 import Sidebar, { type SidebarNavItem } from '@/components/layout/Sidebar'
 
 const MAIN_NAV: SidebarNavItem[] = [
-  { to: '/home',                 label: 'Dashboard',                    icon: LayoutDashboard },
-  { to: '/batches',              label: 'Batches',                      icon: GitBranch },
+  { to: '/home',                 label: 'داشبورد',                    icon: LayoutDashboard },
+  { to: '/batches',              label: 'گروه‌ها',                      icon: GitBranch },
   { to: '/users',                label: 'مدیریت کاربران',                 icon: Users },
   { to: '/content',              label: 'دوره‌ها و محتوا',            icon: BookOpen },
   { to: '/course-progress',      label: 'پیشرفت و بررسی دوره',     icon: ClipboardCheck },
   { to: '/academic-setup',       label: 'ساختار آموزشی',           icon: GraduationCap, disabled: true },
-  { to: '/reporting',            label: 'Reporting',                    icon: BarChart3,     disabled: true },
+  { to: '/reporting',            label: 'گزارش‌ها',                    icon: BarChart3,     disabled: true },
   { to: '/audit-logs',           label: 'گزارش‌های حسابرسی',                   icon: History,       disabled: true },
 ]
 
 const SETTINGS_NAV: SidebarNavItem[] = [
-  { to: '/profile',           label: 'Profile',           icon: User },
+  { to: '/profile',           label: 'پروفایل',           icon: User },
   { to: '/account-settings',  label: 'تنظیمات حساب',  icon: Settings, disabled: true },
 ]
 
@@ -35,7 +35,7 @@ export default function InstituteAdminSidebar({ collapsed, onToggle }: Institute
       basePath="/org-admin"
       navItems={MAIN_NAV}
       settingsItems={SETTINGS_NAV}
-      settingsLabel="Account"
+      settingsLabel="حساب کاربری"
       collapsed={collapsed}
       onToggle={onToggle}
     />

@@ -154,11 +154,11 @@ describe('Profile', () => {
     const ok = new File([new Uint8Array([1, 2, 3])], 'ok.png', { type: 'image/png' })
     await user.upload(fileInput(container), ok)
 
-    expect(screen.getByRole('img', { name: 'Avatar' })).toHaveAttribute('src', 'blob:preview')
+    expect(screen.getByRole('img', { name: 'تصویر پروفایل' })).toHaveAttribute('src', 'blob:preview')
     expect(screen.getByRole('button', { name: /تغییر عکس/i })).toBeTruthy()
 
     await user.click(screen.getByRole('button', { name: /حذف/i }))
-    expect(screen.queryByRole('img', { name: 'Avatar' })).toBeNull()
+    expect(screen.queryByRole('img', { name: 'تصویر پروفایل' })).toBeNull()
     expect(screen.getByRole('button', { name: /بارگذاری عکس/i })).toBeTruthy()
 
     await user.upload(fileInput(container), ok)

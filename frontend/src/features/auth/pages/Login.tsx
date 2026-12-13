@@ -211,8 +211,8 @@ export default function Login() {
   const roleLabel = (r: string): string => {
     if (r === "super_admin") return "مدیر ارشد";
     if (r === "institute_admin") return "مدیر سازمان";
-    if (r === "trainer") return "Trainer";
-    return "Student";
+    if (r === "trainer") return "مربی";
+    return "فراگیر";
   };
 
   return (

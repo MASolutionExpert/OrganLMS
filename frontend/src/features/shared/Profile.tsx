@@ -108,7 +108,7 @@ export default function Profile() {
           {avatarPreview ? (
             <img
               src={avatarPreview}
-              alt="Avatar"
+              alt="تصویر پروفایل"
               className="h-16 w-16 rounded-2xl object-cover border-2 border-slate-200 shrink-0"
               onError={(e) => { (e.target as HTMLImageElement).src = '' }}
             />

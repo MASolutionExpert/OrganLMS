@@ -11,10 +11,10 @@ import type {
 import { getYouTubeId, toAbsoluteContentUrl } from './courseBuilderHelpers'
 
 export const SUBMISSION_FORMATS: { id: SubmissionFormat; label: string }[] = [
-  { id: 'link', label: 'Link' },
-  { id: 'paragraph', label: 'Paragraph' },
+  { id: 'link', label: 'پیوند' },
+  { id: 'paragraph', label: 'متن' },
   { id: 'pdf', label: 'PDF' },
-  { id: 'screenshot', label: 'Screenshot' },
+  { id: 'screenshot', label: 'تصویر' },
 ]
 
 function editNodeType(isTask: boolean, isQuiz: boolean): NodeEditModalState['nodeType'] {
@@ -137,11 +137,11 @@ export function makeEmptyDraftQuestion(): DraftQuestion {
 export function localItemBadge(itemType: LocalItemType): Badge {
   switch (itemType) {
     case 'Resource':
-      return { label: 'Resource', cls: 'bg-blue-50 text-blue-600' }
+      return { label: 'منبع', cls: 'bg-blue-50 text-blue-600' }
     case 'Task':
-      return { label: 'Task', cls: 'bg-indigo-50 text-indigo-600' }
+      return { label: 'تکلیف', cls: 'bg-indigo-50 text-indigo-600' }
     case 'Assessment':
-      return { label: 'Assessment', cls: 'bg-emerald-50 text-emerald-600' }
+      return { label: 'ارزشیابی', cls: 'bg-emerald-50 text-emerald-600' }
   }
 }
 
@@ -175,9 +175,9 @@ export function getApiNodeInfo(c: ApiModuleNode): ApiNodeInfo {
   const isQuiz =
     !!rec.quiz_name || rec.questions_input != null || titleLower.includes('quiz') || asArray(rec.quizzes).length > 0
 
-  let badge: Badge = { label: 'Resource', cls: 'bg-blue-50 text-blue-600' }
-  if (isTask) badge = { label: 'Task', cls: 'bg-indigo-50 text-indigo-600' }
-  else if (isQuiz) badge = { label: 'Quiz', cls: 'bg-emerald-50 text-emerald-600' }
+  let badge: Badge = { label: 'منبع', cls: 'bg-blue-50 text-blue-600' }
+  if (isTask) badge = { label: 'تکلیف', cls: 'bg-indigo-50 text-indigo-600' }
+  else if (isQuiz) badge = { label: 'آزمون', cls: 'bg-emerald-50 text-emerald-600' }
 
   const inferred = inferApiNodeContentType(typeLower, effectiveUrl)
 

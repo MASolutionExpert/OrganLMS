@@ -76,7 +76,7 @@ describe('CourseBuilderProgramInner helpers', () => {
     } as ApiModuleNode
     const taskInfo = getApiNodeInfo(taskNode)
     expect(taskInfo.isTask).toBe(true)
-    expect(taskInfo.badge.label).toBe('Task')
+    expect(taskInfo.badge.label).toBe('تکلیف')
     expect(taskInfo.displayTitle).toBe('Task 1')
     expect(taskInfo.inferred).toBe('pdf')
 
@@ -87,7 +87,7 @@ describe('CourseBuilderProgramInner helpers', () => {
     } as ApiModuleNode
     const quizInfo = getApiNodeInfo(quizNode)
     expect(quizInfo.isQuiz).toBe(true)
-    expect(quizInfo.badge.label).toBe('Quiz')
+    expect(quizInfo.badge.label).toBe('آزمون')
     expect(quizInfo.displayTitle).toBe('Quiz 9')
     expect(quizInfo.showVideo).toBe(true)
   })
@@ -103,7 +103,7 @@ describe('CourseBuilderProgramInner helpers', () => {
     const info = getApiNodeInfo(node)
     expect(info.inferred).toBe('pdf')
     expect(info.effectiveUrl).toContain('file.pdf')
-    expect(info.badge.label).toBe('Resource')
+    expect(info.badge.label).toBe('منبع')
   })
 
   it('getApiNodeInfo detects youtube and sets thumbnail', () => {
@@ -118,9 +118,9 @@ describe('CourseBuilderProgramInner helpers', () => {
   })
 
   it('localItem helpers create badge and title', () => {
-    expect(localItemBadge('Resource').label).toBe('Resource')
-    expect(localItemBadge('Task').label).toBe('Task')
-    expect(localItemBadge('Assessment').label).toBe('Assessment')
+    expect(localItemBadge('Resource').label).toBe('منبع')
+    expect(localItemBadge('Task').label).toBe('تکلیف')
+    expect(localItemBadge('Assessment').label).toBe('ارزشیابی')
 
     expect(localItemTitle({ __itemType: 'Resource', title: 'R' } as LocalCurriculumItem)).toBe('R')
     expect(localItemTitle({ __itemType: 'Task', title: 'T' } as LocalCurriculumItem)).toBe('T')

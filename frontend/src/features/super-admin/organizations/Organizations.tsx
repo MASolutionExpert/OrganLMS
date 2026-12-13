@@ -302,6 +302,7 @@ export default function Organizations() {
             />
             <Input
               label="تلفن تماس"
+              type="tel"
               value={form.contact_phone}
               onChange={(e) => setForm({ ...form, contact_phone: e.target.value })}
             />
@@ -315,6 +316,7 @@ export default function Organizations() {
             />
             <Input
               label="کد"
+              dir="ltr"
               value={form.code}
               onChange={(e) => setForm({ ...form, code: e.target.value })}
             />

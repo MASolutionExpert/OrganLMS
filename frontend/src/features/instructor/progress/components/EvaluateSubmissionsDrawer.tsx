@@ -20,14 +20,14 @@ type StatusFilter = 'all' | EvaluationStatus
 type TaggedEvaluation = Evaluation & { _status: EvaluationStatus }
 
 const TYPE_OPTIONS = [
-  { value: 'assessment' as const, label: 'Assessments' },
-  { value: 'quiz' as const, label: 'Quizzes' },
+  { value: 'assessment' as const, label: 'ارزشیابی‌ها' },
+  { value: 'quiz' as const, label: 'آزمون‌ها' },
 ]
 
 const STATUS_FILTER_OPTIONS = [
-  { value: 'all' as const, label: 'All' },
-  { value: 'pending' as const, label: 'Pending' },
-  { value: 'completed' as const, label: 'Completed' },
+  { value: 'all' as const, label: 'همه' },
+  { value: 'pending' as const, label: 'در انتظار بررسی' },
+  { value: 'completed' as const, label: 'تکمیل‌شده' },
 ]
 
 /** Assessment rows carry a task title; quiz rows carry a quiz name. */

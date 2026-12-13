@@ -87,8 +87,8 @@ describe('student roadmap chapters', () => {
     renderRoadmap()
 
     const cards = await screen.findAllByTestId('roadmap-chapter')
-    expect(within(cards[0]).queryByText('LOCKED')).toBeNull()
-    expect(within(cards[1]).getByText('LOCKED')).toBeTruthy()
+    expect(within(cards[0]).queryByText('قفل‌شده')).toBeNull()
+    expect(within(cards[1]).getByText('قفل‌شده')).toBeTruthy()
   })
 
   it('collapses and expands a chapter', async () => {

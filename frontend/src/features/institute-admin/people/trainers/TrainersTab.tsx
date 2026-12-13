@@ -307,7 +307,7 @@ export default function TrainersTab() {
   const columns: UserColumn<TrainerRow>[] = [
     {
       key: 'name',
-      label: 'Name',
+      label: 'نام',
       sortKey: 'firstName',
       className: 'font-medium text-slate-800',
       render: (t) => toTitleCase(`${t.firstName} ${t.lastName}`.trim()),
@@ -315,11 +315,11 @@ export default function TrainersTab() {
     { key: 'email', label: 'Email', sortKey: 'email', className: 'text-slate-600', render: (t) => t.email },
     {
       key: 'course',
-      label: 'Course',
+      label: 'دوره',
       className: 'text-slate-600',
       render: (t) => (t.assignedCourseTitles.length > 0 ? t.assignedCourseTitles.join(', ') : '—'),
     },
-    { key: 'status', label: 'Status', sortKey: 'status', render: (t) => <UserStatusBadge status={t.userStatus} /> },
+    { key: 'status', label: 'وضعیت', sortKey: 'status', render: (t) => <UserStatusBadge status={t.userStatus} /> },
   ]
 
   return (

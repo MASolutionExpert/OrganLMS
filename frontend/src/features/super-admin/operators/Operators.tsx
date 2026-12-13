@@ -337,6 +337,7 @@ export default function Operators() {
             />
             <Input
               label="تلفن"
+              type="tel"
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
             />

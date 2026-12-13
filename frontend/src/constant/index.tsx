@@ -14,10 +14,10 @@ const LANG_OPTIONS = [
 ];
 
 const SUBMISSION_FORMATS: { id: SubmissionFormat; label: string }[] = [
-  { id: "link", label: "Link" },
-  { id: "paragraph", label: "Paragraph" },
+  { id: "link", label: "پیوند" },
+  { id: "paragraph", label: "متن" },
   { id: "pdf", label: "PDF" },
-  { id: "screenshot", label: "Screenshot" },
+  { id: "screenshot", label: "تصویر" },
 ];
 
 export { LANG_OPTIONS, SUBMISSION_FORMATS };

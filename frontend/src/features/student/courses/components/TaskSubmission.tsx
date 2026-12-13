@@ -42,10 +42,10 @@ const formatBytes = (bytes: number): string => {
 };
 
 const PAYLOAD_LABELS: Record<string, string> = {
-  link: "Link",
-  paragraph: "Answer",
-  code: "Code",
-  value: "Submission",
+  link: "پیوند",
+  paragraph: "پاسخ",
+  code: "کد",
+  value: "ارسال",
 };
 
 const statusBadgeCls = (status: string) => {
@@ -296,8 +296,8 @@ function SubmissionForm({
 
   const fileLabel = [
     meta.allowPdf && "PDF",
-    meta.allowScreenshot && "Screenshot",
-    meta.allowFile && "File",
+    meta.allowScreenshot && "تصویر",
+    meta.allowFile && "فایل",
   ]
     .filter(Boolean)
     .join(" / ");

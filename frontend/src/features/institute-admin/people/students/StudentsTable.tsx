@@ -34,7 +34,7 @@ export default function StudentsTable({
   const columns: UserColumn<StudentRow>[] = [
     {
       key: 'name',
-      label: 'Name',
+      label: 'نام',
       sortKey: 'firstName',
       className: 'font-medium text-slate-800 whitespace-nowrap',
       render: (s) => toTitleCase(`${s.firstName} ${s.lastName}`.trim()),
@@ -42,14 +42,14 @@ export default function StudentsTable({
     { key: 'email', label: 'Email', sortKey: 'email', className: 'text-slate-600', render: (s) => s.email },
     {
       key: 'batch',
-      label: 'Batch',
+      label: 'گروه',
       className: 'text-slate-600 max-w-[160px]',
       render: (s) => {
         const label = batchLabel(s.batchIds, batches)
         return <span className="block truncate" title={label}>{label || '—'}</span>
       },
     },
-    { key: 'status', label: 'Status', render: (s) => <UserStatusBadge status={s.status} /> },
+    { key: 'status', label: 'وضعیت', render: (s) => <UserStatusBadge status={s.status} /> },
   ]
 
   return (

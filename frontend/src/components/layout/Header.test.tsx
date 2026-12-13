@@ -46,7 +46,7 @@ describe('layout Header', () => {
     fireEvent.click(screen.getByRole('button', { name: /Alice/i }))
     await waitFor(() => expect(screen.getByText('تغییر نقش')).toBeTruthy())
 
-    fireEvent.click(screen.getByRole('button', { name: 'Student' }))
+    fireEvent.click(screen.getByRole('button', { name: 'فراگیر' }))
     expect(vi.mocked(setStoredUser)).toHaveBeenCalled()
     expect(mockNavigate).toHaveBeenCalledWith(expect.stringContaining('/student/home'))
   })
